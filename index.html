@@ -14,18 +14,18 @@ input[type=checkbox]{width:auto}
 select{width:100%;font:inherit;padding:10px;border:1px solid #bbb;border-radius:9px}
 dialog{max-height:92dvh}#result{font-size:14px;color:#8b4a25}
 @media(min-width:650px){#stage.still{max-width:460px;margin:auto}}
-#studio{border-bottom:1px solid #d9ded6;padding:8px 0}#studio p{font-size:14px;margin:6px 0}#viewport{position:relative;background:#e9e8e3;border-radius:10px;overflow:hidden}#livebox{position:static;width:100%;height:auto;transform:none;display:block;touch-action:none;cursor:move}#viewport svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#advice{color:#8b4a25}dialog{width:96vw;max-width:590px}#studio button,#studio label{font-size:14px}#finder label{display:block}#finder input{margin:5px 0}#studio small{letter-spacing:2px}#gallery{background:#f0eee7;padding:10px 12px;border-radius:12px;margin:12px 0}#gallery summary{cursor:pointer;color:#1e5344;font-weight:600}#views{display:flex;gap:6px;margin:10px 0}#views button{flex:1;font-size:14px}#shot{width:100%;max-height:360px;object-fit:contain;display:block}#status5{display:block;margin-top:5px;color:#775233}#measure{padding:10px;background:#f9ecdb}#measure input{width:100px}#measure button{margin:4px}#grid button{overflow-wrap:anywhere}#views{display:grid;grid-template-columns:repeat(3,1fr)}#views button{padding:8px 2px}#shot{max-height:60vh}#quick{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}#quick button{font-size:14px;padding:7px 10px;flex:auto}#quick .active{background:#19483c;color:white}.modes{display:flex;flex-wrap:wrap;gap:8px 18px;padding:8px 0}.modes input{width:auto;accent-color:#19483c}#stage{scroll-margin-top:10px}</style>
+#studio{border-bottom:1px solid #d9ded6;padding:8px 0}#studio p{font-size:14px;margin:6px 0}#viewport{position:relative;background:#e9e8e3;border-radius:10px;overflow:hidden}#livebox{position:static;width:100%;height:auto;transform:none;display:block;touch-action:none;cursor:move}#viewport svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#advice{color:#8b4a25}dialog{width:96vw;max-width:590px}#studio button,#studio label{font-size:14px}#finder label{display:block}#finder input{margin:5px 0}#studio small{letter-spacing:2px}#gallery{background:#f0eee7;padding:10px 12px;border-radius:12px;margin:12px 0}#gallery summary{cursor:pointer;color:#1e5344;font-weight:600}#views{display:flex;gap:6px;margin:10px 0}#views button{flex:1;font-size:14px}#shot{width:100%;max-height:360px;object-fit:contain;display:block}#status5{display:block;margin-top:5px;color:#775233}#measure{padding:10px;background:#f9ecdb}#measure input{width:100px}#measure button{margin:4px}#grid button{overflow-wrap:anywhere}#views{display:grid;grid-template-columns:repeat(3,1fr)}#views button{padding:8px 2px}#shot{max-height:60vh}#quick{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}#quick button{font-size:14px;padding:7px 10px;flex:auto}#quick .active{background:#19483c;color:white}.modes{display:flex;flex-wrap:wrap;gap:8px 18px;padding:8px 0}.modes input{width:auto;accent-color:#19483c}#stage{scroll-margin-top:10px}.switch7{display:flex;gap:4px;padding:4px;background:#e8ebe6;border-radius:12px}.switch7 button{flex:1;border:0;padding:7px;font-weight:600}#note7{display:block;margin:5px 2px 10px;font-size:13px}#status5{display:block}#quick button{padding:8px 5px}#quick{display:grid;grid-template-columns:repeat(4,1fr)}@media(max-width:390px){#quick button{font-size:12px;padding:9px 1px}}#stage.live{height:46svh}</style>
 <header><b>靈魂之窗<br><small>中山南西店</small></b><button id="add">＋ 門市建檔</button></header>
-<main><small>NANXI 0.6　／　試用版</small><h1>挑一副，戴戴看</h1>
-<div id="stage"><img id="hero" alt="鏡框正面"><span id="tag"></span><video muted playsinline hidden></video><canvas hidden></canvas><canvas id="portrait" hidden></canvas></div><div id="quick"></div><div id="tools" hidden><div id="guide"></div><button id="repick">重點雙眼</button> <button id="clearphoto">清除照片</button></div>
-<div class="row"><h2 id="name"></h2><strong id="price"></strong></div><div id="spec"></div><small id="status5"></small>
+<main><small>NANXI 0.7　／　試用版</small><h1>挑一副，戴戴看</h1>
+<div id="stage"><img id="hero" alt="鏡框正面"><span id="tag"></span><video muted playsinline hidden></video><canvas hidden></canvas><canvas id="portrait" hidden></canvas></div><div id="quick"></div><div id="compare"><div class="switch7"><button id="base7">原始比例</button><button id="fit7">實戴對照</button></div><small id="note7" aria-live="polite"></small></div><div id="tools" hidden><div id="guide"></div><button id="repick">重點雙眼</button> <button id="clearphoto">清除照片</button></div>
+<div class="row"><h2 id="name"></h2><strong id="price"></strong></div><div id="spec"></div>
 
-<details id="gallery"><summary>查看棚拍與商品資料</summary><div id="views"></div><img id="shot" alt="門市棚拍"><small>門市內測用。原照保留價標，角度僅供參考。</small></details>
+<details id="gallery"><summary>查看棚拍與商品資料</summary><small id="status5"></small><div id="views"></div><img id="shot" alt="門市棚拍"><small>門市內測用。原照保留價標，角度僅供參考。</small></details>
 <nav><button class="primary" id="start">開啟前鏡頭試戴</button><label class="btn" id="use">照片試戴<input type="file" accept="image/*" id="choose" hidden></label><button id="heart"></button></nav>
 <div id="msg" role="status"></div>
 <div class="modes"><label id="matlabel"><input type="checkbox" id="material" checked> 黑白底合成</label><label id="armlabel"><input type="checkbox" id="arms"> 微轉頭顯示鏡腳（相機限定）</label></div><details><summary>試戴設定　·　瞳距、比例與位置</summary>
 <label>參考瞳距（mm，預設 60）<input type="number" id="pd" min="40" max="85" value="60"></label>
-<label>左右位置　<span id="offset">0 mm</span><input id="shift" type="range" min="-10" max="10" step="0.5" value="0"></label><label>上下位置<input type="range" id="dy" min="-25" max="25" value="0"></label><label>框寬微調　<span id="factor">100%</span><input type="range" id="scale" min="85" max="115" value="100"></label><label><input type="checkbox" checked id="shade"> 柔和投影</label><button id="restore">重設比例與位置</button></details>
+<label>左右位置　<span id="offset">0 mm</span><input id="shift" type="range" min="-10" max="10" step="0.5" value="0"></label><label>上下位置<input type="range" id="dy" min="-25" max="25" value="0"></label><label>當前模式微調　<span id="factor">100%</span><input type="range" id="scale" min="85" max="115" value="100"></label><label><input type="checkbox" checked id="shade"> 柔和投影</label><button id="restore">重設比例與位置</button></details>
 <small>鏡框和鏡腳為 2D 示意，尺寸與舒適度請到店確認。選正面近照，依序點兩眼瞳孔即可離線試戴。相機需連網載入模型。人像僅供本機預覽。</small>
 <nav><input type="search" id="search" placeholder="搜尋品牌、型號或顏色"><button style="flex:none" id="filter">我的收藏</button></nav><div id="grid"></div>
 <small>四款取自門市商品照，價格依拍攝時標籤。建檔和收藏僅保存在此瀏覽器。</small><button hidden id="remove">移除此款</button></main>
@@ -64,9 +64,20 @@ id('shot').src=cur.photos[j];id('shot').alt=cur.n+' '+labels[j]
 let bar=id('views');bar.replaceChildren()
 cur.photos.forEach((_,k)=>{let b=document.createElement('button');b.textContent=labels[k];b.className=k===j?'active':'';b.onclick=()=>showView(k);bar.append(b)})
 }
+const profiles7={10:[1.07,.35],11:[1.06,.38],12:[1.08,.37],13:[1.08,.33]}
+let trial7=false
+function info7(){
+ const p=profiles7[cur.key]
+ id('compare').hidden=!p
+ id('base7').className=trial7?'':'active';id('fit7').className=trial7?'active':''
+ for(let k of ['base7','fit7'])id(k).setAttribute?.('aria-pressed',String((k==='fit7')===trial7))
+ id('note7').textContent=p&&trial7?'本款顯示寬度約 +'+Math.round(100*(p[0]-1))+'%，高度依實戴照調整。僅供單人對照。':'依框總寬與瞳距顯示。可切換實戴對照比較。'
+}
+function toggle7(t){trial7=t;info7();redraw()}
+id('base7').onclick=()=>toggle7(false);id('fit7').onclick=()=>toggle7(true)
 let prevKey,temple=new Image()
 id('material').onchange=()=>{render();redraw()}
-function render(){
+function render(){info7();
 let layer=cur.old&&!id('material').checked?cur.old:cur.img
 id('matlabel').hidden=!cur.old;id('armlabel').hidden=!cur.arm
 let quick=id('quick');quick.replaceChildren()
@@ -78,7 +89,7 @@ if(!cur.photos)id('shot').removeAttribute?.('src')
 id('status5').textContent=cur.note|| '本機建檔'
 id('start').disabled=!cur.w
 
-if(hero.src!==layer)hero.src=layer;if(prevKey!==cur.key){prevKey=cur.key;if(id('scale')){id('scale').value=100;id('dy').value=0;id('factor').textContent='100%'}};id('name').textContent=cur.n;id('spec').textContent=(cur.size?cur.size+' mm　｜　':'')+(cur.w?(cur.key===13?'總寬約 ':'總寬 ')+cur.w+' mm':'總寬待確認 · 暫停比例試戴');id('price').textContent='NT$ '+Number(cur.p).toLocaleString('en-US');id('tag').textContent=typeof cur.key==='number'?'NANXI  /  0.6':'LOCAL';id('heart').textContent=likes.includes(cur.key)?'♥ 已收藏':'♡ 收藏';id('remove').hidden=typeof cur.key==='number'
+if(hero.src!==layer)hero.src=layer;if(prevKey!==cur.key){prevKey=cur.key;if(id('scale')){id('scale').value=100;id('dy').value=0;id('factor').textContent='100%'}};id('name').textContent=cur.n;id('spec').textContent=(cur.size?cur.size+' mm　｜　':'')+(cur.w?(cur.key===13?'總寬約 ':'總寬 ')+cur.w+' mm':'總寬待確認 · 暫停比例試戴');id('price').textContent='NT$ '+Number(cur.p).toLocaleString('en-US');id('tag').textContent=typeof cur.key==='number'?'NANXI  /  0.7':'LOCAL';id('heart').textContent=likes.includes(cur.key)?'♥ 已收藏':'♡ 收藏';id('remove').hidden=typeof cur.key==='number'
 let grid=id('grid');grid.replaceChildren()
 for(let x of items.filter(x=>(!only||likes.includes(x.key))&&x.n.toLowerCase().includes(id('search').value.trim().toLowerCase()))){
 let b=document.createElement('button'),im=new Image(),s=document.createElement('small');im.src=x.img;s.textContent=(x.w?(x.key===13?'約 ':'')+x.w+' mm':'待量寬')+' · NT$ '+Number(x.p).toLocaleString('en-US');b.append(im,x.n,document.createElement('br'),s);b.onclick=()=>{if(!x.w)stopCam();cur=x;render();if(!x.w)redraw();id('stage').scrollIntoView({block:'start'})};if(cur===x)b.className='chosen';grid.append(b)}
@@ -183,17 +194,17 @@ function redraw(){
  let [[x,y],[a,b]]=points.slice().sort((u,z)=>u[0]-z[0])
  drawFit(pens,(x+a)/2,(y+b)/2,Math.hypot(a-x,b-y),Math.atan2(b-y,a-x),false)
  }
- id('guide').textContent=!cur.w?'請先輸入此款外總寬。':['點一下畫面左側的瞳孔中心。','再點畫面右側的瞳孔中心。','已定位，可切換鏡框或調整高度及比例。'][points.length]
+ id('guide').textContent=!cur.w?'請先輸入此款外總寬。':['點一下畫面左側的瞳孔中心。','再點畫面右側的瞳孔中心。','已定位，可用同一張照片切換比例或款式。'][points.length]
 }
 function drawFit(g,x,y,d,ang,mirror,turn=0){if(!cur.w)return;
- let pd=id('pd').validity.valid&&id('pd').value?+id('pd').value:60,w=d*cur.w/pd*id('scale').value/100,h=w*hero.naturalHeight/hero.naturalWidth
+ let profile=trial7&&profiles7[cur.key],anchor7=profile?profile[1]:(cur.anchor??.39);let pd=id('pd').validity.valid&&id('pd').value?+id('pd').value:60,w=d*cur.w/pd*(profile?profile[0]:1)*id('scale').value/100,h=w*hero.naturalHeight/hero.naturalWidth
  g.save();g.translate(x,y);g.rotate(ang);if(mirror)g.scale(-1,1)
  g.translate((+id('shift').value||0)*d/pd,0)
  if(mirror&&id('arms').checked&&cur.arm&&temple.naturalWidth&&Math.abs(turn)>.075&&Math.abs(turn)<.38){
  g.save();g.scale(-Math.sign(turn),1);g.globalAlpha=Math.min(1,(Math.abs(turn)-.075)*12,(.38-Math.abs(turn))*15)
- g.drawImage(temple,w*.484,h*(cur.joint-(cur.anchor??.39))+d*id('dy').value/100-w*.05,w*Math.min(.24,Math.abs(turn)*.67),w*.1);g.restore()}
+ g.drawImage(temple,w*.484,h*(cur.joint-anchor7)+d*id('dy').value/100-w*.05,w*Math.min(.24,Math.abs(turn)*.67),w*.1);g.restore()}
  if(id('shade').checked){g.shadowColor='rgba(39,19,9,.33)';g.shadowBlur=w*.012;g.shadowOffsetY=w*.013}
- g.drawImage(hero,-w/2,-h*(cur.anchor??.39)+d*id('dy').value/100,w,h);g.restore()
+ g.drawImage(hero,-w/2,-h*anchor7+d*id('dy').value/100,w,h);g.restore()
 }
 function leavePhoto(){
  face=null;points.length=0;photo.width=1;photo.height=1;photo.hidden=id('tools').hidden=true;id('stage').classList.remove('still');choose.value=''
