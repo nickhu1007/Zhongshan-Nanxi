@@ -77,10 +77,10 @@ body:not(.staff100) .staffOnly{display:none!important}
 #picks11>div{margin-top:5px}
 #picks11 i{display:inline-block;width:15px;height:15px;border-radius:50%;margin-right:9px;vertical-align:-2px;border:1px solid #0002}
 #tip11{display:block;margin-top:5px}
-</style>
+#stage.live video{pointer-events:none}#stage.live canvas{inset:0}#live111{margin:6px 0}#live111 small{display:block}#snap111{width:100%;background:#e4ede6}#snap111:disabled{opacity:.5}#pdBlock111 small[role]{display:block;margin:5px 0 10px}#auto12{padding:6px;font-size:14px}#pd92 input{width:68px;padding:4px}#pd92 input::-webkit-inner-spin-button{display:none}</style>
 <header><b>靈魂之窗 <small>中山南西店</small></b><div><button class="staffOnly" id="next100">下一位</button><button id="mode100">門市模式</button></div></header>
-<main><div id="top100"><h1 id="title100">挑一副，戴戴看</h1><small>NANXI / 1.1</small></div>
-<div id="two100"><section><div id="stage"><img id="hero" alt="鏡框正面"><span id="tag"></span><video muted playsinline hidden></video><canvas hidden></canvas><canvas hidden id="swatch100"></canvas><canvas id="portrait" hidden></canvas><div hidden id="line92"></div><button hidden class="eye92" id="eyeL92" aria-label="拖曳畫面左側瞳孔"></button><button hidden class="eye92" id="eyeR92" aria-label="拖曳畫面右側瞳孔"></button></div><canvas id="lens92" width="396" height="396" hidden></canvas><nav id="actions100"><button class="primary" id="start">開啟前鏡頭試戴</button><label class="btn" id="use">照片試戴<input type="file" accept="image/*" id="choose" hidden></label></nav>
+<main><div id="top100"><h1 id="title100">挑一副，戴戴看</h1><small>NANXI / 1.2</small></div>
+<div id="two100"><section><div id="stage"><img id="hero" alt="鏡框正面"><span id="tag"></span><video muted playsinline hidden></video><canvas hidden></canvas><canvas hidden id="swatch100"></canvas><canvas id="portrait" hidden></canvas><div hidden id="line92"></div><button hidden class="eye92" id="eyeL92" aria-label="拖曳畫面左側瞳孔"></button><button hidden class="eye92" id="eyeR92" aria-label="拖曳畫面右側瞳孔"></button></div><div id="live111" hidden><button id="snap111" disabled>定格檢查定位</button></div><canvas id="lens92" width="396" height="396" hidden></canvas><nav id="actions100"><button class="primary" id="start">開啟前鏡頭試戴</button><label class="btn" id="use">照片試戴<input type="file" accept="image/*" id="choose" hidden></label></nav>
 <div id="msg" role="status"></div><div id="bar93">
 <button id="tune93" aria-expanded="false" hidden>瞳孔微調</button>
 <button id="height93" aria-expanded="false">鏡框高度</button>
@@ -104,8 +104,8 @@ body:not(.staff100) .staffOnly{display:none!important}
 
 <label class="row"><span>顏色深淺</span><input id="density100" type="range" value="72" min="1" max="95"><output id="out100"></output></label>
 <div class="row"><small>顏色僅供參考，深淺百分比不代表透光率。</small><button id="off11" style="flex:none;padding:9px 6px;white-space:nowrap">清除配色</button></div></div><div id="tray11" hidden><div class="buttons11"><button id="add11"></button><button id="go11" class="primary"></button></div><small id="tip11" role="status"></small><div id="picks11"></div></div></section>
-<div id="pd92"><label for="pd">瞳距 PD <small>選填 · mm</small></label><button id="minus92" aria-label="減少半毫米">−</button><input type="number" id="pd" min="40" max="85" step="0.1" inputmode="decimal" value="60"><button id="plus92" aria-label="增加半毫米">＋</button></div>
-<small>未調整時以 60 mm 預覽。尺寸與舒適度請以實戴為準。</small>
+<div id="pdHome111"></div><div id="pdBlock111"><div id="pd92"><label for="pd">瞳距 PD <small>選填 · mm</small></label><button id="minus92" aria-label="減少半毫米">−</button><input type="number" id="pd" min="40" max="85" step="0.1" inputmode="decimal" placeholder="自動" value=""><button id="plus92" aria-label="增加半毫米">＋</button></div>
+<button id="auto12" hidden>清除 PD，改用自動估算</button><small role="status"></small></div>
 <div id="extra100"><button id="heart"></button><button id="shareBtn100">分享款式 / QR</button></div>
 <details id="gallery"><summary>查看棚拍與商品資料</summary><small id="status5" class="staffOnly"></small><div id="views"></div><img id="shot" alt="門市棚拍"><small>原照保留價標，角度僅供參考。</small></details>
 
@@ -267,7 +267,7 @@ if(!cur.photos)id('shot').removeAttribute?.('src')
 id('status5').textContent=cur.note|| '本機建檔'
 id('start').disabled=!cur.w
 
-if(hero.src!==layer)hero.src=layer;preview100();id('shareBtn100').hidden=!links100[cur.key];if(!masks100[cur.key]&&real100)resetReal100();if(prevKey!==cur.key){prevKey=cur.key;if(id('scale')){id('scale').value=100;id('factor').textContent='100%'}};id('name').textContent=cur.n;id('spec').textContent=(cur.size?cur.size+' mm　｜　':'')+(cur.w?'總寬 '+cur.w+' mm':'總寬待確認 · 暫停比例試戴');id('price').textContent='NT$ '+Number(cur.p).toLocaleString('en-US');id('tag').textContent=typeof cur.key==='number'?'NANXI / 1.1':'LOCAL';id('heart').textContent=likes.includes(cur.key)?'♥ 已收藏':'♡ 收藏';id('remove').hidden=typeof cur.key==='number'
+if(hero.src!==layer)hero.src=layer;preview100();id('shareBtn100').hidden=!links100[cur.key];if(!masks100[cur.key]&&real100)resetReal100();if(prevKey!==cur.key){prevKey=cur.key;if(id('scale')){id('scale').value=100;id('factor').textContent='100%'}};id('name').textContent=cur.n;id('spec').textContent=(cur.size?cur.size+' mm　｜　':'')+(cur.w?'總寬 '+cur.w+' mm':'總寬待確認 · 暫停比例試戴');id('price').textContent='NT$ '+Number(cur.p).toLocaleString('en-US');id('tag').textContent=typeof cur.key==='number'?'NANXI / 1.2':'LOCAL';id('heart').textContent=likes.includes(cur.key)?'♥ 已收藏':'♡ 收藏';id('remove').hidden=typeof cur.key==='number'
 let grid=id('grid');grid.replaceChildren()
 for(let x of items.filter(x=>(!only||likes.includes(x.key))&&x.n.toLowerCase().includes(id('search').value.trim().toLowerCase()))){
 let b=document.createElement('button'),im=new Image(),s=document.createElement('small');im.src=x.img;s.textContent=(x.w?x.w+' mm':'待量寬')+' · NT$ '+Number(x.p).toLocaleString('en-US');b.append(im,x.n,document.createElement('br'),s);b.onclick=()=>{if(!x.w)stopCam();cur=x;render();redraw();id('stage').scrollIntoView({block:'start'})};if(cur===x)b.className='chosen';grid.append(b)}
@@ -467,22 +467,69 @@ for(let [b,step] of [['minus92',-.5],['plus92',.5]])id(b).onclick=()=>{
  const f=id('pd');f.value=Math.max(40,Math.min(85,(+f.value||60)+step));f.oninput()
 }
 id('pd').onfocus=e=>e.target.select()
-id('pd').onblur=e=>{if(!e.target.value||!e.target.validity.valid){e.target.value=60;e.target.oninput();msg('瞳距範圍為 40–85 mm，已恢復 60 mm。')}}
+
+let stillScale12=0,videoScale12=0,history12=[],gap12=0
+const known12=()=>id('pd').validity.valid&&id('pd').value?Number(id('pd').value):0
+function clearVideo12(){history12=[];gap12=0;videoScale12=0}
+function distance12(pair){return Math.hypot(pair[0][0]-pair[1][0],pair[0][1]-pair[1][1])}
+function iris12(f,W,H,pair){
+ // Horizontal iris span, in image pixels. This reference is a population estimate.
+ const d=distance12(pair),ux=(pair[1][0]-pair[0][0])/d,uy=(pair[1][1]-pair[0][1])/d
+ if(!Number.isFinite(d)||d<48)return 0
+ if(f[1]&&Math.abs((f[1].x*W-(pair[0][0]+pair[1][0])/2)*ux+(f[1].y*H-(pair[0][1]+pair[1][1])/2)*uy)>.21*d)return 0
+ const widths=[]
+ for(const j of [468,473]){
+  const center=f[j],a=f[j+1],b=f[j+3]
+  if(![a,b,center].every(p=>p&&p.x>0&&p.x<1&&p.y>0&&p.y<1))return 0
+  const dx=(a.x-b.x)*W,dy=(a.y-b.y)*H,l=Math.hypot(dx,dy)
+  if(l<9||Math.abs(dx*ux+dy*uy)<.9*l||Math.hypot(((a.x+b.x)/2-center.x)*W,((a.y+b.y)/2-center.y)*H)>.18*l)return 0
+  widths.push(l)
+ }
+ const avg=(widths[0]+widths[1])/2
+ if(Math.abs(widths[0]-widths[1])>.15*avg)return 0
+ const scale=avg/11.7
+ return d/scale>=40&&d/scale<=85?scale:0
+}
+function track12(f,W,H,pair){
+ const d=distance12(pair),s=iris12(f,W,H,pair)
+ if(s){gap12=0;history12.push(s/d);if(history12.length>9)history12.shift()}
+ else if(++gap12>6){clearVideo12();return}
+ const sorted=history12.slice().sort((a,b)=>a-b)
+ videoScale12=sorted.length?sorted[Math.floor(sorted.length/2)]*d:0
+}
+function ref12(d,live=false){
+ const scale=live?videoScale12:stillScale12
+ return known12()||(scale?d/scale:60)
+}
+function mode12(){
+ if(known12())return '實測 PD'
+ if(face?stillScale12:videoScale12)return '虹膜估算'
+ if(face?points.length===2:capturePair)return '粗略預覽'
+ return '自動估算'
+}
+function pdInfo111(){
+ const m=mode12(),n=id('pdBlock111').lastElementChild
+ const note=!id('pd').validity.valid?'請輸入 40–85 mm 或清空欄位。':m==='實測 PD'?'依輸入的 PD '+known12()+' mm 換算。換人時請清除或更新。':m==='虹膜估算'?'虹膜估算 · 依雙眼虹膜估計比例，尺寸以實戴為準。':m==='粗略預覽'?'粗略預覽 · 虹膜資料不足，暫以 60 mm 換算。請正面重試或輸入 PD。':'不填也能試戴。系統會嘗試依虹膜估算，有實測 PD 時可輸入。'
+ if(n.textContent!==note)n.textContent=note
+ id('auto12').hidden=!id('pd').value
+}
+id('auto12').onclick=()=>{id('pd').value='';id('pd').oninput()}
+id('pd').onblur=e=>{if(!e.target.validity.valid){e.target.value='';e.target.oninput()}}
 
 async function detect8(){stop92();
  if(!face)return
  const key=++epoch8
- points.length=0;state8='正在找雙眼…也可直接點照片左側瞳孔。';redraw()
+ stillScale12=0;points.length=0;state8='正在找雙眼…也可直接點照片左側瞳孔。';redraw()
  let timer
  try{
  const detector=await Promise.race([imgModel8??=(load8().catch(e=>{imgModel8=null;throw e})),new Promise((_,fail)=>{timer=setTimeout(fail,15000)})])
  if(key!==epoch8)return
  let faces=detector.detect(photo).faceLandmarks
  if(faces.length!==1){state8=faces.length?'有多人，請點同一人的左右瞳孔。':'找不到雙眼，請先點照片左側瞳孔。';return}
- const pair=[faces[0][468],faces[0][473]].map(({x,y})=>[x*photo.width,y*photo.height]).sort((a,b)=>a[0]-b[0])
+ const pair=eyes111(faces[0],photo.width,photo.height);if(!pair)throw Error()
  let dx=pair[1][0]-pair[0][0]
  if(!pair.every(([x,y])=>x>0&&x<photo.width&&y>0&&y<photo.height)||dx<photo.width*.04||Math.abs(pair[1][1]-pair[0][1])>dx*.65)throw Error()
- points.push(...pair);state8='已自動定位。需要調整時請點「瞳孔微調」。'
+ stillScale12=iris12(faces[0],photo.width,photo.height,pair);points.push(...pair);state8='已自動定位。需要調整時請點「瞳孔微調」。'
  }catch{if(key===epoch8)state8='自動定位未完成，請點照片左側瞳孔。'}
  finally{clearTimeout(timer);if(key===epoch8)redraw()}
 }
@@ -494,7 +541,7 @@ function paint9(g,src,W,H,pts,pd,rows){
  const label=(txt,x,y,size,c='#173f36',weight=500)=>{g.font=weight+' '+size+'px "PingFang TC", "Noto Sans CJK TC", Arial, sans-serif';g.fillStyle=c;g.fillText(txt,x,y)}
  g.fillStyle='#f8f6ef';g.fillRect(0,0,1440,2060)
  label('中山南西  /  鏡框試戴',46,70,44,'#173f36',700)
- label('PD  '+pd+' mm',1150,70,32)
+ label(known12()?'PD  '+known12()+' mm':mode12(),1150,70,32)
  label('原始比例',46,146,34)
  label(geo91?'透視試算  ·  '+cm91()+' cm':'實戴對照  ·  試算',738,146,34)
  for(let [r,[t,im]] of rows.entries()){
@@ -513,7 +560,7 @@ function paint9(g,src,W,H,pts,pd,rows){
 }
 id('make9').onclick=async()=>{
  if(real100||!face||points.length!==2)return
- const pd=+id('pd').value
+ const pd=ref12(distance12(points))
  if(!id('pd').validity.valid||!pd){id('guide').textContent='請先填入有效瞳距。';return}
  const key=epoch8,btn=id('make9'),blend=id('material').checked
  btn.disabled=true;btn.textContent='正在製作…'
@@ -532,7 +579,7 @@ id('make9').onclick=async()=>{
 id('dismiss9').onclick=()=>compare9.close()
 compare9.onclose=()=>{id('proof9').removeAttribute('src');id('save9').removeAttribute('href')}
 
-function redraw(){display93();sync92();
+function redraw(){pdInfo111();display93();sync92();
  id("make9").hidden=!face||points.length!==2;
  if(!face)return
  let W=photo.width,H=photo.height
@@ -546,7 +593,7 @@ function redraw(){display93();sync92();
 sync100()
 }
 function drawFit(g,x,y,d,ang,mirror,turn=0){if(!cur.w)return;
- let profile=trial7&&profiles7[cur.key],anchor7=profile?profile[1]:(cur.anchor??.39);let pd=id('pd').validity.valid&&id('pd').value?+id('pd').value:60,w=d*cur.w/pd*(geo91?ratio91(cur):profile?profile[0]:1)*id('scale').value/100,h=w*hero.naturalHeight/hero.naturalWidth
+ let profile=trial7&&profiles7[cur.key],anchor7=profile?profile[1]:(cur.anchor??.39);let pd=ref12(d,mirror),w=d*cur.w/pd*(geo91?ratio91(cur):profile?profile[0]:1)*id('scale').value/100,h=w*hero.naturalHeight/hero.naturalWidth
  g.save();g.translate(x,y);g.rotate(ang);if(mirror)g.scale(-1,1)
  g.translate((+id('shift').value||0)*d/pd,0)
  if(mirror&&id('arms').checked&&cur.arm&&temple.naturalWidth&&Math.abs(turn)>.075&&Math.abs(turn)<.38){
@@ -555,8 +602,8 @@ function drawFit(g,x,y,d,ang,mirror,turn=0){if(!cur.w)return;
  tint100(g,cur,-w/2,-h*anchor7-d*lift93(cur)/pd,w,h); if(id('shade').checked){g.shadowColor='rgba(39,19,9,.15)';g.shadowBlur=w*.012;g.shadowOffsetY=w*.006}
  g.drawImage(hero,-w/2,-h*anchor7-d*lift93(cur)/pd,w,h);g.restore()
 }
-function leavePhoto(){mixes11.length=0;resetReal100();stop92();eye93=0;heights93.clear();panel93('');id('tune93').hidden=true;marks92.forEach(m=>m.hidden=true);id("line92").hidden=true;reading8++;epoch8++;state8="";
- face=null;points.length=0;update11();photo.width=1;photo.height=1;photo.hidden=id('tools').hidden=true;id('stage').classList.remove('still');choose.value=''
+function leavePhoto(){stillScale12=0;mixes11.length=0;resetReal100();stop92();eye93=0;heights93.clear();panel93('');id('tune93').hidden=true;marks92.forEach(m=>m.hidden=true);id("line92").hidden=true;reading8++;epoch8++;state8="";
+ face=null;points.length=0;pdInfo111();update11();photo.width=1;photo.height=1;photo.hidden=id('tools').hidden=true;id('stage').classList.remove('still');choose.value=''
 }
 choose.onchange=async()=>{if(!choose.files.length)return;stopCam();const read8=++reading8;let im=new Image();im.src=URL.createObjectURL(choose.files[0]);try{await im.decode();if(read8!==reading8)return;leavePhoto();face=im;let k=Math.min(1,1800/Math.max(im.width,im.height));photo.width=im.width*k;photo.height=im.height*k;photo.hidden=id('tools').hidden=false;id('stage').classList.add('still');detect8();id('stage').scrollIntoView({block:'start'})}catch{msg('無法讀取這張照片，請選擇 JPG 或 PNG。')}finally{URL.revokeObjectURL(im.src)}}
 photo.onclick=e=>{if(!face||drag92||points.length===2)return;epoch8++;state8="";let r=photo.getBoundingClientRect(),x=(e.clientX-r.left)*photo.width/r.width,y=(e.clientY-r.top)*photo.height/r.height
@@ -565,7 +612,7 @@ photo.onclick=e=>{if(!face||drag92||points.length===2)return;epoch8++;state8="";
 id('repick').onclick=()=>{stop92();eye93=0;epoch8++;state8='';points.length=0;redraw()}
 id('clearphoto').onclick=leavePhoto
 hero.onload=()=>{preview100();redraw()}
-for(let s of ['pd','scale','shade','shift'])id(s).oninput=()=>{id('offset').textContent=id('shift').value+' mm';id('factor').textContent=id('scale').value+'%';redraw()}
+for(let s of ['pd','scale','shade','shift'])id(s).oninput=()=>{if(s==='pd')pdInfo111(true);id('offset').textContent=id('shift').value+' mm';id('factor').textContent=id('scale').value+'%';redraw()}
 id('restore').onclick=()=>{id('shift').value=0;id('scale').value=100;heights93.delete(cur.key);display93();id('scale').oninput()}
 let back=null,painting=false
 const work=id('brush'),brush=work.getContext('2d')
@@ -611,26 +658,61 @@ id('limit').onchange=processPhoto
 id('cut').oninput=processPhoto
 $('form').onsubmit=e=>{e.preventDefault();if(!finder.hidden)return alert("請先確認取景或取消");if(!ready)return alert('請先完成圖片預覽');let png=trimFrame(work);if(!png)return alert('框面範圍太小，請重新取景');let val=s=>id(s).value,x={key:String(Date.now()),n:val('model'),w:+val('width'),size:val('a')+' □ '+val('bridge')+' – '+val('temple'),p:+val('cost'),img:png}
 try{localStorage.setItem('frames',JSON.stringify([x,...custom]))}catch{return alert('本機空間不足，請縮小圖片或移除舊款')};custom.unshift(x);items.unshift(x);cur=x;only=false;id('filter').classList.remove('active');id('search').value='';render();$('dialog').close();e.target.reset();original=null;ready=false;work.hidden=true;id('advice').textContent='';id('result').textContent='';id('method').onchange()}
+const frameSource=document.createElement('canvas'),sourcePen=frameSource.getContext('2d')
+let capturePair=null
+function eyes111(f,W,H){
+ const pair=[f?.[468],f?.[473]]
+ if(!pair.every(p=>p&&p.x>0&&p.x<1&&p.y>0&&p.y<1))return null
+ const xy=pair.map(p=>[W*p.x,H*p.y]).sort((a,b)=>a[0]-b[0])
+ let [[x,y],[a,b]]=xy
+ return a-x<W*.04||Math.abs(y-b)>(a-x)*.65?null:xy
+}
+function snap111(){
+ if(!capturePair||!frameSource.width)return
+ const shot=document.createElement('canvas'),W=shot.width=frameSource.width,H=shot.height=frameSource.height
+ const pen=shot.getContext('2d');pen.translate(W,0);pen.scale(-1,1);pen.drawImage(frameSource,0,0)
+ const pts=capturePair.map(([x,y])=>[W-x,y]).reverse()
+ stillScale12=videoScale12;stopCam();face=shot;photo.width=W;photo.height=H;points.splice(0,points.length,...pts);photo.hidden=id('tools').hidden=false
+ id('stage').classList.add('still');state8='已沿用前鏡頭的雙眼位置。可點「瞳孔微調」檢查中心。';redraw()
+}
+id('snap111').onclick=snap111
+
+function liveUI111(on){
+ id('live111').hidden=!on;id('snap111').disabled=true
+ if(on)id('live111').prepend(id('pdBlock111'))
+ else id('pdHome111').after(id('pdBlock111'))
+}
 let model,run=0,last=-1,pose
 const msg=t=>id('msg').textContent=t
-function stopCam(){run++;v.srcObject?.getTracks().forEach(t=>t.stop());v.srcObject=null;c.hidden=v.hidden=true;id('stage').classList.remove('live');id('start').textContent='開啟前鏡頭試戴';msg('');pose=null;last=-1}
+function stopCam(){run++;capturePair=null;clearVideo12();pdInfo111();liveUI111(false);frameSource.width=0;c.width=0;v.srcObject?.getTracks().forEach(t=>t.stop());v.srcObject=null;c.hidden=v.hidden=true;id('stage').classList.remove('live');id('start').textContent='開啟前鏡頭試戴';msg('');pose=null;last=-1}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCam()})
 id('start').onclick=async()=>{if(!cur.w)return;
 if(id('start').textContent==='關閉鏡頭')return stopCam()
 leavePhoto();let token=++run;id('start').textContent='關閉鏡頭'
 try{msg('請允許使用相機');let stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});if(token!==run)return stream.getTracks().forEach(t=>t.stop());v.srcObject=stream;await v.play();if(token!==run)return
-v.hidden=c.hidden=false;id('stage').classList.add('live');msg('正在載入臉部追蹤…')
+if(token!==run)return;v.hidden=c.hidden=false;id('stage').classList.add('live');msg('正在載入臉部追蹤…')
 if(!model){let base='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',m=await import(base+'/vision_bundle.mjs').catch(()=>import(base+'/+esm'));model=await m.FaceLandmarker.createFromOptions(await m.FilesetResolver.forVisionTasks(base+'/wasm'),{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'},runningMode:'VIDEO',numFaces:1})}
-function frame(){if(token!==run)return
-try{if(v.readyState>=2&&v.currentTime!==last){last=v.currentTime;let W=c.width=v.videoWidth,H=c.height=v.videoHeight,f=model.detectForVideo(v,performance.now()).faceLandmarks[0]
-if(f&&hero.naturalWidth){let l=f[468],r=f[473],dx=(r.x-l.x)*W,dy=(r.y-l.y)*H,raw=[(l.x+r.x)*W/2,(l.y+r.y)*H/2,Math.hypot(dx,dy),Math.atan2(dy,dx)]
-pose=raw.map((x,i)=>pose?.[i]*.45+x*.55||x);let [x,y,d,ang]=pose;let turn=f[1]&&d?((f[1].x*W-x)*Math.cos(ang)+(f[1].y*H-y)*Math.sin(ang))/d:0
-if(Math.abs(turn)<.38){drawFit(ctx,x,y,d,ang,true,turn);msg('請正對鏡頭，可切換下方款式')}else msg('請轉回正面，讓雙眼都入鏡')}else{pose=null;msg('請將臉移入畫面中央')}}
+if(token!==run)return;liveUI111(true);function frame(){if(token!==run)return
+try{if(v.readyState>=2&&v.currentTime!==last){last=v.currentTime;let W=v.videoWidth,H=v.videoHeight
+if(W&&H){
+ if(W!==frameSource.width||H!==frameSource.height){clearVideo12();c.width=frameSource.width=W;c.height=frameSource.height=H}
+ sourcePen.drawImage(v,0,0,W,H)
+ ctx.drawImage(frameSource,0,0)
+ const f=model.detectForVideo(frameSource,performance.now()).faceLandmarks[0],pair=eyes111(f,W,H)
+ capturePair=null
+ if(pair&&hero.complete&&hero.naturalWidth){
+ const [[a,b],[u,q]]=pair,x=(a+u)/2,y=(b+q)/2,d=Math.hypot(u-a,q-b),ang=Math.atan2(q-b,u-a)
+ const turn=f[1]?((f[1].x*W-x)*Math.cos(ang)+(f[1].y*H-y)*Math.sin(ang))/d:0
+ if(Math.abs(turn)<.38){capturePair=pair;track12(f,W,H,pair);drawFit(ctx,x,y,d,ang,true,turn);msg('請正對鏡頭，視線看向鏡頭中央。')}
+ else msg('請轉回正面，讓雙眼都入鏡')
+ }else msg('請將臉移入畫面中央')
+ if(!capturePair)clearVideo12();pdInfo111();id('snap111').disabled=!capturePair
+}}
 requestAnimationFrame(frame)}catch{stopCam();msg('追蹤中斷，請重新開啟。')}}frame()
 }catch(e){if(token!==run)return;let camera=!!v.srcObject;stopCam();msg(camera?'追蹤模型載入失敗，請檢查網路後重試。':'請在 Safari 或 Chrome 開啟 HTTPS 網址，並允許相機權限。')}}
 
 function clean100(){
- stopCam();leavePhoto();kind100=color100=0;id('density100').value=72;id('pd').value=60;id('shift').value=0;id('scale').value=100
+ stopCam();leavePhoto();kind100=color100=0;id('density100').value=72;id('pd').value='';pdInfo111();id('shift').value=0;id('scale').value=100
  id('material').checked=true;id('shade').checked=id('arms').checked=false
  id('dist91').value=40;trial7=geo91=only=false;prevKey=null
  id('filter').classList.remove('active');id('search').value='';id('gallery').open=false
@@ -672,7 +754,7 @@ function clientSheet100(g,src,W,H,pts,pd,rows){
  g.drawImage(im,-fw/2,-fh*t.anchor-d*lift93(t)/pd,fw,fh);g.restore()
  label(t.n.split(' ·')[0],x,y+h+59,40);label('NT$ '+t.p.toLocaleString('en-US'),x+430,y+h+59,32)
  })
- label('依瞳距與自訂高度預覽，實際配戴效果請以到店試戴為準。',46,1385,29)
+ label(mode12()+' · 已套用自訂高度，實際效果請以到店試戴為準。',46,1385,29)
 }
 const small100=matchMedia('(max-width:759px)')
 function arrange100(){
@@ -726,7 +808,7 @@ function export11(custom11){
  const variants=custom11?custom11.map((t,i)=>[t.kind,'ABC'[i]+'   '+t.text,t.strength,t.color]):[[1,'全色',strength],[2,'漸層',strength]]
  variants.forEach(([kind,title,val,col],i)=>{color100=col??origColor;
  kind100=kind;id('density100').value=val
- const top=115+i*576,k=1100/(d*(real100?2.55:Math.max(3.25,cur.w/(+id('pd').value||60)*1.35)))
+ const top=115+i*576,k=1100/(d*(real100?2.55:Math.max(3.25,cur.w/ref12(d)*1.35)))
  g.save();g.beginPath();g.rect(50,top,1100,485);g.clip()
  g.translate(600,top+214);g.scale(k,k);g.translate(-cx,-cy)
  g.drawImage(face,0,0,photo.width,photo.height);(real100?actual100:drawFit)(g,cx,cy,d,ang,false)
@@ -738,4 +820,5 @@ function export11(custom11){
  id('proof9').src=id('save9').href=sheet.toDataURL('image/jpeg',.94);compare9.showModal()
 }
 
+pdInfo111()
 </script></html>
