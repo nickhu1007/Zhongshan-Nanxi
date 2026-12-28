@@ -59,7 +59,7 @@ body:not(.staff100) .staffOnly{display:none!important}
 @media(max-width:480px){header small{display:block}header b{display:block;font-size:15px}#top100 small{font-size:10px;letter-spacing:1px}#top100 h1{font-size:22px}#tools button{padding:7px;font-size:13px}#name{font-size:17px}#price{font-size:15px}}
 #swatch100{transform:none;position:static;width:81%;max-width:480px;height:auto;max-height:75%;grid-area:1/1}
 #hero{grid-area:1/1}#stage:has(#swatch100:not([hidden])) #hero{visibility:hidden}.still #swatch100,.live #swatch100{display:none}
-#tints100{margin:14px 0}#kinds100,#colors100,#change100{display:flex;gap:4px;margin:9px 0}
+#tints100{margin:14px 0}#kinds100,#colors100{display:flex;gap:4px;margin:9px 0}
 #tints100 button{flex:1;padding:9px 0;font-size:14px;touch-action:manipulation}
 #kinds100 [aria-pressed=true]{background:#193e35;color:white}
 #colors100 button{border:1px solid transparent;font-size:13px;padding:5px 0}#colors100 button:before{content:'';display:block;border-radius:50%;width:26px;height:26px;margin:0 auto 4px;background:#161c23}
@@ -67,9 +67,19 @@ body:not(.staff100) .staffOnly{display:none!important}
 #colors100 [aria-pressed=true]{border-color:#19483c;background:#e8eee9}
 #tone100 label{white-space:nowrap;font-size:14px}input{accent-color:#19483c}#density100{flex:1;height:30px}#real100,#save100{margin:4px 0}#align100{padding:10px;background:#ebece6}#align100 label{display:flex;gap:12px;white-space:nowrap}
 @media(max-width:759px){#stage.still{max-width:min(100%,42svh);margin:auto}#stage+#tints100{margin:6px 0}#stage+#tints100 .row:first-child{display:none}#stage+#tints100 #kinds100{margin:6px 0}}
-.box93 button.finish101{background:#193e35;color:white}</style>
+.box93 button.finish101{background:#193e35;color:white}
+#tray11{margin:10px 0;border-top:1px solid #dadad1;padding-top:10px}
+#tray11 .buttons11,#picks11>div{display:flex;gap:6px}
+#tray11 .buttons11 button{flex:1;font-size:14px}
+#tray11 button:disabled{opacity:.55;cursor:default}
+#picks11 button:first-child{flex:1;text-align:left;padding:8px;background:#eeeee8;border:none}
+#picks11 button:last-child{font-size:13px;border:0;color:#715845;padding:8px}
+#picks11>div{margin-top:5px}
+#picks11 i{display:inline-block;width:15px;height:15px;border-radius:50%;margin-right:9px;vertical-align:-2px;border:1px solid #0002}
+#tip11{display:block;margin-top:5px}
+</style>
 <header><b>靈魂之窗 <small>中山南西店</small></b><div><button class="staffOnly" id="next100">下一位</button><button id="mode100">門市模式</button></div></header>
-<main><div id="top100"><h1 id="title100">挑一副，戴戴看</h1><small>NANXI / 1.0.1</small></div>
+<main><div id="top100"><h1 id="title100">挑一副，戴戴看</h1><small>NANXI / 1.1</small></div>
 <div id="two100"><section><div id="stage"><img id="hero" alt="鏡框正面"><span id="tag"></span><video muted playsinline hidden></video><canvas hidden></canvas><canvas hidden id="swatch100"></canvas><canvas id="portrait" hidden></canvas><div hidden id="line92"></div><button hidden class="eye92" id="eyeL92" aria-label="拖曳畫面左側瞳孔"></button><button hidden class="eye92" id="eyeR92" aria-label="拖曳畫面右側瞳孔"></button></div><canvas id="lens92" width="396" height="396" hidden></canvas><nav id="actions100"><button class="primary" id="start">開啟前鏡頭試戴</button><label class="btn" id="use">照片試戴<input type="file" accept="image/*" id="choose" hidden></label></nav>
 <div id="msg" role="status"></div><div id="bar93">
 <button id="tune93" aria-expanded="false" hidden>瞳孔微調</button>
@@ -85,15 +95,15 @@ body:not(.staff100) .staffOnly{display:none!important}
 <button id="U93" aria-label="向上">↑</button><button id="L93" aria-label="向左">←</button><button id="R93" aria-label="向右">→</button><button id="D93" aria-label="向下">↓</button></div></div>
 <small id="pointHint100">每按一次移動 1 像素，讓十字中心對準瞳孔。</small>
 </div>
-<div id="tools" hidden><button id="real100">已戴實框配色</button> <button id="save100" hidden>儲存試戴照</button> <button id="lenses100" hidden>配色比較</button><div id="align100" hidden>實戴配色 · 請選與照片相同的款式<label>鏡片寬<input type="range" min="65" max="140" value="100" id="wide100"></label><label>鏡片高<input type="range" min="65" max="140" value="100" id="tall100"></label></div><div id="guide" role="status"></div><div class="row"><small class="staffOnly" id="read92"></small></div><button class="primary" id="make9" hidden>四款比較圖</button><button id="repick">手動定位</button> <button id="retry8">自動定位</button> <button id="clearphoto">清除照片</button></div></section>
+<div id="tools" hidden><button id="real100">已戴實框配色</button> <button id="save100" hidden>儲存試戴照</button> <button id="lenses100" hidden>全色與漸層比較</button><div id="align100" hidden>實戴配色 · 請選與照片相同的款式<label>鏡片寬<input type="range" min="65" max="140" value="100" id="wide100"></label><label>鏡片高<input type="range" min="65" max="140" value="100" id="tall100"></label></div><div id="guide" role="status"></div><div class="row"><small class="staffOnly" id="read92"></small></div><button class="primary" id="make9" hidden>四款比較圖</button><button id="repick">手動定位</button> <button id="retry8">自動定位</button> <button id="clearphoto">清除照片</button></div></section>
 <section><div id="quick"></div><div class="row"><h2 id="name"></h2><strong id="price"></strong></div><div id="spec"></div>
 
 <section id="tints100"><div class="row"><b>鏡片配色</b><small>效果示意</small></div>
-<div id="kinds100"><button>透明</button><button>全色</button><button>漸層</button><button>變色</button></div>
+<div id="kinds100"><button>全色</button><button>漸層</button></div>
 <div id="tone100" hidden><div id="colors100"><button>煙灰</button><button>茶棕</button><button>墨綠</button><button>靛藍</button><button>玫瑰</button></div>
-<div id="change100"><button>室內</button><button>半戶外</button><button>戶外</button></div>
-<label class="row"><span id="densityText100"></span><input id="density100" type="range" value="72" min="0" max="95"><output id="out100"></output></label>
-<small>深淺為畫面模擬值，無法代表實際透光率或變色速度。</small></div></section>
+
+<label class="row"><span>顏色深淺</span><input id="density100" type="range" value="72" min="1" max="95"><output id="out100"></output></label>
+<div class="row"><small>顏色僅供參考，深淺百分比不代表透光率。</small><button id="off11" style="flex:none;padding:9px 6px;white-space:nowrap">清除配色</button></div></div><div id="tray11" hidden><div class="buttons11"><button id="add11"></button><button id="go11" class="primary"></button></div><small id="tip11" role="status"></small><div id="picks11"></div></div></section>
 <div id="pd92"><label for="pd">瞳距 PD <small>選填 · mm</small></label><button id="minus92" aria-label="減少半毫米">−</button><input type="number" id="pd" min="40" max="85" step="0.1" inputmode="decimal" value="60"><button id="plus92" aria-label="增加半毫米">＋</button></div>
 <small>未調整時以 60 mm 預覽。尺寸與舒適度請以實戴為準。</small>
 <div id="extra100"><button id="heart"></button><button id="shareBtn100">分享款式 / QR</button></div>
@@ -199,15 +209,15 @@ function preview100(){
  let g=canvas.getContext('2d');tint100(g,cur,0,0,canvas.width,canvas.height);g.drawImage(hero,0,0)}
  id('tone100').hidden=!kind100
  id('out100').textContent=id('density100').value+'%'
- id('densityText100').textContent=kind100===3?'室內 → 戶外':'顏色深淺'
- id('change100').hidden=kind100!==3
- for(const [i,b] of [...id('kinds100').children].entries())b.setAttribute('aria-pressed',i===kind100)
+
+
+ for(const [i,b] of [...id('kinds100').children].entries())b.setAttribute('aria-pressed',i+1===kind100)
  for(const [i,b] of [...id('colors100').children].entries())b.setAttribute('aria-pressed',i===color100)
 }
 function paint100(){preview100();redraw()}
-for(let [i,b] of [...id('kinds100').children].entries())b.onclick=()=>{kind100=i;paint100()}
+for(let [i,b] of [...id('kinds100').children].entries())b.onclick=()=>{kind100=i+1;paint100()}
 for(let [i,b] of [...id('colors100').children].entries())b.onclick=()=>{color100=i;paint100()}
-for(let [i,b] of [...id('change100').children].entries())b.onclick=()=>{id('density100').value=[5,38,80][i];paint100()}
+
 for(let k of ['wide100','tall100','density100'])id(k).oninput=paint100
 function resetReal100(){
  real100=false;id('real100').textContent='已戴實框配色';id('align100').hidden=true
@@ -224,8 +234,8 @@ id('real100').onclick=()=>{
  id('pd92').hidden=true
  if(!kind100)kind100=1;paint100();id('stage').scrollIntoView()
 }
-function sync100(){
- id('lenses100').hidden=!masks100[cur.key]||points.length!==2;id('save100').hidden=!face||points.length!==2
+function sync100(){update11();
+ id('lenses100').hidden=!kind100||!masks100[cur.key]||points.length!==2;id('save100').hidden=!face||points.length!==2
  id('tune93').textContent=real100?'鏡片微調':'瞳孔微調'
  id('left93').textContent=real100?'左鏡片':'畫面左眼';id('right93').textContent=real100?'右鏡片':'畫面右眼'
  id('pointHint100').textContent=real100?'用方向鍵對準鏡片中心。':'每按一次移動 1 像素，讓十字中心對準瞳孔。'
@@ -257,7 +267,7 @@ if(!cur.photos)id('shot').removeAttribute?.('src')
 id('status5').textContent=cur.note|| '本機建檔'
 id('start').disabled=!cur.w
 
-if(hero.src!==layer)hero.src=layer;preview100();id('shareBtn100').hidden=!links100[cur.key];if(!masks100[cur.key]&&real100)resetReal100();if(prevKey!==cur.key){prevKey=cur.key;if(id('scale')){id('scale').value=100;id('factor').textContent='100%'}};id('name').textContent=cur.n;id('spec').textContent=(cur.size?cur.size+' mm　｜　':'')+(cur.w?'總寬 '+cur.w+' mm':'總寬待確認 · 暫停比例試戴');id('price').textContent='NT$ '+Number(cur.p).toLocaleString('en-US');id('tag').textContent=typeof cur.key==='number'?'NANXI / 1.0.1':'LOCAL';id('heart').textContent=likes.includes(cur.key)?'♥ 已收藏':'♡ 收藏';id('remove').hidden=typeof cur.key==='number'
+if(hero.src!==layer)hero.src=layer;preview100();id('shareBtn100').hidden=!links100[cur.key];if(!masks100[cur.key]&&real100)resetReal100();if(prevKey!==cur.key){prevKey=cur.key;if(id('scale')){id('scale').value=100;id('factor').textContent='100%'}};id('name').textContent=cur.n;id('spec').textContent=(cur.size?cur.size+' mm　｜　':'')+(cur.w?'總寬 '+cur.w+' mm':'總寬待確認 · 暫停比例試戴');id('price').textContent='NT$ '+Number(cur.p).toLocaleString('en-US');id('tag').textContent=typeof cur.key==='number'?'NANXI / 1.1':'LOCAL';id('heart').textContent=likes.includes(cur.key)?'♥ 已收藏':'♡ 收藏';id('remove').hidden=typeof cur.key==='number'
 let grid=id('grid');grid.replaceChildren()
 for(let x of items.filter(x=>(!only||likes.includes(x.key))&&x.n.toLowerCase().includes(id('search').value.trim().toLowerCase()))){
 let b=document.createElement('button'),im=new Image(),s=document.createElement('small');im.src=x.img;s.textContent=(x.w?x.w+' mm':'待量寬')+' · NT$ '+Number(x.p).toLocaleString('en-US');b.append(im,x.n,document.createElement('br'),s);b.onclick=()=>{if(!x.w)stopCam();cur=x;render();redraw();id('stage').scrollIntoView({block:'start'})};if(cur===x)b.className='chosen';grid.append(b)}
@@ -545,8 +555,8 @@ function drawFit(g,x,y,d,ang,mirror,turn=0){if(!cur.w)return;
  tint100(g,cur,-w/2,-h*anchor7-d*lift93(cur)/pd,w,h); if(id('shade').checked){g.shadowColor='rgba(39,19,9,.15)';g.shadowBlur=w*.012;g.shadowOffsetY=w*.006}
  g.drawImage(hero,-w/2,-h*anchor7-d*lift93(cur)/pd,w,h);g.restore()
 }
-function leavePhoto(){resetReal100();stop92();eye93=0;heights93.clear();panel93('');id('tune93').hidden=true;marks92.forEach(m=>m.hidden=true);id("line92").hidden=true;reading8++;epoch8++;state8="";
- face=null;points.length=0;photo.width=1;photo.height=1;photo.hidden=id('tools').hidden=true;id('stage').classList.remove('still');choose.value=''
+function leavePhoto(){mixes11.length=0;resetReal100();stop92();eye93=0;heights93.clear();panel93('');id('tune93').hidden=true;marks92.forEach(m=>m.hidden=true);id("line92").hidden=true;reading8++;epoch8++;state8="";
+ face=null;points.length=0;update11();photo.width=1;photo.height=1;photo.hidden=id('tools').hidden=true;id('stage').classList.remove('still');choose.value=''
 }
 choose.onchange=async()=>{if(!choose.files.length)return;stopCam();const read8=++reading8;let im=new Image();im.src=URL.createObjectURL(choose.files[0]);try{await im.decode();if(read8!==reading8)return;leavePhoto();face=im;let k=Math.min(1,1800/Math.max(im.width,im.height));photo.width=im.width*k;photo.height=im.height*k;photo.hidden=id('tools').hidden=false;id('stage').classList.add('still');detect8();id('stage').scrollIntoView({block:'start'})}catch{msg('無法讀取這張照片，請選擇 JPG 或 PNG。')}finally{URL.revokeObjectURL(im.src)}}
 photo.onclick=e=>{if(!face||drag92||points.length===2)return;epoch8++;state8="";let r=photo.getBoundingClientRect(),x=(e.clientX-r.left)*photo.width/r.width,y=(e.clientY-r.top)*photo.height/r.height
@@ -671,16 +681,50 @@ function arrange100(){
 }
 small100.addEventListener('change',arrange100)
 new MutationObserver(arrange100).observe(id('stage'),{attributes:true,attributeFilter:['class']})
-id('lenses100').onclick=()=>{
+id('off11').onclick=()=>{kind100=0;paint100()}
+const mixes11=[]
+function pick11(){
+ const strength=Number(id('density100').value)
+ const kind= strength ? kind100 : 0
+ const color=kind?color100:0
+ const type=['','全色','漸層'][kind]
+ const text=kind?id('colors100').children[color].textContent+' '+type:''
+ return {kind,color,strength:kind?strength:0,text}
+}
+function update11(){
+ const n=mixes11.length,item=pick11(),list=id('picks11')
+ const same=mixes11.some(t=>t.kind===item.kind&&t.color===item.color&&t.strength===item.strength)
+ id('tray11').hidden=!face||points.length!==2||!masks100[cur.key]||(!n&&!kind100)
+ id('add11').disabled=!kind100||same||n===3
+ id('add11').textContent=(same?'已加入':n===3?'已選滿':'＋ 加入配色')+' '+n+'/3'
+ id('go11').disabled=n<2
+ id('go11').textContent=n>=2?'比較 '+n+' 種配色':'自選比較'
+ id('tip11').textContent=n===0?'挑選 2 至 3 種配色，用同一副鏡框比較。':n===3?'點方案可預覽，移除後可加入新配色。':n===1?'再選一種顏色、效果或深淺，加入後即可比較。':'可直接比較，或再加入一種配色。'
+ list.replaceChildren()
+ mixes11.forEach((t,i)=>{
+ const row=document.createElement('div'),see=document.createElement('button'),del=document.createElement('button'),dot=document.createElement('i')
+ dot.style.background=t.kind?'rgb('+colors100[t.color]+')':'white'
+ see.append(dot,'ABC'[i]+'　'+t.text+(t.kind?' · '+t.strength+'%':''))
+ see.onclick=()=>{kind100=t.kind;color100=t.color;if(t.kind)id('density100').value=t.strength;paint100()}
+ del.textContent='移除';del.setAttribute('aria-label','移除方案 '+'ABC'[i]);del.onclick=()=>{mixes11.splice(i,1);update11()}
+ row.append(see,del);list.append(row)
+ })
+}
+id('add11').onclick=()=>{if(!id('add11').disabled&&mixes11.length<3)mixes11.push(pick11());update11()}
+id('go11').onclick=()=>{if(mixes11.length>=2)export11(mixes11)}
+update11()
+
+id('lenses100').onclick=()=>export11(null)
+function export11(custom11){
  if(!face||!hero.complete||!hero.naturalWidth||points.length!==2)return
  const [[x,y],[a,b]]=points,d=Math.hypot(a-x,b-y),ang=Math.atan2(b-y,a-x),cx=(x+a)/2,cy=(y+b)/2
- let sheet=document.createElement('canvas');sheet.width=1200;sheet.height=1920
- const g=sheet.getContext('2d'),was=kind100,strength=id('density100').value
- g.fillStyle='#faf9f5';g.fillRect(0,0,1200,1920);g.fillStyle='#183e37';g.font='bold 40px sans-serif'
- g.fillText('中山南西  /  '+cur.n.split(' ·')[0]+'   ·   '+id('colors100').children[color100].textContent,50,75)
+ let sheet=document.createElement('canvas');sheet.width=1200;sheet.height=1920-((!custom11||custom11.length===2)?576:0)
+ const g=sheet.getContext('2d'),origColor= color100,was=kind100,strength=id('density100').value
+ g.fillStyle='#faf9f5';g.fillRect(0,0,1200,sheet.height);g.fillStyle='#183e37';g.font='bold 40px sans-serif'
+ g.fillText('中山南西  /  '+cur.n.split(' ·')[0]+'   ·   '+(custom11?'自選配色':id('colors100').children[color100].textContent),50,75)
  try{
- const variants=was===3?[[3,'室內',5],[3,'半戶外',38],[3,'戶外',80]]:[[0,'透明',0],[1,'全色',strength],[2,'漸層',strength]]
- variants.forEach(([kind,title,val],i)=>{
+ const variants=custom11?custom11.map((t,i)=>[t.kind,'ABC'[i]+'   '+t.text,t.strength,t.color]):[[1,'全色',strength],[2,'漸層',strength]]
+ variants.forEach(([kind,title,val,col],i)=>{color100=col??origColor;
  kind100=kind;id('density100').value=val
  const top=115+i*576,k=1100/(d*(real100?2.55:Math.max(3.25,cur.w/(+id('pd').value||60)*1.35)))
  g.save();g.beginPath();g.rect(50,top,1100,485);g.clip()
@@ -688,9 +732,9 @@ id('lenses100').onclick=()=>{
  g.drawImage(face,0,0,photo.width,photo.height);(real100?actual100:drawFit)(g,cx,cy,d,ang,false)
  g.restore();g.font='34px sans-serif';g.fillText(title+(kind?'  ·  '+val+'%':''),50,top+537)
  })
- }finally{kind100=was;id('density100').value=strength}
- g.font='26px sans-serif';g.fillText('配色僅供參考，百分比為模擬深淺，非鏡片透光率。',50,1880)
- id('save9').textContent='下載配色圖';id('save9').download='Nanxi-lenses.jpg'
+ }finally{color100=origColor;kind100=was;id('density100').value=strength}
+ g.font='26px sans-serif';g.fillText('配色僅供參考，百分比為模擬深淺，非鏡片透光率。',50,sheet.height-40)
+ id('save9').textContent='下載配色圖';id('save9').download=custom11?'Nanxi-selection.jpg':'Nanxi-lenses.jpg'
  id('proof9').src=id('save9').href=sheet.toDataURL('image/jpeg',.94);compare9.showModal()
 }
 
