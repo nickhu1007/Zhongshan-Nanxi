@@ -27,6 +27,26 @@ textarea{width:100%;display:block;background:#fffaf1;border:1px solid #bbaa95;pa
 <p>只新增本機缺少的款式，保留原有商品與草稿。公開型錄沒有條碼及售價。私人備份請自行保管。</p></div>
 <button class=main id=cloudLogin>登入門市雲端</button><p>登入店長後可儲存雲端草稿或上架。換裝置請先比對私人商品，避免覆蓋其他人更新。</p>
 </section>
+<style>
+#retouch{padding:0;border:0;color:#392b20;background:#faf5eb;width:min(100vw,1200px);max-width:100vw;height:94vh;height:94dvh;max-height:100dvh;margin:auto;overflow:auto}
+#retouch[open]{display:flex;flex-direction:column}
+#retouch::backdrop{background:#1c1513cf}
+#retouch .tools7{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 12px;flex:none}
+#retouch button{width:auto;min-height:42px;margin:0;padding:7px 11px;font-size:15px;line-height:1.2}
+#retouch button[aria-pressed=true]{color:white;background:#8a341e}
+#retouch input{width:105px;margin:0;padding:0;accent-color:#89371e}
+#area7{flex:1;min-height:144px;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#e6c7ab}
+#area7 canvas{position:absolute;max-width:none;max-height:none;transform-origin:0 0;left:0;top:0;pointer-events:none}
+#ring7{position:absolute;pointer-events:none;border:1px solid white;box-shadow:0 0 0 1px black;border-radius:50%;transform:translate(-50%,-50%)}
+#retouch small{padding:0 12px 10px;font-size:13px}
+</style>
+<dialog id=retouch aria-label="局部修邊">
+<div class=tools7><strong style="margin-right:auto">局部修邊</strong><button id=cancel7>取消</button><button id=apply7 class=main>套用修邊</button></div>
+<div id=area7><canvas id=canvas7></canvas><i id=ring7 hidden></i></div>
+<div class=tools7><button id=restore7>還原原照</button><button id=erase7>擦除</button><button id=pan7>移動</button><button id=undo7>復原</button><button id=redo7>重做</button></div>
+<div class=tools7><label for=size7 style="margin:0">筆刷</label><input type=range min=2 max=60 value=10 id=size7><output id=diam7>10 px</output><button id=minus7 aria-label="縮小">−</button><button id=fit7>全框</button><button id=plus7 aria-label="放大">＋</button><button id=color7>底色</button></div>
+<small id=tip7>放大後用「移動」拖曳。還原時請避開價標、條碼與鏡腳。</small>
+</dialog>
 <dialog id=view23><button id=close23>關閉顧客預覽　×　僅本機</button><iframe title="顧客預覽" id=frame23 allow="camera"></iframe></dialog>
 
 <div class=row><h1>商品庫存</h1><button class=red id=demo>體驗範例資料</button></div>
@@ -58,7 +78,7 @@ textarea{width:100%;display:block;background:#fffaf1;border:1px solid #bbaa95;pa
 <label>內緣調整 <output id="meter">0</output> px<input type="range" min="-4" max="4" step="1" value="0" id="offset"></label>
 <small>往左保留更多框緣，往右清除更多鏡片。透明 PNG 直接匯入。</small>
 <label class=file>選擇正面原照或透明 PNG<input id=front type=file accept="image/*"></label>
-<img id=cut alt="去背預覽" hidden>
+<button type="button" class="main" hidden id="brush7">局部修邊 · 還原／擦除</button><img id=cut alt="去背預覽" hidden>
 <p id=hint role=status>使用淺色背景，完整拍入左右框角。選擇材質後上傳原照。</p>
 <div class="grid" id="labActions" hidden><button type="button" id="bgLab">切換底色</button><button type="button" id="pngLab">下載 PNG</button></div>
 <h2>商品展示照 <small>最多 4 張</small></h2>
@@ -96,7 +116,7 @@ textarea{width:100%;display:block;background:#fffaf1;border:1px solid #bbaa95;pa
 <div class=grid><button id=wipe class=file>清空</button><button id=review class=main>核對條碼</button></div>
 <p id=outcome role=status></p><div id=reviewList></div><button id=apply class=main hidden>確認異動</button>
 </section>
-<footer><small>中山南西　／　STUDIO LAB 06.1　·　門市雲端</small></footer>
+<footer><small>中山南西　／　STUDIO LAB 06.2　·　門市雲端</small></footer>
 <script>
 const $=k=>document.getElementById(k),fields=['bar','brand','model','series','color','price','arrival','a','bridge','arm','width']
 $('sizes').innerHTML=['鏡片寬','鼻橋寬','鏡腳長','正面總寬'].map((n,i)=>'<label>'+n+'<input type=number step=0.1 min='+(i===3?60:1)+' max=220 id='+fields[i+7]+'></label>').join('')
@@ -116,7 +136,7 @@ function commit(next,done){
  for(let r of rows)if(!next.some(x=>x.key===r.key))st.delete(r.key)
  for(let r of next)if(!rows.includes(r))st.put(r)
 }
-function page(k){job++;lastSource=null;stopReader();if(k!=='moves'){$('pw').value='';invalidate();$('codes').value=''};for(let n of ['list','edit','data','moves'])$(n).hidden=n!==k;['inventory','add','tools','movesBtn'].forEach((n,i)=>$(n).className=['list','edit','data','moves'][i]===k?'on':'');scrollTo(0,0)}
+function page(k){job++;lastSource=null;source7=null;stopReader();if(k!=='moves'){$('pw').value='';invalidate();$('codes').value=''};for(let n of ['list','edit','data','moves'])$(n).hidden=n!==k;['inventory','add','tools','movesBtn'].forEach((n,i)=>$(n).className=['list','edit','data','moves'][i]===k?'on':'');scrollTo(0,0)}
 function home(){page('list');draw()}
 function draw(){summary4();
  let a=data(),q=$('query').value.trim().toLowerCase(),b=$('kind').value
@@ -146,7 +166,7 @@ function edit(key,prefill){
  img=r.img||'';imgs=r.photos||[];$('ready').checked=!!r.ready;$('remove').hidden=!current
  preview()
 }
-function preview(){$('labActions').hidden=!img;$('cut').hidden=!img;$('cut').src=img||'';$('gallery').innerHTML=imgs.map(s=>'<img src="'+s+'">').join('');$('clear').hidden=!imgs.length}
+function preview(){$('brush7').hidden=!source7;$('labActions').hidden=!img;$('cut').hidden=!img;$('cut').src=img||'';$('gallery').innerHTML=imgs.map(s=>'<img src="'+s+'">').join('');$('clear').hidden=!imgs.length}
 $('clear').onclick=()=>{imgs=[];preview()}
 $('bar').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('brand').focus()}}
 $('remove').onclick=()=>{if(current&&confirm('刪除這筆本機商品？'))commit(data().filter(x=>x!==current),reset)}
@@ -161,10 +181,11 @@ $('form').onsubmit=e=>{
  if(r.ready&&(!img||!r.a||!r.bridge||!r.arm||!r.width))return note('公開前需補齊正面圖與四項尺寸，或取消核對改存草稿')
  commit([r,...data().filter(x=>x!==current)],()=>{reset();if(online||draft){if(allow23())push23(r,false,draft);return}note(demo?'範例已修改，重新整理即重設':'商品已儲存於本機')})
 }
-function trimFrame(t){
+function trimFrame(t,bounds){
  let g=t.getContext('2d'),w=t.width,h=t.height,p=g.getImageData(0,0,w,h).data,L=w,T=h,R=-1,B=-1
  for(let j=0;j<w*h;j++)if(p[j*4+3]>25){let x=j%w,y=Math.floor(j/w);L=Math.min(L,x);T=Math.min(T,y);R=Math.max(R,x);B=Math.max(B,y)}
  if(R-L<50||B-T<15)return null
+ if(bounds)Object.assign(bounds,{x:L,y:T,w:R-L+1,h:B-T+1})
  let copy=document.createElement('canvas');copy.width=R-L+1;copy.height=B-T+1;copy.getContext('2d').drawImage(t,-L,-T);return copy.toDataURL()
 }
 function studioFrame(p,w,h){
@@ -396,11 +417,116 @@ function processFrame(src,boxes,mode,margin=0){
 }
 
 return processFrame})()
+let source7=null
+function copy7(src){
+ const c=document.createElement('canvas');c.width=src.width;c.height=src.height;c.getContext('2d').drawImage(src,0,0);return c
+}
+function stroke7(ctx,original,stroke,a,b){
+ const r=stroke.size/2,dx=b.x-a.x,dy=b.y-a.y
+ ctx.save()
+ ctx.beginPath()
+ if(dx||dy){
+ const angle=Math.atan2(dy,dx),q=Math.PI/2
+ ctx.arc(a.x,a.y,r,angle+q,angle+3*q)
+ ctx.arc(b.x,b.y,r,angle-q,angle+q)
+ }else ctx.arc(a.x,a.y,r,0,2*Math.PI)
+ ctx.closePath()
+ if(stroke.tool==='erase'){
+ ctx.globalCompositeOperation='destination-out';ctx.fill()
+ }else{
+ ctx.clip()
+ const x=Math.max(0,Math.floor(Math.min(a.x,b.x)-r-1)),y=Math.max(0,Math.floor(Math.min(a.y,b.y)-r-1))
+ const w=Math.min(original.width,Math.ceil(Math.max(a.x,b.x)+r+1))-x,h=Math.min(original.height,Math.ceil(Math.max(a.y,b.y)+r+1))-y
+ if(w>0&&h>0)ctx.drawImage(original,x,y,w,h,x,y,w,h)
+ }
+ ctx.restore()
+}
+;(()=>{
+ const dialog=$('retouch'),area=$('area7'),c=$('canvas7'),g=c.getContext('2d'),ring=$('ring7')
+ let z=1,fit=1,x=0,y=0,tool='restore',history=[],redo=[],active=null,base,orig,bg=0
+ function buttons(){
+ $('undo7').disabled=!history.length;$('redo7').disabled=!redo.length
+ for(let t of ['restore','erase','pan'])$(t+'7').setAttribute('aria-pressed',String(tool===t))
+ }
+ function place(){
+ const clamp=(v,len,view)=>Math.max(Math.min((view-len)/2,view*.5-len),Math.min(view*.5,v))
+ x=clamp(x,c.width*z,area.clientWidth);y=clamp(y,c.height*z,area.clientHeight)
+ c.style.transform='translate('+x+'px,'+y+'px) scale('+z+')'
+ ring.hidden=true
+ }
+ function reset(){
+ if(!dialog.open)return
+ const b=source7.bounds
+ fit=Math.min(area.clientWidth/(b.w+36),area.clientHeight/(b.h+36));z=fit
+ x=area.clientWidth/2-(b.x+b.w/2)*z;y=area.clientHeight/2-(b.y+b.h/2)*z;place()
+ }
+ function zoom(scale){
+ const next=Math.min(fit*16,Math.max(fit,z*scale))
+ x=area.clientWidth/2+(x-area.clientWidth/2)*next/z
+ y=area.clientHeight/2+(y-area.clientHeight/2)*next/z;z=next;place()
+ }
+ function replay(){
+ g.clearRect(0,0,c.width,c.height);g.drawImage(base,0,0)
+ for(let s of history)s.points.forEach((p,i)=>stroke7(g,orig,s,s.points[i-1]||p,p))
+ buttons()
+ }
+ function point(e){
+ let b=area.getBoundingClientRect(),u=e.clientX-b.left,v=e.clientY-b.top
+ ring.style.left=u+'px';ring.style.top=v+'px';ring.style.width=ring.style.height=(+$('size7').value*z)+'px';ring.hidden=tool==='pan'
+ return {x:(u-x)/z,y:(v-y)/z}
+ }
+ area.onpointerdown=e=>{
+ if(active||e.button!==0)return
+ e.preventDefault();area.setPointerCapture(e.pointerId)
+ active={id:e.pointerId,tool,size:+$('size7').value,points:[],u:e.clientX,v:e.clientY}
+ if(tool!=='pan'){let p=point(e);active.points.push(p);stroke7(g,orig,active,p,p)}
+ }
+ area.onpointermove=e=>{
+ if(!active){if(e.pointerType!=='touch')point(e);return}
+ if(e.pointerId!==active.id)return
+ if(active.tool==='pan'){x+=e.clientX-active.u;y+=e.clientY-active.v;active.u=e.clientX;active.v=e.clientY;place();return}
+ let steps=e.getCoalescedEvents?.()||[]
+ for(let s of steps.length?steps:[e]){
+ const p=point(s);stroke7(g,orig,active,active.points.at(-1),p);active.points.push(p)
+ }
+ }
+ area.onpointerup=e=>{
+ if(e.pointerId!==active?.id)return
+ if(active.points.length){history.push(active);redo=[]}
+ active=null;ring.hidden=true;buttons()
+ }
+ area.onlostpointercapture=area.onpointercancel=e=>{if(active?.id===e.pointerId){active=null;replay();ring.hidden=true}}
+ area.onpointerleave=()=>ring.hidden=true
+ for(let t of ['restore','erase','pan'])$(t+'7').onclick=()=>{if(!active){tool=t;buttons()}}
+ $('undo7').onclick=()=>{if(!active&&history.length){redo.push(history.pop());replay()}}
+ $('redo7').onclick=()=>{if(!active&&redo.length){history.push(redo.pop());replay()}}
+ $('color7').onclick=()=>area.style.background=['#e6c7ab','#53e2d5','#353439','#fff'][++bg%4]
+ $('size7').oninput=()=>$('diam7').textContent=$('size7').value+' px'
+ $('minus7').onclick=()=>zoom(.5);$('plus7').onclick=()=>zoom(2);$('fit7').onclick=reset
+ window.addEventListener('resize',reset)
+ $('brush7').onclick=()=>{
+ if(!source7||busy)return
+ base=source7.mask;orig=source7.orig;c.width=base.width;c.height=base.height
+ history=[];redo=[];active=null;tool='restore';replay();dialog.showModal();reset()
+ }
+ $('cancel7').onclick=()=>dialog.close()
+ dialog.onclose=()=>{active=null;history=[];redo=[];base=orig=null;c.width=c.height=1}
+ $('apply7').onclick=()=>{
+ if(active)return
+ if(!history.length)return dialog.close()
+ let png=trimFrame(c)
+ if(!png||png.length>20000000){$('tip7').textContent='請保留完整鏡框，或復原後再試。';return}
+ source7.mask=copy7(c);source7.changed=true;img=png;$('ready').checked=false;preview()
+ $('hint').textContent='修邊已套用，請重新核對後儲存。原照只保留在本次編輯中。';dialog.close()
+ }
+})()
+
 let lastSource=null,phaseLab=0
 $('bgLab').onclick=()=>{$('cut').style.background=['#e8cdb9','#393b3f','#fff','#53e2d5'][++phaseLab%4]}
 $('pngLab').onclick=()=>{if(!img)return;let a=document.createElement('a');a.download='Nanxi-'+($('model').value||'frame')+'.png';a.href=img;document.body.append(a);a.click();a.remove()}
 $('offset').oninput=()=>{$('meter').value=$('offset').value}
 function recalcLab(){
+ if(source7?.changed&&!confirm('重新去背會取代已套用的手動修邊，確定重算？')){ $('rimMethod').value=source7.method;$('meter').value=$('offset').value=source7.offset;return }
  if(lastSource&&!busy) runUpload('front',[lastSource])
 }
 $('offset').onchange=recalcLab
@@ -416,7 +542,7 @@ async function convert(f,front){
  if(p[3]>10||p[4*w-1]>10){
  if($('rimMethod').value!=='legacy'){
  let frame=localRim(canvas,null,$('rimMethod').value,+$('offset').value)
- let png=trimFrame(frame);if(!png)throw Error('請重新選擇照片或去背方式。');return png
+ const bounds={};let png=trimFrame(frame,bounds);if(!png)throw Error('請重新選擇照片或去背方式。');return {png,mask:frame,orig:canvas,bounds}
  }
  let ok=false;for(let l of [115,155,190]){if(autoFrame(p,w,h,l)){ok=true;break}}
  if(!ok)ok=studioFrame(p,w,h);if(!ok)throw Error('無法辨識輪廓，請改用透明 PNG 或更清楚的白底照。原圖未替換。')
@@ -430,7 +556,7 @@ for(let k of ['front','photos'])$(k).onchange=async e=>{
  let files=Array.from(e.target.files);e.target.value=''
  if(!files.length)return
  if(files.length>4)return note('請選擇最多 4 張')
- if(k==='front')lastSource=files[0]
+ if(k==='front'&&source7?.changed&&!confirm('選擇新照片會取代本次修邊，繼續？'))return
  runUpload(k,files)
 }
 async function runUpload(k,files){
@@ -441,7 +567,12 @@ async function runUpload(k,files){
  try{
  let a=[];for(let file of files)a.push(await convert(file,k==='front'))
  if(seq!==job)return
- if(k==='front'){img=a[0];$('hint').textContent='請核對框角、鼻墊、鏡片與支架殘留。'}else imgs=a
+ if(k==='front'){
+ lastSource=files[0]
+ source7=a[0]?.mask?{...a[0],method:$('rimMethod').value,offset:$('offset').value}:null
+ img=source7?source7.png:a[0]
+ $('hint').textContent=source7?'可用局部修邊找回誤刪紋理。離開編輯頁後，需重選原照才能還原。':'請核對框角與鼻墊。還原筆刷需使用原始照片及非原版去背模式。'
+ }else imgs=a
  $('ready').checked=false;preview()
  }catch(err){if(seq===job){if(k==='front')$('hint').textContent='未替換圖片。'+err.message;note(err.message)}}finally{busy--;$('save').disabled=!!busy;for(const id of ['front','photos','offset','rimMethod'])$(id).disabled=false}
 }
