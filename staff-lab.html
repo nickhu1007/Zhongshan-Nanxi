@@ -25,11 +25,7 @@ textarea{width:100%;display:block;background:#fffaf1;border:1px solid #bbaa95;pa
 <b id=total4></b><p id=items4 style="white-space:pre-line;max-height:12em;overflow:auto"></p>
 <div class=grid><button id=copy4>下載私人備份</button><button class=main id=pull4>補回缺少的商品</button></div>
 <p>只新增本機缺少的款式，保留原有商品與草稿。公開型錄沒有條碼及售價。私人備份請自行保管。</p></div>
-<details id=auth23><summary id=authTitle>連接門市 GitHub</summary>
-<p>只在本機預覽可略過。發布至 nickhu1007 / Zhongshan-Nanxi 的預設分支，請確認與 Pages 使用同一分支。</p>
-<p><a href="https://github.com/settings/personal-access-tokens/new" target=_blank rel=noopener>建立限期細部權杖 ↗</a>　僅選 Zhongshan-Nanxi，Contents 選 Read and write。權杖僅在本頁記憶體使用，重整即清除。</p>
-<input type=password id=key23 autocomplete=off aria-label="GitHub 細部權杖" placeholder="貼上 github_pat_…">
-<div class=grid><button id=login23 class=main>連接</button><button id=logout23>中斷連接</button></div></details>
+<button class=main id=cloudLogin>登入門市雲端</button><p>登入店長後可儲存雲端草稿或上架。換裝置請先比對私人商品，避免覆蓋其他人更新。</p>
 </section>
 <dialog id=view23><button id=close23>關閉顧客預覽　×　僅本機</button><iframe title="顧客預覽" id=frame23 allow="camera"></iframe></dialog>
 
@@ -71,7 +67,7 @@ textarea{width:100%;display:block;background:#fffaf1;border:1px solid #bbaa95;pa
 <p>請檢查去背輪廓、鏡片與價標。未確認的商品會保留在草稿。</p>
 <label class=sep><input type=checkbox style="width:auto;display:inline" id=ready> 圖片、規格已核對，納入公開型錄</label>
 </div></div>
-<div class=grid style="margin-top:25px"><button type=button id=remove class=red>刪除本機商品</button><button class=main id=save>儲存本機</button></div><p>公開前請檢查展示照有無價標與條碼。本機儲存或刪除不會修改前台。</p><div class=grid><button id=preview23 type=button>顧客預覽</button><button id=up23 class=main>儲存並上架</button></div><a id=visit23 target=_blank rel=noopener hidden>查看前台商品 ↗</a>　<button id=down23 type=button hidden>從前台下架</button>
+<div class=grid style="margin-top:25px"><button type=button id=remove class=red>刪除本機商品</button><button class=main id=save>儲存本機</button><button id=draft6>存雲端草稿</button></div><p>公開前請檢查展示照有無價標與條碼。本機儲存或刪除不會修改前台。</p><div class=grid><button id=preview23 type=button>顧客預覽</button><button id=up23 class=main>儲存並上架</button></div><a id=visit23 target=_blank rel=noopener hidden>查看前台商品 ↗</a>　<button id=down23 type=button hidden>從前台下架</button>
 </form></section>
 <section id=data hidden>
 <h1>資料管理</h1><p>此頁匯出這台裝置的本機資料。店長可至「庫存／雲端」登入並手動同步私人商品。換裝置或清除瀏覽資料前，請先備份。</p>
@@ -83,93 +79,7 @@ textarea{width:100%;display:block;background:#fffaf1;border:1px solid #bbaa95;pa
 <h1>庫存異動 <small id=source>本機</small></h1>
 <details id=setup><summary>員工登入與雲端設定</summary>
 <div id=loginBox>
-<p>選用功能。請店長先在自己的 Supabase 專案完成設定。店長可手動同步完整私人商品，店員只能操作庫存。首次使用或從舊版升級，請先在 Supabase 執行下方建表指令。</p>
-<details><summary>店長初次設定或升級 LAB 05</summary><p>使用獨立測試專案，在 Authentication 關閉公開註冊，以 Add user 建立已確認的員工帳號。複製下方 SQL 到 SQL Editor 執行，接著填入員工的 User UID 產生授權指令，另行執行。先授權一名店長。</p>
-<textarea readonly id=ddl aria-label="建表指令">begin;
-create schema if not exists nanxi;
-revoke all on schema nanxi from public,anon,authenticated;
-create table if not exists nanxi.team(uid uuid primary key references auth.users(id) on delete cascade, grade text not null check(grade in ('manager','staff')));
-create table if not exists nanxi.units(bar text primary key check(length(bar) between 1 and 55),brand text not null,model text not null,color text not null,stock boolean not null,rev int not null default 1);
-create table if not exists nanxi.moves(id bigint generated always as identity primary key,at_time timestamptz not null default now(),actor uuid not null,bar text not null,kind text not null,stock boolean not null,rev int not null);
-alter table nanxi.team enable row level security;
-alter table nanxi.units enable row level security;
-alter table nanxi.moves enable row level security;
-revoke all on nanxi.team,nanxi.units,nanxi.moves from public,anon,authenticated;
-create or replace function public.nanxi_stock(op text, batch jsonb) returns jsonb
-language plpgsql security definer set search_path='' as $$
-declare g text; j jsonb; u nanxi.units%rowtype; b text; result jsonb:='[]'; seen text[]:='{}';
-begin
-select grade into g from nanxi.team where uid=auth.uid() for share;
-if g is null then raise exception 'no_access'; end if;
-if op='who' then return to_jsonb(g); end if;
-if op is null or op not in ('read','add','sale','out','in') or batch is null or jsonb_typeof(batch)<>'array' or jsonb_array_length(batch) not between 1 and 200 then raise exception 'bad_batch'; end if;
-if op='add' and g<>'manager' then raise exception 'no_access'; end if;
-for j in select value from jsonb_array_elements(batch) order by value->>'bar' loop
- b:=trim(j->>'bar');
- if b is null or length(b) not between 1 and 55 or b=any(seen) then raise exception 'bad_bar'; end if;
- seen:=array_append(seen,b);
- if op='add' then
- insert into nanxi.units(bar,brand,model,color,stock) values(b,nullif(trim(j->>'brand'),''),nullif(trim(j->>'model'),''),coalesce(j->>'color',''),(j->>'stock')::boolean) returning * into u;
- elsif op='read' then
- select * into u from nanxi.units where bar=b;
- if not found then continue; end if;
- else
- update nanxi.units set stock=(op='in'),rev=rev+1 where bar=b and rev=(j->>'rev')::int and stock<>(op='in') returning * into u;
- if not found then raise exception 'stale'; end if;
- end if;
- if op<>'read' then
- insert into nanxi.moves(actor,bar,kind,stock,rev) values(auth.uid(),b,op,u.stock,u.rev);
- end if;
- result:=result||jsonb_build_array(to_jsonb(u));
-end loop;
-return result;
-end $$;
-revoke all on function public.nanxi_stock(text,jsonb) from public,anon,authenticated;
-grant execute on function public.nanxi_stock(text,jsonb) to authenticated;
-create table if not exists nanxi.private_frames (
- frame_id text primary key check(frame_id ~ '^[0-9]{12,16}$'),
- payload jsonb not null check(jsonb_typeof(payload)='object' and payload->>'key'=frame_id),
- version bigint not null default 1,
- changed_at timestamptz not null default now(),
- changed_by uuid not null
-);
-create unique index if not exists private_barcode on nanxi.private_frames (nullif(btrim(payload->>'bar'),''));
-alter table nanxi.private_frames enable row level security;
-revoke all on nanxi.private_frames from public,anon,authenticated;
-create or replace function public.nanxi_frames(task text,fid text,expected bigint,doc jsonb) returns jsonb
-language plpgsql security definer set search_path='' as $$
-declare actor uuid:=auth.uid(); result jsonb; v bigint;
-begin
- perform 1 from nanxi.team where uid=actor and grade='manager' for share;
- if not found then raise exception 'manager_required'; end if;
- if task='list' then
- select coalesce(jsonb_agg(jsonb_build_object('key',frame_id,'v',version,'title',concat_ws(' ',payload->>'brand',payload->>'model',payload->>'color')) order by frame_id),'[]'::jsonb) into result from nanxi.private_frames;
- return result;
- end if;
- if task='get' then
- select jsonb_build_object('v',version,'data',payload) into result from nanxi.private_frames where frame_id=fid and version=expected;
- if not found then raise exception 'changed'; end if;
- return result;
- end if;
- if task is distinct from 'put' or expected is null or expected<0 or doc is null or jsonb_typeof(doc) is distinct from 'object' or doc->>'key' is distinct from fid or nullif(trim(doc->>'model'),'') is null or nullif(trim(doc->>'brand'),'') is null or octet_length(doc::text)>24000000 then raise exception 'bad_frame'; end if;
- if expected=0 then
- insert into nanxi.private_frames(frame_id,payload,changed_by) values(fid,doc,actor) returning version into v;
- else
- update nanxi.private_frames set payload=doc,version=version+1,changed_by=actor,changed_at=now() where frame_id=fid and version=expected returning version into v;
- if not found then raise exception 'changed'; end if;
- end if;
- return jsonb_build_object('v',v);
-exception when unique_violation then raise exception 'duplicate_frame_or_barcode';
-end $$;
-revoke all on function public.nanxi_frames(text,text,bigint,jsonb) from public,anon,authenticated;
-grant execute on function public.nanxi_frames(text,text,bigint,jsonb) to authenticated;
-commit;
-</textarea><button id=copySQL>複製建表指令</button>
-<input id=uid placeholder="員工 User UID"><select id=grade><option value=manager>店長</option><option value=staff>店員</option><option value=remove>停權</option></select><textarea readonly id=grantSql aria-label="授權指令"></textarea>
-<p>每台裝置填寫相同的專案網址、Publishable key。僅使用自有專案，請勿輸入 secret 或 service_role。登入只在本頁有效。測試期間請用模擬資料。</p></details>
-<label>Project URL<input id=project placeholder="https://xxxxxxxxxxxxxxxxxxxx.supabase.co"></label>
-<label>Publishable key<input id=pub placeholder="sb_publishable_…"></label>
-<label>員工信箱<input type=email id=mail autocomplete=username></label>
+<p>中山南西 · 店長可上架與同步私人商品，店員僅可操作庫存。</p><label>員工信箱<input type=email id=mail autocomplete=username></label>
 <label>密碼<input type=password id=pw autocomplete=current-password></label>
 <button class=main id=signin>登入門市雲端</button></div>
 <button class=file id=signout hidden>登出，返回本機</button></details>
@@ -186,7 +96,7 @@ commit;
 <div class=grid><button id=wipe class=file>清空</button><button id=review class=main>核對條碼</button></div>
 <p id=outcome role=status></p><div id=reviewList></div><button id=apply class=main hidden>確認異動</button>
 </section>
-<footer><small>中山南西　／　STUDIO LAB 05　·　商品建檔存於本機</small></footer>
+<footer><small>中山南西　／　STUDIO LAB 06　·　門市雲端</small></footer>
 <script>
 const $=k=>document.getElementById(k),fields=['bar','brand','model','series','color','price','arrival','a','bridge','arm','width']
 $('sizes').innerHTML=['鏡片寬','鼻橋寬','鏡腳長','正面總寬'].map((n,i)=>'<label>'+n+'<input type=number step=0.1 min='+(i===3?60:1)+' max=220 id='+fields[i+7]+'></label>').join('')
@@ -244,10 +154,12 @@ $('form').onsubmit=e=>{
  e.preventDefault();if(busy)return note('照片處理中')
  let r={_private5:current?._private5,key:current?.key||String(Date.now()),region:$('region').selectedIndex,stock:!$('stock').selectedIndex,ready:$('ready').checked,img,photos:imgs}
  fields.forEach(k=>r[k]=$(k).value.trim())
+ let draft=e.submitter===$('draft6')
+ if(draft&&(demo||waiting23))return note('請離開範例或等待儲存完成')
  let online=e.submitter===$('up23');if(online&&(!r.ready||demo||waiting23))return note('請先核對商品、退出範例或等候發布完成');if(online&&!confirm('確認要公開這款試戴圖與展示照？請確認照片沒有價標與條碼。'))return; if(!r.brand||!r.model)return note('請填品牌和型號')
  if(r.bar&&data().some(x=>x!==current&&x.bar===r.bar))return note('已有相同條碼，請先搜尋原商品')
  if(r.ready&&(!img||!r.a||!r.bridge||!r.arm||!r.width))return note('公開前需補齊正面圖與四項尺寸，或取消核對改存草稿')
- commit([r,...data().filter(x=>x!==current)],()=>{reset();if(online){if(allow23())push23(r);else msg23('已存本機。請先連接 GitHub，回商品再按儲存並上架。');return}note(demo?'範例已修改，重新整理即重設':'商品已儲存於本機')})
+ commit([r,...data().filter(x=>x!==current)],()=>{reset();if(online||draft){if(allow23())push23(r,false,draft);return}note(demo?'範例已修改，重新整理即重設':'商品已儲存於本機')})
 }
 function trimFrame(t){
  let g=t.getContext('2d'),w=t.width,h=t.height,p=g.getImageData(0,0,w,h).data,L=w,T=h,R=-1,B=-1
@@ -562,10 +474,23 @@ function validate23(z){
  if(z.format!=='nanxi-1'||!Array.isArray(z.frames)||new Set(z.frames.map(t=>t.key)).size!==z.frames.length||z.frames.some(t=>!/^\d{12,16}$/.test(t.key)||!t.brand||!t.n||!t.size||!(t.w>=60&&t.w<=220)||!t.img?.startsWith('data:image/png;base64,iVBOR')))throw Error('型錄格式異常，已停止發布。')
  return z.frames
 }
+const cloudURL='https://ptkpvkbgwtosricuomcn.supabase.co',cloudKey='sb_publishable_uOzdwCcUfcB_ygHh9HldQw_K58ipGH9'
+async function cloudRows(cols){
+ let result=[]
+ for(let off=0;;off+=50){
+ let r=await fetch(cloudURL+'/rest/v1/frames?select='+cols+'&order=key.desc&limit=50&offset='+off,{cache:'no-store',headers:{apikey:cloudKey},signal:AbortSignal.timeout(25000)})
+ if(!r.ok)throw Error('無法讀取雲端型錄')
+ let a=await r.json();result.push(...a)
+ if(a.length<50)return result
+ }
+}
+const stamp6=a=>a.map(x=>x.key+'@'+x.updated_at).join('|')||'empty'
+async function catalog6(){
+ let a=await cloudRows('key,brand,n,series,arrival,region,stock,w,size,img,photos,updated_at')
+ return {format:'nanxi-1',revision:stamp6(a),frames:a.map(({updated_at,...t})=>({...t,w:Number(t.w)}))}
+}
 async function read23(){
- let r=await fetch('./catalog.json',{cache:'no-store',signal:AbortSignal.timeout(18000)})
- if(!r.ok)throw Error('前台型錄尚未讀取')
- let z=await r.json();live23=validate23(z);draw();return z
+ let z=await catalog6();live23=validate23(z);draw();return z
 }
 $('check23').onclick=async()=>{try{msg23('核對中…');await read23();msg23('已核對前台型錄，共 '+live23.length+' 款自訂商品。')}catch{live23=null;draw();msg23('未能核對前台，請稍後重試。')}}
 $('close23').onclick=()=>{$('view23').close()}
@@ -576,53 +501,40 @@ $('preview23').onclick=()=>{
  let el=$('frame23');el.onload=()=>{if(el.src!=='about:blank')el.contentWindow.postMessage({preview23:f},location.origin)}
  el.src='./preview.html';$('view23').showModal()
 }
-const api23='https://api.github.com/repos/nickhu1007/Zhongshan-Nanxi/contents/catalog.json'
-async function git23(extra={},raw=false){
- let r=await fetch(api23,{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(35000),headers:{Authorization:'Bearer '+token23,Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json',...(extra.body?{'Content-Type':'application/json'}:{})},...extra})
- if(r.status===404&&!raw&&!extra.body){let check=await fetch('./catalog.json',{cache:'no-store'});if(check.status===404)return {absent:true,size:0}}
- if(!r.ok)throw Error([409,422].includes(r.status)?'型錄已有變動或資料不符，請重新核對後再試。':'GitHub '+r.status+'，請檢查權限及 catalog.json 是否存在。')
- return r.json()
-}
-$('login23').onclick=async()=>{
- let k=$('key23').value.trim();$('key23').value=''
- if(location.origin!=='https://nickhu1007.github.io'||!location.pathname.startsWith('/Zhongshan-Nanxi/')||window!==top||!k.startsWith('github_pat_'))return msg23('請在門市正式網址使用細部權杖。')
- token23=k
- try{let z=await git23();if(!z.sha&&!z.absent)throw Error('查無型錄');$('authTitle').textContent='GitHub 已連接 · 管理連線';$('auth23').open=false;msg23('已讀取 GitHub。可在商品內儲存並上架。')}
- catch(e){$('logout23').click();msg23(e.message)}
-}
-$('logout23').onclick=()=>{token23='';$('key23').value='';$('authTitle').textContent='連接門市 GitHub';msg23('已中斷連接')}
-window.addEventListener('pagehide',()=>{$('logout23').click()})
 function allow23(){
- if(demo||waiting23||busy){note('請先退出範例或等候處理完成');return false}
- if(!token23){home();$('auth23').open=true;msg23('請先連接 GitHub，完成後再選商品。');return false}
+ if(demo||waiting23||busy){note('請退出範例或等待處理完成');return false}
+ if(session?.grade!=='manager'){msg23('尚未同步，請登入店長帳號再操作。');note('請先登入門市雲端的店長帳號');return false}
  return true
 }
-async function push23(r,remove=false){
- waiting23=true;msg23('正在核對最新型錄…')
+async function push23(r,remove=false,draft=false){
+ waiting23=true
+ const user=session
+ let saved=false
  try{
- let meta=await git23()
- if((!meta.sha&&!meta.absent)||meta.size>16000000)throw Error('型錄超過本版容量或缺少版本資料。')
- if(meta.absent&&!confirm('找不到 catalog.json，請確認網站是首次建立型錄。要建立新型錄嗎？'))return msg23('已取消。');let z=meta.absent?{format:'nanxi-1',frames:[]}:await git23({},true),arr=validate23(z)
- let old=arr.find(t=>t.key===r.key),f=pub23(r)
- if(remove&&!old)throw Error('GitHub 型錄已無此商品。')
- if(!remove&&arr.some(t=>t.key!==r.key&&t.brand===f.brand&&t.n===f.n&&t.size===f.size))throw Error('已有同品牌、型號色號及尺寸，請先核對重複建檔。')
- if(old&&!confirm('確認'+(remove?'下架':'更新')+'「'+old.brand+' '+old.n+'」？'))return msg23('已取消，前台未變更。')
- let frames=arr.filter(t=>t.key!==r.key);if(!remove)frames.unshift(f)
- let obj={format:'nanxi-1',revision:new Date().toISOString(),frames};validate23(obj)
- let bytes=new TextEncoder().encode(JSON.stringify(obj)),s=''
- if(bytes.length>16000000)throw Error('型錄超過 16 MB，請縮小展示照。')
- for(let i=0;i<bytes.length;i+=16384)s+=String.fromCharCode(...bytes.subarray(i,i+16384))
- await git23({method:'PUT',body:JSON.stringify({message:remove?'Unpublish frame':'Publish frame',sha:meta.sha,content:btoa(s)})})
- msg23('已提交 GitHub，等待前台更新。可稍後按「核對上架狀態」。')
- for(let i=0;i<8;i++){
- if(i)await new Promise(resolve=>setTimeout(resolve,9000))
- try{let v=await read23();if(v.revision===obj.revision){msg23(r.model+(remove?' 已從前台下架。':' 已在前台顯示。'));break}}catch{}
+ msg23('雲端連線中…')
+ if(remove){
+ if(!confirm('確定下架 '+r.brand+' '+r.model+'？保留私人商品。'))return msg23('已取消')
+ await post(user,'/rest/v1/rpc/nanxi_publish',{action:'hide',fid:r.key,expected:0,doc:null})
+ saved=true
+ }else{
+ let doc=clean5(r),expected=r._private5?.url===user.url?r._private5.v:0
+ if(!draft){
+ if(!r.stock)throw Error('缺貨商品無法上架，若已上架請按下架。')
+ validate23({format:'nanxi-1',frames:[pub23(r)]})
  }
- }catch(e){msg23('尚未確認發布。'+e.message+' 本機資料保留。')}
- finally{waiting23=false;summary4()}
+ if(JSON.stringify(doc).length>23000000)throw Error('圖片過大，請減少照片。')
+ let {v}=await post(user,'/rest/v1/rpc/'+(draft?'nanxi_frames':'nanxi_publish'),{...(draft?{task:'put'}:{action:'publish'}),fid:r.key,expected,doc})
+ saved=true
+ await write5({key:r.key,r},{...doc,_private5:{url:user.url,v,hash:await fingerprint5(doc)}})
+ if(draft){draw();return msg23('已存私人雲端，公開型錄未變更。')}
+ }
+ await read23()
+ if(live23.some(x=>x.key===r.key)===remove)throw Error()
+ msg23(r.model+(remove?' 已從前台下架。':' 已上架，已核對雲端型錄。'))
+ }catch(e){msg23(saved?'雲端已寫入，請重新比對私人商品並核對前台。':(e.message+' 請核對上架狀態與雲端版本後再試。'))}
+ finally{waiting23=false}
 }
 $('down23').onclick=()=>{if(current&&allow23()){let r=current;home();push23(r,true)}}
-
 const safeImage4=u=>typeof u==='string'&&u.length<20000001&&/^data:image\/(?:png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(u)
 function publicRow4(f){
  let d=typeof f.size==='string'&&f.size.match(/^([\d.]+)\s*□\s*([\d.]+)\s*[–-]\s*([\d.]+)$/)
@@ -680,6 +592,7 @@ $('pull4').onclick=async()=>{
 let session=null, pending=null, working=false
 function invalidate(){ pending=null;$('apply').hidden=true;$('reviewList').replaceChildren();$('outcome').textContent='' }
 function mode(){
+ $('cloudLogin').textContent=session?(session.grade==='manager'?'店長已登入':'店員已登入')+' · 管理連線':'登入門市雲端'
  clear5();
  invalidate();$('codes').value='';$('action').value='read'
  $('source').textContent=session?'雲端 · '+(session.grade==='manager'?'店長':'店員')+' '+session.mail:'本機'
@@ -687,11 +600,7 @@ function mode(){
  $('explain').textContent=session?'此頁使用共用庫存。每次核對重新查詢，異動不回寫本機或顧客網站。私人商品同步請另外按「比對本機與雲端」。':'目前操作本機正式資料。請先備份，僅會變更核對通過的條碼。'
 }
 $('movesBtn').onclick=()=>{demo=false;page('moves');mode()}
-$('uid').oninput=$('grade').onchange=()=>{
- let id=$('uid').value.trim(),g=$('grade').value
- $('grantSql').value=!/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)?'請填入完整 UID':g==='remove'?"delete from nanxi.team where uid='"+id+"';":"insert into nanxi.team(uid,grade) values ('"+id+"','"+g+"') on conflict(uid) do update set grade=excluded.grade;"
-}
-$('copySQL').onclick=async()=>{try{await navigator.clipboard.writeText($('ddl').value);note('已複製')}catch{$('ddl').select();note('請長按複製')}}
+$('cloudLogin').onclick=()=>{$('movesBtn').click();$('setup').open=true;if(!session)$('mail').focus()}
 async function run(fn){
  if(working)return
  working=true;$('moves').inert=true;document.querySelector('nav').inert=true
@@ -708,7 +617,7 @@ async function post(c,path,body){
 }
 const rpc=(c,op,batch)=>post(c,'/rest/v1/rpc/nanxi_stock',{op,batch})
 $('signin').onclick=()=>run(async()=>{
- let c={url:$('project').value.trim().replace(/\/$/,''),pub:$('pub').value.trim(),mail:$('mail').value.trim()}
+ let c={url:cloudURL,pub:cloudKey,mail:$('mail').value.trim()}
  if(!/^https:\/\/[a-z0-9]{20}\.supabase\.co$/.test(c.url)||!/^sb_publishable_[\w-]+$/.test(c.pub))throw Error('請使用 Supabase 專案網址及 publishable key')
  let password=$('pw').value;$('pw').value=''
  c.token=(await post(c,'/auth/v1/token?grant_type=password',{email:c.mail,password})).access_token
@@ -814,7 +723,7 @@ function write5(item,next){
  tx.onabort=()=>fail(Error('本機資料變動或空間不足，請重新整理後比對。'))
  })
 }
-$('scan5').onclick=()=>run(async()=>{try{await scan5()}catch(e){clear5();$('msg5').textContent='比對失敗，請確認已啟用 LAB 05 資料表與店長權限。';throw e}})
+$('scan5').onclick=()=>run(async()=>{try{await scan5()}catch(e){clear5();$('msg5').textContent='比對失敗，請確認店長權限。';throw e}})
 $('sync5').onclick=()=>run(async()=>{
  let chosen=plan5.filter(x=>x.kind==='衝突'?x.input.value:x.input.checked)
  if(!chosen.length)return note('請勾選項目。')
