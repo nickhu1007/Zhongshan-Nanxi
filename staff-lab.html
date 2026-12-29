@@ -41,12 +41,12 @@ textarea{width:100%;display:block;background:#fffaf1;border:1px solid #bbaa95;pa
 #link23{border-block:1px solid #bdaa98;padding:12px 0;margin:14px 0}#link23 p{margin:6px 0;line-height:1.6}#link23 a{color:#8d3924}#notice23{color:#823921}#view23{border:0;padding:0;width:min(100%,1000px);height:95dvh;background:#faf5eb}#view23::backdrop{background:#28170dc0}#view23 iframe{width:100%;height:calc(100% - 56px);border:0}#view23 button{height:52px;width:100%}
 </style>
 <div class=row><b>顧客前台</b><button id=check23>核對上架狀態</button></div>
-<p role=status id=notice23>換裝置時，按「核對上架狀態」即可比較商品並補回缺少的款式。</p>
+<p role=status id=notice23>核對上架狀態可查看顧客看到的款式。換裝置請先登入門市雲端。</p>
 <div id=panel4 hidden style="margin:12px 0;padding:12px;background:#eee4d5;overflow-wrap:anywhere">
 <b id=total4></b><p id=items4 style="white-space:pre-line;max-height:12em;overflow:auto"></p>
 <p>換裝置請先登入店長帳號，比對私人商品。公開圖不含售價與條碼。</p><div class=grid><button id=copy4>下載私人備份</button><button class=main id=pull4>僅補回公開圖（無條碼）</button></div>
 <p>只新增本機缺少的款式，保留原有商品與草稿。公開型錄沒有條碼及售價。私人備份請自行保管。</p></div>
-<button class=main id=cloudLogin>登入門市雲端</button><p>登入店長後可儲存雲端草稿或上架。換裝置請先比對私人商品，避免覆蓋其他人更新。</p>
+<button id=fast64 class=main hidden>比對並補齊商品</button><button class=main id=cloudLogin>登入門市雲端</button><p>登入店長後可儲存雲端草稿或上架。換裝置請先比對私人商品，避免覆蓋其他人更新。</p>
 </section>
 
 
@@ -74,7 +74,7 @@ textarea{width:100%;display:block;background:#fffaf1;border:1px solid #bbaa95;pa
 <h2>鏡框尺寸 <small>mm</small></h2>
 <div class=grid id=sizes></div>
 </div><div>
-<h2>正面試戴圖 <small>LAB 06.3</small></h2>
+<h2>正面試戴圖 <small>LAB 06.4</small></h2>
 <label>去背方式<select id="rimMethod"><option value="dark">深色膠框／黑色金屬框</option><option value="amber">茶色／玳瑁膠框（保留淺色紋理）</option><option value="clear">透明膠框</option><option value="metal">金色金屬框</option><option value="legacy">原版自動去背</option></select></label>
 <label>內緣調整 <output id="meter">0</output> px<input type="range" min="-4" max="4" step="1" value="0" id="offset"></label>
 <small>往左保留更多框緣，往右清除更多鏡片。透明 PNG 直接匯入。</small>
@@ -108,7 +108,11 @@ textarea{width:100%;display:block;background:#fffaf1;border:1px solid #bbaa95;pa
 <h2>私人商品同步 <small>店長專用</small></h2>
 <p>包含條碼、售價、草稿和圖片。此處的庫存是建檔時的紀錄，與下方庫存異動分開。同步不會上架或刪除商品。</p>
 <button id=scan5 class=main>比對本機與雲端</button>
-<p role=status id=msg5></p><div id=changes5 style="overflow-wrap:anywhere;max-height:43vh;overflow:auto"></div>
+<section id=quick64 hidden style="background:#eee4d5;padding:14px;margin:14px 0">
+<strong>換裝置 · 補齊已上架商品</strong>
+<p id=summary64></p><button id=fill64 class=main></button>
+<small>從私人雲端下載含條碼及售價的資料。保留本機商品，略過同款、下架商品和版本衝突。不會上傳或變更前台。</small>
+</section><p role=status id=msg5></p><div id=changes5 style="overflow-wrap:anywhere;max-height:43vh;overflow:auto"></div>
 <button id=sync5 class=main hidden>同步勾選項目</button>
 </div>
 <p id=explain></p>
@@ -117,7 +121,7 @@ textarea{width:100%;display:block;background:#fffaf1;border:1px solid #bbaa95;pa
 <div class=grid><button id=wipe class=file>清空</button><button id=review class=main>核對條碼</button></div>
 <p id=outcome role=status></p><div id=reviewList></div><button id=apply class=main hidden>確認異動</button>
 </section>
-<footer><small>中山南西　／　STUDIO LAB 06.3　·　門市雲端</small></footer>
+<footer><small>中山南西　／　STUDIO LAB 06.4　·　門市雲端</small></footer>
 <script>
 const $=k=>document.getElementById(k),fields=['bar','brand','model','series','color','price','arrival','a','bridge','arm','width']
 $('sizes').innerHTML=['鏡片寬','鼻橋寬','鏡腳長','正面總寬'].map((n,i)=>'<label>'+n+'<input type=number step=0.1 min='+(i===3?60:1)+' max=220 id='+fields[i+7]+'></label>').join('')
@@ -155,13 +159,13 @@ function updateStock(key,i){commit(data().map(x=>x.key===key?{...x,stock:!i}:x),
 function reset(){filter=0;$('query').value='';$('kind').selectedIndex=0;home()}
 $('demo').onclick=()=>{demo=!demo;reset()}
 $('inventory').onclick=home;$('add').onclick=()=>edit();$('cancel').onclick=home;$('kind').onchange=$('query').oninput=draw
-function lookup(){let v=$('query').value.trim(),r=data().find(x=>x.bar===v&&v);if(r)edit(r.key);else if(v)edit(null,true)}
+function lookup(){let v=$('query').value.trim(),r=data().find(x=>x.bar===v&&v);if(r)edit(r.key);else if(/^\d+$/.test(v))edit(null,true);else draw()}
 $('query').onkeydown=e=>{if(e.key==='Enter')lookup()}
 function edit(key,prefill){
  page('edit');$('visit23').hidden=demo||!key||!live23?.some(x=>x.key===key);$('visit23').href='./?product='+encodeURIComponent(key);$('down23').hidden=!key||demo;current=data().find(x=>x.key===key);let r=current||{}
  $('head').textContent=(demo?'範例 · ':'')+(current?'編輯商品':'新增建檔')
  $('form').reset();$('meter').value='0';$('hint').textContent='選擇材質後上傳原照，或直接匯入透明 PNG。';fields.forEach(k=>$(k).value=r[k]??'')
- if(prefill)$('bar').value=$('query').value.trim()
+ if(prefill&&/^[0-9]+$/.test($('query').value.trim()))$('bar').value=$('query').value.trim()
  $('brands').innerHTML=[...new Set([...samples,...rows].map(x=>x.brand).concat(['金子眼鏡','Masunaga','EYEVAN','ic! berlin','Götti','PROJEKT PRODUKT']))].map(n=>'<option>'+esc(n)+'</option>').join('')
  $('stock').selectedIndex=r.stock===false?1:0;$('region').selectedIndex=r.region??0
  img=r.img||'';imgs=r.photos||[];$('ready').checked=!!r.ready;$('remove').hidden=!current
@@ -176,6 +180,7 @@ $('form').onsubmit=e=>{
  let r={_private5:current?._private5,key:current?.key||String(Date.now()),region:$('region').selectedIndex,stock:!$('stock').selectedIndex,ready:$('ready').checked,img,photos:imgs}
  fields.forEach(k=>r[k]=$(k).value.trim())
  let draft=e.submitter===$('draft6')
+ if((draft||e.submitter===$('up23'))&&!demo&&session?.grade!=='manager')return note('尚未登入店長帳號。請先按「儲存本機」保留內容，再登入門市雲端。')
  if(draft&&(demo||waiting23))return note('請離開範例或等待儲存完成')
  let online=e.submitter===$('up23');if(online&&(!r.ready||demo||waiting23))return note('請先核對商品、退出範例或等候發布完成');if(online&&!confirm('確認要公開這款試戴圖與展示照？請確認照片沒有價標與條碼。'))return; if(!r.brand||!r.model)return note('請填品牌和型號')
  if(r.bar&&data().some(x=>x!==current&&x.bar===r.bar))return note('已有相同條碼，請先搜尋原商品')
@@ -587,7 +592,7 @@ $('scan').onclick=async()=>{
  let detector=new BarcodeDetector(),s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}})
  if($('list').hidden){s.getTracks().forEach(t=>t.stop());return}
  stream=s;$('reader').hidden=false;$('vid').srcObject=s;await $('vid').play()
- while(stream===s){let a=await detector.detect($('vid'));if(stream!==s)return;if(a.length){$('query').value=a[0].rawValue;stopReader();lookup();return}await new Promise(r=>setTimeout(r,220))}
+ while(stream===s){let a=await detector.detect($('vid'));if(stream!==s)return;if(a.length){$('query').value=a[0].rawValue;stopReader();let code=$('query').value.trim(),match=data().find(x=>code&&x.bar===code);if(match)edit(match.key);else if(code){edit();$('bar').value=code}return}await new Promise(r=>setTimeout(r,220))}
  }catch{stopReader();note('相機無法掃描，請直接輸入條碼')}
 }
 function download(name,obj){
@@ -744,7 +749,9 @@ $('pull4').onclick=async()=>{
 
 let session=null, pending=null, working=false
 function invalidate(){ pending=null;$('apply').hidden=true;$('reviewList').replaceChildren();$('outcome').textContent='' }
+$('fast64').onclick=()=>{if(waiting23||working)return note('請等候目前的操作完成');$('movesBtn').click();$('scan5').click()}
 function mode(){
+ $('fast64').hidden=session?.grade!=='manager'
  $('cloudLogin').textContent=session?(session.grade==='manager'?'店長已登入':'店員已登入')+' · 管理連線':'登入門市雲端'
  clear5();
  invalidate();$('codes').value='';$('action').value='read'
@@ -822,6 +829,7 @@ $('apply').onclick=()=>run(async()=>{
 
 let plan5=[]
 function clear5(){
+ $('quick64').hidden=true
  plan5=[];$('changes5').replaceChildren();$('msg5').textContent='';$('sync5').hidden=true
  $('private5').hidden=session?.grade!=='manager'
 }
@@ -868,16 +876,45 @@ async function scan5(){
  for(let [v,t] of [['','略過，兩邊都保留'],['download','以雲端取代本機'],['upload','以本機取代雲端']])input.add(new Option(t,v))
  label.append('版本衝突 · '+title+' ／ 雲端 '+f.title,input)
  }else label.append(input,' '+kind+'　'+title)
- $('changes5').append(label);plan5.push({key,r,f,kind,input})
+ $('changes5').append(label);plan5.push({key,r,f,kind,input,visible:active.has(key)})
  }
  $('msg5').textContent='一致 '+same+' 款 · 待同步 '+(plan5.length-conflict)+' 款 · 衝突 '+conflict+' 款。'+(conflict?'請先備份，再決定要保留的版本。':'')
  $('msg5').textContent+='　私人雲端 '+remote.length+' 款，前台 '+active.size+' 款。只勾選需要的項目，未公開舊版可略過。'
  $('sync5').hidden=!plan5.length
+ let missing=plan5.filter(x=>x.visible&&x.kind==='下載').length
+ $('quick64').hidden=false
+ $('summary64').textContent='本機 '+rows.length+' 款　·　前台 '+active.size+' 款　·　可檢查補回 '+missing+' 款'
+ $('fill64').disabled=!missing
+ $('fill64').textContent=missing?'檢查並補齊缺少的 '+missing+' 款':'沒有可直接補回的商品'
+ $('sync5').textContent='手動同步勾選項目'
 }
-function write5(item,next){
+$('fill64').onclick=()=>run(async()=>{
+ const todo=plan5.filter(x=>x.visible&&x.kind==='下載')
+ if(!todo.length||session?.grade!=='manager'||waiting23)return
+ if(!confirm('只下載以下已上架商品的私人資料到這台裝置？不處理下方手動勾選項目。\n'+todo.slice(0,8).map(x=>x.f.title).join('\n')+(todo.length>8?'…共 '+todo.length+' 款':'')))return
+ let done=0,skipped=0,failed='',reasons=[]
+ try{
+ const active=new Set((await cloudRows('key')).map(x=>x.key))
+ for(let x of todo){
+ $('summary64').textContent='已檢查 '+(done+skipped)+' / '+todo.length+'　'+x.f.title
+ if(!active.has(x.key)){skipped++;reasons.push(x.f.title+' 已不在前台');continue}
+ let a=await call5('get',x.key,x.f.v),doc=clean5(a.data)
+ let reason=a.v!==x.f.v||doc.key!==x.key?'版本變動':clash63(doc,rows)?'本機已有同款':rows.some(y=>y.key===x.key||doc.bar&&doc.bar===y.bar)?'編號或條碼重複':''
+ if(reason){skipped++;reasons.push(x.f.title+'（'+reason+'）');continue}
+ await write5(x,{...doc,_private5:{url:session.url,v:a.v,hash:await fingerprint5(doc)}},true)
+ done++
+ }
+ }catch(e){failed='下載中斷。'+e.message}
+ clear5();draw()
+ let result='已補回 '+done+' 款，略過 '+skipped+' 款。'+failed+(reasons.length?'請個別核對 '+reasons.slice(0,4).join('、')+'。':'')
+ if(!failed){try{await scan5()}catch{clear5();result+='請重新比對。'}}
+ $('msg5').textContent=result+' '+$('msg5').textContent
+ note(result)
+})
+function write5(item,next,onlyNew=false){
  return new Promise((ok,fail)=>{
  let tx=db.transaction('goods','readwrite'),st=tx.objectStore('goods'),q=st.get(item.key)
- q.onsuccess=()=>{if(JSON.stringify(q.result)!==JSON.stringify(item.r)){tx.abort();return}st.put(next)}
+ q.onsuccess=()=>{if(JSON.stringify(q.result)!==JSON.stringify(item.r)){tx.abort();return}if(onlyNew)st.add(next);else st.put(next)}
  tx.oncomplete=()=>{rows=[next,...rows.filter(x=>x.key!==item.key)];ok()}
  tx.onabort=()=>fail(Error('本機資料變動或空間不足，請重新整理後比對。'))
  })
