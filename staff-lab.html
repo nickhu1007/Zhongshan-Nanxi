@@ -13,7 +13,7 @@ textarea{width:100%;display:block;background:#fffaf1;border:1px solid #bbaa95;pa
 <path d="M13 54H45M13 63H45V87H13ZM24 54V70Q24 76 14 78M34 54V72Q34 76 44 76" stroke-width="4.3"/>
 </g></g></svg>
 </div><small>門市工作台</small></header>
-<nav><button id=inventory>本機商品</button><button id=add>新增建檔</button><button id=tools>資料管理</button><button id=movesBtn>庫存異動</button></nav>
+<nav><button id=inventory>本機商品</button><button id=add>新增建檔</button><button id=tools>資料管理</button><button id=movesBtn>庫存／雲端</button></nav>
 <div id=note hidden role=status></div>
 <section id=list><section id=link23>
 <style>
@@ -57,7 +57,7 @@ textarea{width:100%;display:block;background:#fffaf1;border:1px solid #bbaa95;pa
 <h2>鏡框尺寸 <small>mm</small></h2>
 <div class=grid id=sizes></div>
 </div><div>
-<h2>正面試戴圖 <small>LAB 04</small></h2>
+<h2>正面試戴圖 <small>LAB 05</small></h2>
 <label>去背方式<select id="rimMethod"><option value="dark">深色膠框／黑色金屬框</option><option value="amber">茶色／玳瑁膠框</option><option value="clear">透明膠框</option><option value="metal">金色金屬框</option><option value="legacy">原版自動去背</option></select></label>
 <label>內緣調整 <output id="meter">0</output> px<input type="range" min="-4" max="4" step="1" value="0" id="offset"></label>
 <small>往左保留更多框緣，往右清除更多鏡片。透明 PNG 直接匯入。</small>
@@ -74,7 +74,7 @@ textarea{width:100%;display:block;background:#fffaf1;border:1px solid #bbaa95;pa
 <div class=grid style="margin-top:25px"><button type=button id=remove class=red>刪除本機商品</button><button class=main id=save>儲存本機</button></div><p>公開前請檢查展示照有無價標與條碼。本機儲存或刪除不會修改前台。</p><div class=grid><button id=preview23 type=button>顧客預覽</button><button id=up23 class=main>儲存並上架</button></div><a id=visit23 target=_blank rel=noopener hidden>查看前台商品 ↗</a>　<button id=down23 type=button hidden>從前台下架</button>
 </form></section>
 <section id=data hidden>
-<h1>資料管理</h1><p>此處的商品與備份只存在這台裝置的目前瀏覽器。換裝置或清除瀏覽資料前，請先備份。</p>
+<h1>資料管理</h1><p>此頁匯出這台裝置的本機資料。店長可至「庫存／雲端」登入並手動同步私人商品。換裝置或清除瀏覽資料前，請先備份。</p>
 <h2>門市私人備份</h2><p>包含條碼與內部售價，請勿上傳至公開網站。</p>
 <div class=grid><button id=backup class=file>下載備份</button><label class=file>完整還原（取代本機）<input type=file id=restore accept=".json"></label></div>
 <h2>顧客網站型錄</h2><p id=info></p><p>只匯出已核對的正式商品，不含條碼、價格及範例。這份檔案是完整清單。若網站已有其他自訂商品，請勿直接覆蓋，以免漏掉既有商品。</p><button class=main id=publish>下載 catalog.json</button>
@@ -83,8 +83,8 @@ textarea{width:100%;display:block;background:#fffaf1;border:1px solid #bbaa95;pa
 <h1>庫存異動 <small id=source>本機</small></h1>
 <details id=setup><summary>員工登入與雲端設定</summary>
 <div id=loginBox>
-<p>選用功能。請店長先在自己的 Supabase 專案完成設定。只同步勾稽所需的條碼、品牌、型號、色號和現貨狀態。照片與價格留在本機。</p>
-<details><summary>店長初次設定</summary><p>使用獨立測試專案，在 Authentication 關閉公開註冊，以 Add user 建立已確認的員工帳號。複製下方 SQL 到 SQL Editor 執行，接著填入員工的 User UID 產生授權指令，另行執行。先授權一名店長。</p>
+<p>選用功能。請店長先在自己的 Supabase 專案完成設定。店長可手動同步完整私人商品，店員只能操作庫存。首次使用或從舊版升級，請先在 Supabase 執行下方建表指令。</p>
+<details><summary>店長初次設定或升級 LAB 05</summary><p>使用獨立測試專案，在 Authentication 關閉公開註冊，以 Add user 建立已確認的員工帳號。複製下方 SQL 到 SQL Editor 執行，接著填入員工的 User UID 產生授權指令，另行執行。先授權一名店長。</p>
 <textarea readonly id=ddl aria-label="建表指令">begin;
 create schema if not exists nanxi;
 revoke all on schema nanxi from public,anon,authenticated;
@@ -94,7 +94,7 @@ create table if not exists nanxi.moves(id bigint generated always as identity pr
 alter table nanxi.team enable row level security;
 alter table nanxi.units enable row level security;
 alter table nanxi.moves enable row level security;
-revoke all on all tables in schema nanxi from public,anon,authenticated;
+revoke all on nanxi.team,nanxi.units,nanxi.moves from public,anon,authenticated;
 create or replace function public.nanxi_stock(op text, batch jsonb) returns jsonb
 language plpgsql security definer set search_path='' as $$
 declare g text; j jsonb; u nanxi.units%rowtype; b text; result jsonb:='[]'; seen text[]:='{}';
@@ -126,6 +126,43 @@ return result;
 end $$;
 revoke all on function public.nanxi_stock(text,jsonb) from public,anon,authenticated;
 grant execute on function public.nanxi_stock(text,jsonb) to authenticated;
+create table if not exists nanxi.private_frames (
+ frame_id text primary key check(frame_id ~ '^[0-9]{12,16}$'),
+ payload jsonb not null check(jsonb_typeof(payload)='object' and payload->>'key'=frame_id),
+ version bigint not null default 1,
+ changed_at timestamptz not null default now(),
+ changed_by uuid not null
+);
+create unique index if not exists private_barcode on nanxi.private_frames (nullif(btrim(payload->>'bar'),''));
+alter table nanxi.private_frames enable row level security;
+revoke all on nanxi.private_frames from public,anon,authenticated;
+create or replace function public.nanxi_frames(task text,fid text,expected bigint,doc jsonb) returns jsonb
+language plpgsql security definer set search_path='' as $$
+declare actor uuid:=auth.uid(); result jsonb; v bigint;
+begin
+ perform 1 from nanxi.team where uid=actor and grade='manager' for share;
+ if not found then raise exception 'manager_required'; end if;
+ if task='list' then
+ select coalesce(jsonb_agg(jsonb_build_object('key',frame_id,'v',version,'title',concat_ws(' ',payload->>'brand',payload->>'model',payload->>'color')) order by frame_id),'[]'::jsonb) into result from nanxi.private_frames;
+ return result;
+ end if;
+ if task='get' then
+ select jsonb_build_object('v',version,'data',payload) into result from nanxi.private_frames where frame_id=fid and version=expected;
+ if not found then raise exception 'changed'; end if;
+ return result;
+ end if;
+ if task is distinct from 'put' or expected is null or expected<0 or doc is null or jsonb_typeof(doc) is distinct from 'object' or doc->>'key' is distinct from fid or nullif(trim(doc->>'model'),'') is null or nullif(trim(doc->>'brand'),'') is null or octet_length(doc::text)>24000000 then raise exception 'bad_frame'; end if;
+ if expected=0 then
+ insert into nanxi.private_frames(frame_id,payload,changed_by) values(fid,doc,actor) returning version into v;
+ else
+ update nanxi.private_frames set payload=doc,version=version+1,changed_by=actor,changed_at=now() where frame_id=fid and version=expected returning version into v;
+ if not found then raise exception 'changed'; end if;
+ end if;
+ return jsonb_build_object('v',v);
+exception when unique_violation then raise exception 'duplicate_frame_or_barcode';
+end $$;
+revoke all on function public.nanxi_frames(text,text,bigint,jsonb) from public,anon,authenticated;
+grant execute on function public.nanxi_frames(text,text,bigint,jsonb) to authenticated;
 commit;
 </textarea><button id=copySQL>複製建表指令</button>
 <input id=uid placeholder="員工 User UID"><select id=grade><option value=manager>店長</option><option value=staff>店員</option><option value=remove>停權</option></select><textarea readonly id=grantSql aria-label="授權指令"></textarea>
@@ -134,15 +171,22 @@ commit;
 <label>Publishable key<input id=pub placeholder="sb_publishable_…"></label>
 <label>員工信箱<input type=email id=mail autocomplete=username></label>
 <label>密碼<input type=password id=pw autocomplete=current-password></label>
-<button class=main id=signin>登入雲端庫存</button></div>
+<button class=main id=signin>登入門市雲端</button></div>
 <button class=file id=signout hidden>登出，返回本機</button></details>
+<div id=private5 hidden style="padding:15px 0;border-block:1px solid #bba78e">
+<h2>私人商品同步 <small>店長專用</small></h2>
+<p>包含條碼、售價、草稿和圖片。此處的庫存是建檔時的紀錄，與下方庫存異動分開。同步不會上架或刪除商品。</p>
+<button id=scan5 class=main>比對本機與雲端</button>
+<p role=status id=msg5></p><div id=changes5 style="overflow-wrap:anywhere;max-height:43vh;overflow:auto"></div>
+<button id=sync5 class=main hidden>同步勾選項目</button>
+</div>
 <p id=explain></p>
 <label>作業<select id=action><option value=read>查詢庫存</option><option value=sale>售出</option><option value=out>轉出</option><option value=in>轉入</option><option value=add hidden disabled id=seed>本機新增到雲端（僅限店長）</option></select></label>
 <label>商品條碼，每行一筆，最多 200 筆<textarea id=codes rows=5 placeholder="貼上試算表中的條碼欄，保留開頭的 0"></textarea></label>
 <div class=grid><button id=wipe class=file>清空</button><button id=review class=main>核對條碼</button></div>
 <p id=outcome role=status></p><div id=reviewList></div><button id=apply class=main hidden>確認異動</button>
 </section>
-<footer><small>中山南西　／　STUDIO LAB 04　·　商品建檔存於本機</small></footer>
+<footer><small>中山南西　／　STUDIO LAB 05　·　商品建檔存於本機</small></footer>
 <script>
 const $=k=>document.getElementById(k),fields=['bar','brand','model','series','color','price','arrival','a','bridge','arm','width']
 $('sizes').innerHTML=['鏡片寬','鼻橋寬','鏡腳長','正面總寬'].map((n,i)=>'<label>'+n+'<input type=number step=0.1 min='+(i===3?60:1)+' max=220 id='+fields[i+7]+'></label>').join('')
@@ -198,7 +242,7 @@ $('bar').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('brand').focus()
 $('remove').onclick=()=>{if(current&&confirm('刪除這筆本機商品？'))commit(data().filter(x=>x!==current),reset)}
 $('form').onsubmit=e=>{
  e.preventDefault();if(busy)return note('照片處理中')
- let r={key:current?.key||String(Date.now()),region:$('region').selectedIndex,stock:!$('stock').selectedIndex,ready:$('ready').checked,img,photos:imgs}
+ let r={_private5:current?._private5,key:current?.key||String(Date.now()),region:$('region').selectedIndex,stock:!$('stock').selectedIndex,ready:$('ready').checked,img,photos:imgs}
  fields.forEach(k=>r[k]=$(k).value.trim())
  let online=e.submitter===$('up23');if(online&&(!r.ready||demo||waiting23))return note('請先核對商品、退出範例或等候發布完成');if(online&&!confirm('確認要公開這款試戴圖與展示照？請確認照片沒有價標與條碼。'))return; if(!r.brand||!r.model)return note('請填品牌和型號')
  if(r.bar&&data().some(x=>x!==current&&x.bar===r.bar))return note('已有相同條碼，請先搜尋原商品')
@@ -636,10 +680,11 @@ $('pull4').onclick=async()=>{
 let session=null, pending=null, working=false
 function invalidate(){ pending=null;$('apply').hidden=true;$('reviewList').replaceChildren();$('outcome').textContent='' }
 function mode(){
+ clear5();
  invalidate();$('codes').value='';$('action').value='read'
  $('source').textContent=session?'雲端 · '+(session.grade==='manager'?'店長':'店員')+' '+session.mail:'本機'
  $('loginBox').hidden=!!session;$('signout').hidden=!session;$('seed').hidden=$('seed').disabled=session?.grade!=='manager'
- $('explain').textContent=session?'此頁使用共用庫存。每次核對重新查詢，異動不回寫本機或顧客網站。其他分頁仍為本機。':'目前操作本機正式資料。請先備份，僅會變更核對通過的條碼。'
+ $('explain').textContent=session?'此頁使用共用庫存。每次核對重新查詢，異動不回寫本機或顧客網站。私人商品同步請另外按「比對本機與雲端」。':'目前操作本機正式資料。請先備份，僅會變更核對通過的條碼。'
 }
 $('movesBtn').onclick=()=>{demo=false;page('moves');mode()}
 $('uid').oninput=$('grade').onchange=()=>{
@@ -657,7 +702,7 @@ async function post(c,path,body){
  let res
  try{res=await fetch(c.url+path,{method:'POST',redirect:'error',signal:AbortSignal.timeout(20000),headers:{apikey:c.pub,'Content-Type':'application/json',...(c.token?{Authorization:'Bearer '+c.token}:{})},body:JSON.stringify(body)})}
  catch{throw Error('連線中斷，請重新查詢確認結果')}
- if(!res.ok){if(res.status===401&&session){session=null;mode();$('movesBtn').textContent='庫存異動';$('setup').open=true}
+ if(!res.ok){if(res.status===401&&session){session=null;mode();$('movesBtn').textContent='庫存／雲端';$('setup').open=true}
  throw Error(path.includes('token')?'登入失敗，請檢查帳密及專案設定':'操作未完成，請重新登入或檢查權限、條碼及最新庫存')}
  return res.status===204?null:res.json()
 }
@@ -669,9 +714,9 @@ $('signin').onclick=()=>run(async()=>{
  c.token=(await post(c,'/auth/v1/token?grant_type=password',{email:c.mail,password})).access_token
  c.grade=await rpc(c,'who',[])
  if(!['manager','staff'].includes(c.grade))throw Error('請確認授權')
- session=c;mode();$('movesBtn').textContent='雲端庫存';$('setup').open=false;note('登入成功')
+ session=c;mode();$('movesBtn').textContent='門市雲端';$('setup').open=false;note('登入成功')
 })
-$('signout').onclick=()=>run(async()=>{let c=session;session=null;mode();$('movesBtn').textContent='庫存異動';$('mail').value='';try{await post(c,'/auth/v1/logout?scope=local',{})}catch{note('已清除此頁登入，遠端登出未確認')}})
+$('signout').onclick=()=>run(async()=>{let c=session;session=null;mode();$('movesBtn').textContent='庫存／雲端';$('mail').value='';try{await post(c,'/auth/v1/logout?scope=local',{})}catch{note('已清除此頁登入，遠端登出未確認')}})
 $('codes').oninput=$('action').onchange=invalidate
 $('wipe').onclick=()=>{$('codes').value='';invalidate()}
 $('review').onclick=()=>run(async()=>{
@@ -710,6 +755,89 @@ $('apply').onclick=()=>run(async()=>{
  let last=s.count();last.onsuccess=read
  })
  invalidate();$('outcome').textContent='已完成 '+chosen.length+' 筆，請重新核對查看最新狀態。'
+})
+
+let plan5=[]
+function clear5(){
+ plan5=[];$('changes5').replaceChildren();$('msg5').textContent='';$('sync5').hidden=true
+ $('private5').hidden=session?.grade!=='manager'
+}
+const keys5=['key',...fields,'ready','region','stock','img','photos']
+function clean5(r){
+ if(!r||typeof r.key!=='string'||!/^\d{12,16}$/.test(r.key)||fields.some(k=>typeof r[k]!=='string')||!r.model.trim()||!r.brand.trim()||typeof r.ready!=='boolean'||typeof r.stock!=='boolean'||![0,1,2,3].includes(r.region)||!Array.isArray(r.photos)||r.photos.length>4||!r.photos.every(safeImage4)||!(r.img===''||safeImage4(r.img)))throw Error('商品格式有誤，請檢查圖片及資料。')
+ return Object.fromEntries(keys5.map(k=>[k,r[k]]))
+}
+async function fingerprint5(r){
+ let hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(clean5(r))))
+ return Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('')
+}
+async function call5(task,fid='',expected=0,doc=null){
+ if(session?.grade!=='manager')throw Error('請用店長帳號重新登入。')
+ return post(session,'/rest/v1/rpc/nanxi_frames',{task,fid,expected,doc})
+}
+async function scan5(){
+ clear5()
+ if(!db||waiting23||demo)throw Error('請等候本機資料載入或發布完成。')
+ $('msg5').textContent='正在比對版本…'
+ let remote=await call5('list'),map=new Map(remote.map(x=>[x.key,x])),local=new Map(rows.map(x=>[x.key,x]))
+ let same=0,conflict=0
+ for(let key of new Set([...local.keys(),...map.keys()])){
+ let r=local.get(key),f=map.get(key),state=r?._private5,tracked=state?.url===session.url
+ let kind
+ if(!r)kind='下載'
+ else if(!f)kind='新增至雲端'
+ else if(!tracked)kind='衝突'
+ else{
+ let diff=state.hash!==await fingerprint5(r)
+ if(state.v===f.v&&!diff){same++;continue}
+ kind=state.v===f.v?'上傳修改':diff?'衝突':'下載修改'
+ }
+ let label=document.createElement('label'),input=document.createElement('input')
+ input.type='checkbox';input.style.width='auto';input.checked=kind!=='衝突'
+ label.style.cssText='display:block;padding:12px 0;border-bottom:1px solid #cfc2ab'
+ let title=r?[r.brand,r.model,r.color].join(' '):f.title
+ if(kind==='衝突'){
+ conflict++;input=document.createElement('select')
+ for(let [v,t] of [['','略過，兩邊都保留'],['download','以雲端取代本機'],['upload','以本機取代雲端']])input.add(new Option(t,v))
+ label.append('版本衝突 · '+title+' ／ 雲端 '+f.title,input)
+ }else label.append(input,' '+kind+'　'+title)
+ $('changes5').append(label);plan5.push({key,r,f,kind,input})
+ }
+ $('msg5').textContent='一致 '+same+' 款 · 待同步 '+(plan5.length-conflict)+' 款 · 衝突 '+conflict+' 款。'+(conflict?'請先備份，再決定要保留的版本。':'')
+ $('sync5').hidden=!plan5.length
+}
+function write5(item,next){
+ return new Promise((ok,fail)=>{
+ let tx=db.transaction('goods','readwrite'),st=tx.objectStore('goods'),q=st.get(item.key)
+ q.onsuccess=()=>{if(JSON.stringify(q.result)!==JSON.stringify(item.r)){tx.abort();return}st.put(next)}
+ tx.oncomplete=()=>{rows=[next,...rows.filter(x=>x.key!==item.key)];ok()}
+ tx.onabort=()=>fail(Error('本機資料變動或空間不足，請重新整理後比對。'))
+ })
+}
+$('scan5').onclick=()=>run(async()=>{try{await scan5()}catch(e){clear5();$('msg5').textContent='比對失敗，請確認已啟用 LAB 05 資料表與店長權限。';throw e}})
+$('sync5').onclick=()=>run(async()=>{
+ let chosen=plan5.filter(x=>x.kind==='衝突'?x.input.value:x.input.checked)
+ if(!chosen.length)return note('請勾選項目。')
+ let overrides=chosen.filter(x=>x.kind==='衝突').length
+ if(!confirm('同步 '+chosen.length+' 款私人商品到此 Supabase 專案與本機？\n'+session.url+'\n包含條碼、價格及圖片。依指定方向覆蓋衝突 '+overrides+' 款。'))return
+ let done=0
+ try{
+ for(let x of chosen){
+ $('msg5').textContent='已完成 '+done+' / '+chosen.length
+ let down=x.kind.startsWith('下載')||x.input.value==='download',doc,v
+ if(down){
+ let a=await call5('get',x.key,x.f.v)
+ doc=clean5(a.data);v=a.v
+ if(doc.key!==x.key||v!==x.f.v||rows.some(y=>y.key!==x.key&&doc.bar&&y.bar===doc.bar))throw Error('條碼重複或版本有異動。')
+ }else{
+ doc=clean5(x.r)
+ if(JSON.stringify(doc).length>23000000)throw Error('單款圖片過大，請減少照片。')
+ v=(await call5('put',x.key,x.f?.v||0,doc)).v
+ }
+ await write5(x,{...doc,_private5:{url:session.url,v,hash:await fingerprint5(doc)}});done++
+ }
+ clear5();$('msg5').textContent='完成 '+done+' 款私人商品同步。未變更公開型錄。'
+ }catch(e){clear5();$('msg5').textContent='已完成 '+done+' 款。請重新比對，再處理剩餘項目。';throw e}
 })
 
 home()
