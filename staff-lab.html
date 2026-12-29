@@ -15,7 +15,20 @@ textarea{width:100%;display:block;background:#fffaf1;border:1px solid #bbaa95;pa
 </div><small>門市工作台</small></header>
 <nav><button id=inventory>本機商品</button><button id=add>新增建檔</button><button id=tools>資料管理</button><button id=movesBtn>庫存異動</button></nav>
 <div id=note hidden role=status></div>
-<section id=list>
+<section id=list><section id=link23>
+<style>
+#link23{border-block:1px solid #bdaa98;padding:12px 0;margin:14px 0}#link23 p{margin:6px 0;line-height:1.6}#link23 a{color:#8d3924}#notice23{color:#823921}#view23{border:0;padding:0;width:min(100%,1000px);height:95dvh;background:#faf5eb}#view23::backdrop{background:#28170dc0}#view23 iframe{width:100%;height:calc(100% - 56px);border:0}#view23 button{height:52px;width:100%}
+</style>
+<div class=row><b>顧客前台</b><button id=check23>核對上架狀態</button></div>
+<p role=status id=notice23>本機儲存與公開上架分開。可先預覽草稿。</p>
+<details id=auth23><summary id=authTitle>連接門市 GitHub</summary>
+<p>只在本機預覽可略過。發布至 nickhu1007 / Zhongshan-Nanxi 的預設分支，請確認與 Pages 使用同一分支。</p>
+<p><a href="https://github.com/settings/personal-access-tokens/new" target=_blank rel=noopener>建立限期細部權杖 ↗</a>　僅選 Zhongshan-Nanxi，Contents 選 Read and write。權杖僅在本頁記憶體使用，重整即清除。</p>
+<input type=password id=key23 autocomplete=off aria-label="GitHub 細部權杖" placeholder="貼上 github_pat_…">
+<div class=grid><button id=login23 class=main>連接</button><button id=logout23>中斷連接</button></div></details>
+</section>
+<dialog id=view23><button id=close23>關閉顧客預覽　×　僅本機</button><iframe title="顧客預覽" id=frame23 allow="camera"></iframe></dialog>
+
 <div class=row><h1>商品庫存</h1><button class=red id=demo>體驗範例資料</button></div>
 <div class=stats id=stats></div>
 <div class=row><input type=search id=query placeholder="條碼、品牌、型號、色號"><button id=scan class=red>掃描條碼</button></div>
@@ -33,14 +46,14 @@ textarea{width:100%;display:block;background:#fffaf1;border:1px solid #bbaa95;pa
 <label>系列<input id=series maxlength=32 placeholder="依型號自動判斷"></label>
 <label>色號<input id=color maxlength=18></label>
 <label>品牌地區<select id=region><option>日本</option><option>歐美</option><option>韓國</option><option>其他</option></select></label>
-<label>到貨日<input type=date id=arrival></label>
+<label>到貨日<input type=date id=arrival><small>近 30 天到貨才會列入首頁新品。未填仍可在型錄查找。</small></label>
 <label>庫存<select id=stock><option>現貨</option><option>缺貨</option></select></label>
 <label>店內售價（不公開）<input id=price type=number min=0></label>
 </div>
 <h2>鏡框尺寸 <small>mm</small></h2>
 <div class=grid id=sizes></div>
 </div><div>
-<h2>正面試戴圖 <small>LAB 02</small></h2>
+<h2>正面試戴圖 <small>LAB 03</small></h2>
 <label>去背方式<select id="rimMethod"><option value="dark">深色膠框／黑色金屬框</option><option value="amber">茶色／玳瑁膠框</option><option value="clear">透明膠框</option><option value="metal">金色金屬框</option><option value="legacy">原版自動去背</option></select></label>
 <label>內緣調整 <output id="meter">0</output> px<input type="range" min="-4" max="4" step="1" value="0" id="offset"></label>
 <small>往左保留更多框緣，往右清除更多鏡片。透明 PNG 直接匯入。</small>
@@ -54,7 +67,7 @@ textarea{width:100%;display:block;background:#fffaf1;border:1px solid #bbaa95;pa
 <p>請檢查去背輪廓、鏡片與價標。未確認的商品會保留在草稿。</p>
 <label class=sep><input type=checkbox style="width:auto;display:inline" id=ready> 圖片、規格已核對，納入公開型錄</label>
 </div></div>
-<div class=grid style="margin-top:25px"><button type=button id=remove class=red>刪除本機商品</button><button class=main id=save>儲存商品</button></div>
+<div class=grid style="margin-top:25px"><button type=button id=remove class=red>刪除本機商品</button><button class=main id=save>儲存本機</button></div><p>公開前請檢查展示照有無價標與條碼。本機儲存或刪除不會修改前台。</p><div class=grid><button id=preview23 type=button>顧客預覽</button><button id=up23 class=main>儲存並上架</button></div><a id=visit23 target=_blank rel=noopener hidden>查看前台商品 ↗</a>　<button id=down23 type=button hidden>從前台下架</button>
 </form></section>
 <section id=data hidden>
 <h1>資料管理</h1><p>此處的商品與備份只存在這台裝置的目前瀏覽器。換裝置或清除瀏覽資料前，請先備份。</p>
@@ -125,7 +138,7 @@ commit;
 <div class=grid><button id=wipe class=file>清空</button><button id=review class=main>核對條碼</button></div>
 <p id=outcome role=status></p><div id=reviewList></div><button id=apply class=main hidden>確認異動</button>
 </section>
-<footer><small>中山南西　／　STUDIO LAB 02　·　商品建檔存於本機</small></footer>
+<footer><small>中山南西　／　STUDIO LAB 03　·　商品建檔存於本機</small></footer>
 <script>
 const $=k=>document.getElementById(k),fields=['bar','brand','model','series','color','price','arrival','a','bridge','arm','width']
 $('sizes').innerHTML=['鏡片寬','鼻橋寬','鏡腳長','正面總寬'].map((n,i)=>'<label>'+n+'<input type=number step=0.1 min='+(i===3?60:1)+' max=220 id='+fields[i+7]+'></label>').join('')
@@ -156,7 +169,7 @@ function draw(){
  $('stats').innerHTML=filters.map((f,i)=>'<button class="'+(i===filter?'on':'')+'" onclick="filter='+i+';draw()"><b>'+a.filter(f).length+'</b>'+['全部','現貨','缺貨','草稿'][i]+'</button>').join('')
  let found=a.filter(x=>filters[filter](x)&&(!$('kind').value||x.brand===$('kind').value)&&[x.bar,x.brand,x.model,x.series,x.color].join(' ').toLowerCase().includes(q))
  $('count').textContent=(demo?'範例 · 不會上架　':'')+found.length+' 筆'
- $('results').innerHTML=found.map(x=>'<article class=row><button class=row onclick="edit(\''+x.key+'\')">'+(x.img?'<img loading=lazy src="'+x.img+'">':'')+'<div><small>'+esc(x.brand)+'　'+(x.ready?'已核對':'草稿')+'</small><h3>'+esc(x.model)+'</h3><small>'+esc(x.color)+'　'+esc(x.bar)+'</small></div></button><select aria-label="庫存" onchange="updateStock(\''+x.key+'\',this.selectedIndex)"><option>現貨</option><option '+(!x.stock?'selected':'')+'>缺貨</option></select></article>').join('')||'<p>還沒有符合的商品。</p>'
+ $('results').innerHTML=found.map(x=>'<article class=row><button class=row onclick="edit(\''+x.key+'\')">'+(x.img?'<img loading=lazy src="'+x.img+'">':'')+'<div><small>'+esc(x.brand)+'　'+badge23(x)+'</small><h3>'+esc(x.model)+'</h3><small>'+esc(x.color)+'　'+esc(x.bar)+'</small></div></button><select aria-label="庫存" onchange="updateStock(\''+x.key+'\',this.selectedIndex)"><option>現貨</option><option '+(!x.stock?'selected':'')+'>缺貨</option></select></article>').join('')||'<p>還沒有符合的商品。</p>'
  if(!found.length)$('results').innerHTML+='<button class=main onclick="edit(null,true)">＋ 新增商品</button>'
 }
 function updateStock(key,i){commit(data().map(x=>x.key===key?{...x,stock:!i}:x),()=>{draw();note('已更新本機庫存')})}
@@ -166,7 +179,7 @@ $('inventory').onclick=home;$('add').onclick=()=>edit();$('cancel').onclick=home
 function lookup(){let v=$('query').value.trim(),r=data().find(x=>x.bar===v&&v);if(r)edit(r.key);else if(v)edit(null,true)}
 $('query').onkeydown=e=>{if(e.key==='Enter')lookup()}
 function edit(key,prefill){
- page('edit');current=data().find(x=>x.key===key);let r=current||{}
+ page('edit');$('visit23').hidden=demo||!key||!live23?.some(x=>x.key===key);$('visit23').href='./?product='+encodeURIComponent(key);$('down23').hidden=!key||demo;current=data().find(x=>x.key===key);let r=current||{}
  $('head').textContent=(demo?'範例 · ':'')+(current?'編輯商品':'新增建檔')
  $('form').reset();$('meter').value='0';$('hint').textContent='選擇材質後上傳原照，或直接匯入透明 PNG。';fields.forEach(k=>$(k).value=r[k]??'')
  if(prefill)$('bar').value=$('query').value.trim()
@@ -183,10 +196,10 @@ $('form').onsubmit=e=>{
  e.preventDefault();if(busy)return note('照片處理中')
  let r={key:current?.key||String(Date.now()),region:$('region').selectedIndex,stock:!$('stock').selectedIndex,ready:$('ready').checked,img,photos:imgs}
  fields.forEach(k=>r[k]=$(k).value.trim())
- if(!r.brand||!r.model)return note('請填品牌和型號')
+ let online=e.submitter===$('up23');if(online&&(!r.ready||demo||waiting23))return note('請先核對商品、退出範例或等候發布完成');if(online&&!confirm('確認要公開這款試戴圖與展示照？請確認照片沒有價標與條碼。'))return; if(!r.brand||!r.model)return note('請填品牌和型號')
  if(r.bar&&data().some(x=>x!==current&&x.bar===r.bar))return note('已有相同條碼，請先搜尋原商品')
  if(r.ready&&(!img||!r.a||!r.bridge||!r.arm||!r.width))return note('公開前需補齊正面圖與四項尺寸，或取消核對改存草稿')
- commit([r,...data().filter(x=>x!==current)],()=>{reset();note(demo?'範例已修改，重新整理即重設':'商品已儲存於本機')})
+ commit([r,...data().filter(x=>x!==current)],()=>{reset();if(online){if(allow23())push23(r);else msg23('已存本機。請先連接 GitHub，回商品再按儲存並上架。');return}note(demo?'範例已修改，重新整理即重設':'商品已儲存於本機')})
 }
 function trimFrame(t){
  let g=t.getContext('2d'),w=t.width,h=t.height,p=g.getImageData(0,0,w,h).data,L=w,T=h,R=-1,B=-1
@@ -488,6 +501,80 @@ $('publish').onclick=()=>{
  let frames=rows.filter(x=>x.ready).map(r=>({key:r.key,brand:r.brand,n:r.model+(r.color?' · '+r.color:''),series:r.series,arrival:r.arrival,region:r.region,stock:r.stock,w:+r.width,size:r.a+' □ '+r.bridge+' – '+r.arm,img:r.img,photos:r.photos}))
  if(frames.length)download('catalog.json',{format:'nanxi-1',revision:new Date().toISOString(),frames})
 }
+document.body.appendChild($("view23"));
+const pub23=r=>({key:r.key,brand:r.brand,n:r.model+(r.color?' · '+r.color:''),series:r.series,arrival:r.arrival,region:r.region,stock:r.stock,w:+r.width,size:r.a+' □ '+r.bridge+' – '+r.arm,img:r.img,photos:r.photos||[]})
+const msg23=s=>$('notice23').textContent=s
+let live23=null,token23='',waiting23=false
+function badge23(x){
+ if(demo)return '範例'
+ let p=live23?.find(t=>t.key===x.key)
+ return (p?(Object.entries(pub23(x)).every(([k,v])=>JSON.stringify(p[k])===JSON.stringify(v))?'前台可見':'前台有舊版'):live23?'未上架':'未查前台')+' · '+(x.ready?'已核對':'草稿')
+}
+function validate23(z){
+ if(z.format!=='nanxi-1'||!Array.isArray(z.frames)||new Set(z.frames.map(t=>t.key)).size!==z.frames.length||z.frames.some(t=>!/^\d{12,16}$/.test(t.key)||!t.brand||!t.n||!t.size||!(t.w>=60&&t.w<=220)||!t.img?.startsWith('data:image/png;base64,iVBOR')))throw Error('型錄格式異常，已停止發布。')
+ return z.frames
+}
+async function read23(){
+ let r=await fetch('./catalog.json',{cache:'no-store',signal:AbortSignal.timeout(18000)})
+ if(!r.ok)throw Error('前台型錄尚未讀取')
+ let z=await r.json();live23=validate23(z);draw();return z
+}
+$('check23').onclick=async()=>{try{msg23('核對中…');await read23();msg23('已核對前台型錄，共 '+live23.length+' 款自訂商品。')}catch{live23=null;draw();msg23('未能核對前台，請稍後重試。')}}
+$('close23').onclick=()=>{$('view23').close()}
+$('view23').onclose=()=>{$('frame23').src='about:blank'}
+$('preview23').onclick=()=>{
+ if(busy||!img||!$('brand').value.trim()||!$('model').value.trim()||!['a','bridge','arm','width'].every(k=>$(k).value&&$(k).checkValidity()))return note('預覽前，請補齊品牌、型號、四項尺寸及試戴圖。')
+ let f=pub23({...Object.fromEntries(fields.map(k=>[k,$(k).value.trim()])),key:'9999999999999',img,photos:imgs,stock:!$('stock').selectedIndex,region:$('region').selectedIndex})
+ let el=$('frame23');el.onload=()=>{if(el.src!=='about:blank')el.contentWindow.postMessage({preview23:f},location.origin)}
+ el.src='./preview.html';$('view23').showModal()
+}
+const api23='https://api.github.com/repos/nickhu1007/Zhongshan-Nanxi/contents/catalog.json'
+async function git23(extra={},raw=false){
+ let r=await fetch(api23,{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(35000),headers:{Authorization:'Bearer '+token23,Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json',...(extra.body?{'Content-Type':'application/json'}:{})},...extra})
+ if(r.status===404&&!raw&&!extra.body){let check=await fetch('./catalog.json',{cache:'no-store'});if(check.status===404)return {absent:true,size:0}}
+ if(!r.ok)throw Error([409,422].includes(r.status)?'型錄已有變動或資料不符，請重新核對後再試。':'GitHub '+r.status+'，請檢查權限及 catalog.json 是否存在。')
+ return r.json()
+}
+$('login23').onclick=async()=>{
+ let k=$('key23').value.trim();$('key23').value=''
+ if(location.origin!=='https://nickhu1007.github.io'||!location.pathname.startsWith('/Zhongshan-Nanxi/')||window!==top||!k.startsWith('github_pat_'))return msg23('請在門市正式網址使用細部權杖。')
+ token23=k
+ try{let z=await git23();if(!z.sha&&!z.absent)throw Error('查無型錄');$('authTitle').textContent='GitHub 已連接 · 管理連線';$('auth23').open=false;msg23('已讀取 GitHub。可在商品內儲存並上架。')}
+ catch(e){$('logout23').click();msg23(e.message)}
+}
+$('logout23').onclick=()=>{token23='';$('key23').value='';$('authTitle').textContent='連接門市 GitHub';msg23('已中斷連接')}
+window.addEventListener('pagehide',()=>{$('logout23').click()})
+function allow23(){
+ if(demo||waiting23||busy){note('請先退出範例或等候處理完成');return false}
+ if(!token23){home();$('auth23').open=true;msg23('請先連接 GitHub，完成後再選商品。');return false}
+ return true
+}
+async function push23(r,remove=false){
+ waiting23=true;msg23('正在核對最新型錄…')
+ try{
+ let meta=await git23()
+ if((!meta.sha&&!meta.absent)||meta.size>16000000)throw Error('型錄超過本版容量或缺少版本資料。')
+ if(meta.absent&&!confirm('找不到 catalog.json，請確認網站是首次建立型錄。要建立新型錄嗎？'))return msg23('已取消。');let z=meta.absent?{format:'nanxi-1',frames:[]}:await git23({},true),arr=validate23(z)
+ let old=arr.find(t=>t.key===r.key),f=pub23(r)
+ if(remove&&!old)throw Error('GitHub 型錄已無此商品。')
+ if(!remove&&arr.some(t=>t.key!==r.key&&t.brand===f.brand&&t.n===f.n&&t.size===f.size))throw Error('已有同品牌、型號色號及尺寸，請先核對重複建檔。')
+ if(old&&!confirm('確認'+(remove?'下架':'更新')+'「'+old.brand+' '+old.n+'」？'))return msg23('已取消，前台未變更。')
+ let frames=arr.filter(t=>t.key!==r.key);if(!remove)frames.unshift(f)
+ let obj={format:'nanxi-1',revision:new Date().toISOString(),frames};validate23(obj)
+ let bytes=new TextEncoder().encode(JSON.stringify(obj)),s=''
+ if(bytes.length>16000000)throw Error('型錄超過 16 MB，請縮小展示照。')
+ for(let i=0;i<bytes.length;i+=16384)s+=String.fromCharCode(...bytes.subarray(i,i+16384))
+ await git23({method:'PUT',body:JSON.stringify({message:remove?'Unpublish frame':'Publish frame',sha:meta.sha,content:btoa(s)})})
+ msg23('已提交 GitHub，等待前台更新。可稍後按「核對上架狀態」。')
+ for(let i=0;i<8;i++){
+ if(i)await new Promise(resolve=>setTimeout(resolve,9000))
+ try{let v=await read23();if(v.revision===obj.revision){msg23(r.model+(remove?' 已從前台下架。':' 已在前台顯示。'));break}}catch{}
+ }
+ }catch(e){msg23('尚未確認發布。'+e.message+' 本機資料保留。')}
+ finally{waiting23=false}
+}
+$('down23').onclick=()=>{if(current&&allow23()){let r=current;home();push23(r,true)}}
+
 let session=null, pending=null, working=false
 function invalidate(){ pending=null;$('apply').hidden=true;$('reviewList').replaceChildren();$('outcome').textContent='' }
 function mode(){
