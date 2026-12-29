@@ -15,18 +15,6 @@ textarea{width:100%;display:block;background:#fffaf1;border:1px solid #bbaa95;pa
 </div><small>門市工作台</small></header>
 <nav><button id=inventory>本機商品</button><button id=add>新增建檔</button><button id=tools>資料管理</button><button id=movesBtn>庫存／雲端</button></nav>
 <div id=note hidden role=status></div>
-<section id=list><section id=link23>
-<style>
-#link23{border-block:1px solid #bdaa98;padding:12px 0;margin:14px 0}#link23 p{margin:6px 0;line-height:1.6}#link23 a{color:#8d3924}#notice23{color:#823921}#view23{border:0;padding:0;width:min(100%,1000px);height:95dvh;background:#faf5eb}#view23::backdrop{background:#28170dc0}#view23 iframe{width:100%;height:calc(100% - 56px);border:0}#view23 button{height:52px;width:100%}
-</style>
-<div class=row><b>顧客前台</b><button id=check23>核對上架狀態</button></div>
-<p role=status id=notice23>換裝置時，按「核對上架狀態」即可比較商品並補回缺少的款式。</p>
-<div id=panel4 hidden style="margin:12px 0;padding:12px;background:#eee4d5;overflow-wrap:anywhere">
-<b id=total4></b><p id=items4 style="white-space:pre-line;max-height:12em;overflow:auto"></p>
-<div class=grid><button id=copy4>下載私人備份</button><button class=main id=pull4>補回缺少的商品</button></div>
-<p>只新增本機缺少的款式，保留原有商品與草稿。公開型錄沒有條碼及售價。私人備份請自行保管。</p></div>
-<button class=main id=cloudLogin>登入門市雲端</button><p>登入店長後可儲存雲端草稿或上架。換裝置請先比對私人商品，避免覆蓋其他人更新。</p>
-</section>
 <style>
 #retouch{padding:0;border:0;color:#392b20;background:#faf5eb;width:min(100vw,1200px);max-width:100vw;height:94vh;height:94dvh;max-height:100dvh;margin:auto;overflow:auto}
 #retouch[open]{display:flex;flex-direction:column}
@@ -48,6 +36,19 @@ textarea{width:100%;display:block;background:#fffaf1;border:1px solid #bbaa95;pa
 <small id=tip7>放大後用「移動」拖曳。還原時請避開價標、條碼與鏡腳。</small>
 </dialog>
 <dialog id=view23><button id=close23>關閉顧客預覽　×　僅本機</button><iframe title="顧客預覽" id=frame23 allow="camera"></iframe></dialog>
+<section id=list><section id=link23>
+<style>
+#link23{border-block:1px solid #bdaa98;padding:12px 0;margin:14px 0}#link23 p{margin:6px 0;line-height:1.6}#link23 a{color:#8d3924}#notice23{color:#823921}#view23{border:0;padding:0;width:min(100%,1000px);height:95dvh;background:#faf5eb}#view23::backdrop{background:#28170dc0}#view23 iframe{width:100%;height:calc(100% - 56px);border:0}#view23 button{height:52px;width:100%}
+</style>
+<div class=row><b>顧客前台</b><button id=check23>核對上架狀態</button></div>
+<p role=status id=notice23>換裝置時，按「核對上架狀態」即可比較商品並補回缺少的款式。</p>
+<div id=panel4 hidden style="margin:12px 0;padding:12px;background:#eee4d5;overflow-wrap:anywhere">
+<b id=total4></b><p id=items4 style="white-space:pre-line;max-height:12em;overflow:auto"></p>
+<div class=grid><button id=copy4>下載私人備份</button><button class=main id=pull4>補回缺少的商品</button></div>
+<p>只新增本機缺少的款式，保留原有商品與草稿。公開型錄沒有條碼及售價。私人備份請自行保管。</p></div>
+<button class=main id=cloudLogin>登入門市雲端</button><p>登入店長後可儲存雲端草稿或上架。換裝置請先比對私人商品，避免覆蓋其他人更新。</p>
+</section>
+
 
 <div class=row><h1>商品庫存</h1><button class=red id=demo>體驗範例資料</button></div>
 <div class=stats id=stats></div>
@@ -73,7 +74,7 @@ textarea{width:100%;display:block;background:#fffaf1;border:1px solid #bbaa95;pa
 <h2>鏡框尺寸 <small>mm</small></h2>
 <div class=grid id=sizes></div>
 </div><div>
-<h2>正面試戴圖 <small>LAB 05</small></h2>
+<h2>正面試戴圖 <small>LAB 06.2</small></h2>
 <label>去背方式<select id="rimMethod"><option value="dark">深色膠框／黑色金屬框</option><option value="amber">茶色／玳瑁膠框（保留淺色紋理）</option><option value="clear">透明膠框</option><option value="metal">金色金屬框</option><option value="legacy">原版自動去背</option></select></label>
 <label>內緣調整 <output id="meter">0</output> px<input type="range" min="-4" max="4" step="1" value="0" id="offset"></label>
 <small>往左保留更多框緣，往右清除更多鏡片。透明 PNG 直接匯入。</small>
