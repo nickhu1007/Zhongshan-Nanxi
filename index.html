@@ -410,6 +410,79 @@ body.staff100:not(.shop)>header{display:flex!important}
 #nx .outline{border-color:var(--ink)}
 #nx .nfoot button{letter-spacing:0}
 #nx .largepic img{padding:0 5%}#nx button:hover{opacity:1}#nx button:active{opacity:.78}
+#nx .deck21{position:relative;border:1px solid var(--rule);margin-top:12px;text-align:center;background:radial-gradient(#8c6a3930 .85px,transparent 1px) 0 0/4px 4px,#f6edd6a8}
+#nx .deck21 .plate{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;margin:0;background:none;border:none;padding-bottom:4px;overflow-wrap:anywhere}
+#nx .plate img{pointer-events:none;aspect-ratio:3.15;object-fit:contain;width:min(86%,580px)}
+#nx .plate span{align-self:center}
+#nx .deck21 [aria-live]{font-size:13px;padding:2px 0 10px;letter-spacing:1px}
+#nx .arr21{position:absolute;top:50%;transform:translateY(-50%);font:34px Georgia;width:35px;height:60px}
+#nx .prev21{left:0}#nx .next21{right:0}
+#nx .series21{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 20px}
+#nx .series21 button{border:1px solid var(--rule);min-width:65px;padding:6px 14px;flex:auto;overflow-wrap:anywhere}
+#nx .series21 .chosen{background:var(--red);color:var(--paper);border-color:var(--red)}
+:root{--ink:#352719;--paper:#faf4e9;--red:#a03320;--rule:#d6cbb8}
+body,dialog:not(#big13){background-image:linear-gradient(#faf4e986,#faf4e986),var(--noise);background-blend-mode:normal,multiply}
+#nx .mast{border:none}
+#nx .mast:after{opacity:.16;height:21px;background-size:25px auto}
+#nx .nbar .round151,#nx .nend,#nx .ntitle:after{display:none}
+#nx .nbar{height:78px}
+#nx #word span{font-size:clamp(20px,5.7vw,28px);letter-spacing:3.5px}
+#nx #word .seal14{width:32px;height:32px;transform:none}
+#nx svg{stroke-width:1.35}
+#nx .nbar .nxrow button{min-width:42px}
+#nx .plate,#nx .deck21,#nx .tile,#nx .largepic,#nx .ncard,#nx .searchbar{background:none;border:0}
+#nx .deck21{overflow:hidden;margin:0}
+#nx .deck21 .plate{height:clamp(234px,min(87vw,42svh),488px);padding:0;align-items:center;justify-content:center;cursor:grab}
+#nx .deck21 .plate:active{cursor:grabbing;opacity:1}
+#nx .plate img{width:min(94%,760px);aspect-ratio:auto;max-height:87%;filter:drop-shadow(0 8px 5px #552b0c1e)}
+#nx .deck21 .meter21{display:flex;align-items:center;gap:10px;font:14px/1.5 var(--type);padding:3px 0 19px;letter-spacing:1px;text-align:left}
+#nx .meter21 i{width:16%;height:1px;background:#aa977e;flex:none}
+#nx .meter21 u{display:block;height:2px;background:var(--ink)}
+#nx .meter21 span{white-space:nowrap}
+#nx .meter21 b{font-weight:400;margin-left:auto;text-align:right;overflow-wrap:anywhere}
+#nx .ntitle{margin:32px 0 15px}
+#nx .ntitle button{font-size:14px}
+#nx .ntitle h2,#nx h1{letter-spacing:2px}
+#nx .nitems{gap:18px 24px}
+#nx .tile{padding:3px 0 10px}
+#nx .tile img{width:96%;margin-bottom:12px;filter:drop-shadow(0 4px 2px #542b0c12)}
+#nx .tile b{font-weight:500;letter-spacing:1.3px}
+#nx .tile small{margin-top:4px;color:#806e5c}
+#nx .nfoot,#nx .dock{border:none;background:#faf4e9}
+#nx .dock{border-top:1px solid var(--rule)}
+#nx .dock .here{box-shadow:none}
+#nx .dock button{font-size:13px;letter-spacing:1px}
+#nx .ncard{color:var(--ink);padding:12px 0 21px;border-bottom:1px solid var(--rule)}
+#nx .ncard small,#nx .cap{color:#8a7053}
+#nx .ncard h2{margin-top:10px}
+#nx .searchbar{padding:8px 0 4px;border-bottom:1px solid var(--rule)}
+#nx .tabs{border-bottom:1px solid var(--rule)}
+#nx .series21{gap:6px 20px;border-bottom:1px solid var(--rule)}
+#nx .series21 button{min-width:36px;padding:6px 2px;border:0;flex:none}
+#nx .series21 .chosen,#nx .tabs .here{background:none;box-shadow:inset 0 -1px var(--red);color:var(--red)}
+#nx .nlink{padding:19px 0}
+#nx .nlink strong{font-size:17px;font-weight:500}
+#nx .nlink span:first-child{overflow-wrap:anywhere}
+#nx .duo button,#trialtop button,#quick button,#quick button.active,#actions100 #use,#actions100 #start,#kinds100 button,#kinds100 [aria-pressed=true]{background:none;color:var(--ink);border:0;outline:0;box-shadow:none}
+#nx .duo,#trialtop,#quick,#actions100,#kinds100{border:0;border-block:1px solid var(--rule);gap:0}
+#nx .duo button+button,#actions100 #use{border-left:1px solid var(--rule)}
+#nx .duo .solid,#actions100 #start,#quick button.active,#kinds100 [aria-pressed=true]{color:var(--red);font-weight:700}
+#nx button:focus-visible,#quick button:focus-visible,#actions100 button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+#nx .largepic img{height:clamp(190px,60vw,410px)}
+#nx .picked{outline:0;border-bottom:1px solid var(--red)}
+#nx .thumbs button{padding-bottom:6px}
+#nx .inside{padding-inline:clamp(18px,5vw,44px)}
+#nx .nbar{padding-inline:clamp(14px,4vw,42px)}
+#nx .nlink small{font-family:var(--type)}
+#nx .single input,#nx .single select,#nx .single textarea{border-width:0 0 1px!important;background:none!important}
+#stage:not(.live,.still){background:none;border:0}
+#stage:not(.live,.still):before,#rack100:before,#tints100:before{display:none}
+#stage:not(.live,.still) #hero{filter:drop-shadow(0 7px 5px #552b0c18)}
+#trialtop{border-top:0}
+#top100 small{display:none}
+#nx .cap{margin:22px 0 6px}
+@media(min-width:700px){#nx[data-page=home] .nitems,#nx[data-page=new] .nitems{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}#nx .tile img{max-width:285px}#nx .nfoot{max-width:760px}}
+@media(max-width:365px){#nx .nbar .nxrow button{min-width:34px}#nx .meter21{font-size:12px!important}}
 [hidden]{display:none!important}body:not(.staff100) .back15{display:none}#nx .nhero[hidden]{display:none}#nx #nxdock{z-index:10}</style><style>:root{--waves:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyMiIgdmlld0JveD0iMCAwIDI0IDIyIj48ZyBzdHJva2U9IiM1MDNiMjUiIHN0cm9rZS13aWR0aD0iMS4xIiBmaWxsPSIjZjFlYWQ4Ij48cGF0aCBkPSJNMCAxM2ExMiAxMiAwIDAgMSAyNCAwIi8+PHBhdGggZD0iTTMgMTNhOSA5IDAgMCAxIDE4IDAiLz48cGF0aCBkPSJNNiAxM2E2IDYgMCAwIDEgMTIgMCIvPjxwYXRoIGQ9Ik05IDEzYTMgMyAwIDAgMSA2IDAiLz48cGF0aCBkPSJNLTEyIDE5YTEyIDEyIDAgMCAxIDI0IDAiLz48cGF0aCBkPSJNLTkgMTlhOSA5IDAgMCAxIDE4IDAiLz48cGF0aCBkPSJNLTYgMTlhNiA2IDAgMCAxIDEyIDAiLz48cGF0aCBkPSJNLTMgMTlhMyAzIDAgMCAxIDYgMCIvPjxwYXRoIGQ9Ik0xMiAxOWExMiAxMiAwIDAgMSAyNCAwIi8+PHBhdGggZD0iTTE1IDE5YTkgOSAwIDAgMSAxOCAwIi8+PHBhdGggZD0iTTE4IDE5YTYgNiAwIDAgMSAxMiAwIi8+PHBhdGggZD0iTTIxIDE5YTMgMyAwIDAgMSA2IDAiLz48cGF0aCBkPSJNMCAyNWExMiAxMiAwIDAgMSAyNCAwIi8+PHBhdGggZD0iTTMgMjVhOSA5IDAgMCAxIDE4IDAiLz48cGF0aCBkPSJNNiAyNWE2IDYgMCAwIDEgMTIgMCIvPjxwYXRoIGQ9Ik05IDI1YTMgMyAwIDAgMSA2IDAiLz48L2c+PC9zdmc+)}</style><header><b>靈魂之窗<svg class="seal14" viewBox="0 0 100 100" role="img" aria-label="中山南西" xmlns="http://www.w3.org/2000/svg">
 <title>中山南西</title>
 <defs><filter id="cut14" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence baseFrequency=".17" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter></defs>
@@ -436,7 +509,7 @@ body.staff100:not(.shop)>header{display:flex!important}
 <small>將下載的 catalog.json 上傳至 GitHub，與 index.html 放在同一層。售價不會匯出。請確認檔名沒有附加數字。等部署完成後重新開啟網站核對。下架不會清除 GitHub 歷史版本。</small>
 </details>
 <details><summary id="pending15"></summary><small>依中山店 2026 年 12 月 15 日品牌清單整理，含已停進貨品牌。點品牌即可建檔，草稿先存於本機。</small><div id="queue15"></div></details></aside>
-<footer><small>靈魂之窗　中山南西店　／　NANXI　2.0 β</small></footer>
+<footer><small>靈魂之窗　中山南西店　／　NANXI　2.1 β</small></footer>
 </section>
 <main hidden><div class="back15"><button id="homeBtn15">‹ 品牌首頁</button><button id="group15"></button></div>
 <div id="top100"><h1 id="title100">鏡框試戴圖鑑</h1><small id="issue14">第 01 號</small></div>
@@ -477,7 +550,7 @@ body.staff100:not(.shop)>header{display:flex!important}
 </section></div>
 <section id="rack100"><h2>鏡框選集</h2><nav><input type="search" id="search" placeholder="搜尋品牌、型號或顏色"><button style="flex:none" id="filter">我的收藏</button></nav><div id="grid"></div>
 </section>
-<small id="memo100"></small><footer><small>NANXI　／　2.0 β<br>照片於本機處理。自動定位與相機需連網載入模型。<br>可使用單人正面照手動定位。分享人像前請取得本人同意。</small></footer></main>
+<small id="memo100"></small><footer><small>NANXI　／　2.1 β<br>照片於本機處理。自動定位與相機需連網載入模型。<br>可使用單人正面照手動定位。分享人像前請取得本人同意。</small></footer></main>
 <dialog><form><div class="row"><b>新增試戴鏡框</b><button type="button" id="close">關閉</button></div>
 <section id="studio">
 <small>NANXI　/　STUDIO 04</small>
@@ -493,6 +566,8 @@ body.staff100:not(.shop)>header{display:flex!important}
 <p id="advice" role="status"></p>
 </section>
 
+<label>系列（選填，留空依型號自動分組）<input id="series21" maxlength="32" placeholder="NP、NPM、S、M"></label>
+<label>到貨日（近 30 天列入最新到貨，舊庫存可留空）<input id="arrival21" type="date"></label>
 <label>品牌地區<select id="regD"><option value="0">日本</option><option value="1">歐美</option><option value="2">韓國</option><option value="3" selected>其他／未分類</option></select></label>
 <label>庫存狀態<select id="stockD"><option value="">尚未確認</option><option value="yes">現貨</option><option value="no">缺貨</option></select></label>
 <label><input id="reuseD" type="checkbox" checked> 同時將本次擷取的正面照用於商品詳情</label>
@@ -1029,6 +1104,8 @@ function studioD(im){
 }
 $('form').onsubmit=async e=>{e.preventDefault();if(!finder.hidden)return alert("請先確認取景或取消");if(!ready)return alert('請先完成圖片預覽');let png=trimFrame(work);if(!png)return alert('框面範圍太小，請重新取景');let val=s=>id(s).value,x={key:String(Date.now()),brand:val('brand15').trim(),n:val('model'),w:+val('width'),size:val('a')+' □ '+val('bridge')+' – '+val('temple'),p:+val('cost'),img:png}
 x.region=+val('regD')
+x.series=val('series21').trim()||undefined
+x.arrival=val('arrival21')||undefined
 if(val('stockD'))x.stock=val('stockD')==='yes'
 x.photos=[]
 if(id('reuseD').checked&&original&&val('method')!=='png')x.photos.push(studioD(original))
@@ -1346,7 +1423,7 @@ function product(t){
  if(typeof key!=='string'||!/^\d{12,16}$/.test(key)||!validStr(brand,45)||!validStr(n,65)||!validStr(size,90)||!Number.isFinite(w)||w<60||w>220||typeof img!=='string'||!img.startsWith('data:image/png;base64,iVBOR')||img.length>20000000)throw Error('請檢查商品品牌、尺寸、價格及 PNG 圖片')
  const photos=t.photos||[]
  if(!Array.isArray(photos)||photos.length>5||photos.some(u=>typeof u!=='string'||!/^data:image\/(jpeg|png);base64,/.test(u)))throw Error('棚拍圖片格式錯誤')
- return {key,brand:brand.trim(),n:n.trim(),w,size,img,photos,region:[0,1,2].includes(t.region)?t.region:3,stock:typeof t.stock==='boolean'?t.stock:undefined}
+ return {key,brand:brand.trim(),n:n.trim(),w,size,img,photos,series:typeof t.series==='string'?t.series.trim().slice(0,32)||undefined:undefined,arrival:typeof t.arrival==='string'&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(t.arrival)?t.arrival:undefined,region:[0,1,2].includes(t.region)?t.region:3,stock:typeof t.stock==='boolean'?t.stock:undefined}
 }
 async function readRemote(){
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000)
@@ -1365,7 +1442,7 @@ function rebuild(){
  items=[...builtin,...published,...(staff100?drafts():[])]
  if(!items.includes(cur))cur=items.find(t=>t.key===cur.key)||builtin[0]
 }
-function saved16(t){return published.some(x=>x.key===t.key&&x.img===t.img&&x.n===t.n&&x.w===t.w&&JSON.stringify(x.photos||[])===JSON.stringify(t.photos||[])&&x.stock===t.stock&&(x.region??3)===t.region&&x.size===t.size&&x.brand===(t.brand||brand(t)))}
+function saved16(t){return published.some(x=>x.key===t.key&&x.img===t.img&&x.n===t.n&&x.w===t.w&&JSON.stringify(x.photos||[])===JSON.stringify(t.photos||[])&&x.series===t.series&&x.arrival===t.arrival&&x.stock===t.stock&&(x.region??3)===t.region&&x.size===t.size&&x.brand===(t.brand||brand(t)))}
 id('free16').onclick=()=>{
  const count=custom.filter(saved16).length
  if(!ready16||!count||!confirm('只清除已核對相同的 '+count+' 款本機副本，保留網站商品與未上架草稿。確定清除？'))return
@@ -1449,6 +1526,7 @@ let stateD={p:'home'},beforeD=[],trialD=false
 const tx=(...a)=>a[langD]||a[0],escD=x=>String(x??'').replace(/[<>&"']/g,c=>'&#'+c.charCodeAt(0)+';')
 const langs=['繁體中文','English','日本語']
 const svgD=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"><path d="${iconsD[k]}"/></svg>`
+iconsD.compass='M22 12a10 10 0 1 0-20 0a10 10 0 1 0 20 0M16.8 7.2l-3 6.6-6.6 3 3-6.6zM10.2 10.2l3.6 3.6'
 const titlesD=()=>[tx('首頁','Home','ホーム'),tx('探索','Explore','探す'),tx('試戴','Try on','試着'),tx('收藏','Saved','お気に入り'),tx('我的','My page','マイページ')]
 const action=(k,label,c='')=>`<button type="button" class="${c}" data-do="${escD(k)}">${label}</button>`
 const duo=(a,b='')=>`<div class="duo">${a+b}</div>`,heading=(a,b)=>`<div class="cap">${a}</div><h1>${b}</h1>`
@@ -1475,18 +1553,98 @@ function detailD(t){
  let list=variantsD(t),j=stateD.j||0
  return `<div class="nxrow">${backD()}<span>${escD(brand(t))}　/　${nameD(t)}</span>${action('share:'+t.key,tx('分享','Share','共有')+' ↗')}</div><div class="two"><div>${action('zoom',photoD(list[j],t.n),'largepic')}<div class="thumbs">${list.length===1?'':list.map((s,i)=>action('pic:'+i,photoD(s,tx('商品圖','Image','画像')+(i+1)),i===j?'picked':'')).join('')}</div></div><div><div class="nxrow"><h1>${nameD(t)}</h1><small>${typeof t.stock==='boolean'?(t.stock?tx('現貨','In stock','在庫あり'):tx('缺貨','Out of stock','在庫なし')):tx('庫存請洽門市','Check availability','在庫要確認')}</small></div>${escD(brand(t))}　${codeD(t)}<div class="nlink">${escD(t.size)} mm <small>${tx('總寬','Width','幅')} ${t.w} mm</small></div>${duo(action('try:'+t.key,boothD(),'solid'),action('like:'+t.key,likes.includes(t.key)?tx('♥ 已收藏','♥ Saved','♥ 登録済み'):tx('♡ 收藏','♡ Save','♡ 保存'),'outline'))}${rowD('lens',tx('鏡片厚度試算','Lens thickness','レンズの厚み'))}${rowD('price:'+t.key,lineD(),'LINE ↗')}${rowD('visit:'+t.key,orderD(),'LINE ↗')}</div></div>`
 }
+function series21(t){
+ if(t.series)return t.series
+ let n=t.n.normalize('NFKC').trim().toUpperCase().split('·')[0].trim(),b=brand(t).normalize('NFKC').toUpperCase()
+ for(let prefix of [b,aliases(brand(t)).toUpperCase()])if(prefix&&n.startsWith(prefix+' '))n=n.slice(prefix.length).trim()
+ return n.match(/^([A-Z]+)[\s._–—-]*\d/)?.[1]||''
+}
+function grouped21(arr,fn){
+ let m=new Map()
+ for(let t of arr){let k=fn(t);if(!m.has(k))m.set(k,[]);m.get(k).push(t)}
+ return [...m]
+}
+function range21(arr){
+ let groups=grouped21(arr,series21).sort(([a],[b])=>a&&b?a.localeCompare(b):a?-1:1)
+ let selected=groups.findIndex(([s])=>s===stateD.series)
+ let label=s=>s?escD(s):tx('其他','Other','その他')
+ let nav='<div class="series21">'+[tx('全部','All','すべて'),...groups.map(([s])=>label(s))].map((v,i)=>action('pick:'+(i-1),v,i-1===selected?'chosen':'')).join('')+'</div>'
+ return nav+groups.map(([s,list],i)=>selected>=0&&selected!==i?'':sectionD(label(s)+(s?tx(' 系列',' series',' シリーズ'):''))+cardsD(list)).join('')
+}
+function fresh21(all){
+ const now=Date.now()+28800000, day=Math.floor(now/86400000)
+ if(!all.some(t=>typeof t.key==='string'))return all
+ return all.filter(t=>{let age=day-Date.parse(t.arrival)/86400000;return age>=0&&age<30}).sort((a,b)=>b.arrival.localeCompare(a.arrival))
+}
+function brands21(all,limit){
+ let groups=grouped21(fresh21(all),brand).slice(0,limit)
+ if(!groups.length)return '<p class="hint">'+tx('近期尚無新品，歡迎瀏覽全部鏡框。','No recent arrivals. Browse all frames.','新入荷はありません。')+'</p>'
+ return '<div class="nitems">'+groups.map(([b,g])=>action('batch:'+b,photoD(g[0].img)+'<b>'+escD(b)+'</b><small>'+g.length+tx(' 款新到貨',' new arrivals',' 点入荷')+'　→</small>','tile')).join('')+'</div>'
+}
+function hero21(all){
+ let i=Math.max(0,all.findIndex(t=>t.key===stateD.feature)),t=all[i],number=n=>String(n).padStart(2,'0')
+ stateD.feature=t.key
+ return '<div class="deck21">'+action('detail:'+t.key,photoD(t.img,t.n),'plate')+'<div class="meter21" aria-live="polite"><i><u style="width:'+100*(i+1)/all.length+'%"></u></i><span>'+number(i+1)+' / '+number(all.length)+'</span><b>'+escD(brand(t))+'　'+nameD(t)+'</b></div></div>'
+}
+rootD.addEventListener('keydown',e=>{
+ if(e.target.closest('.plate')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step21(e.key==='ArrowLeft'?-1:1);rootD.querySelector('.plate').focus({preventScroll:true})}
+})
+rootD.addEventListener('wheel',e=>{
+ if(!e.target.closest('.plate')||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return
+ e.preventDefault()
+ if(Math.abs(e.deltaX)>10&&Date.now()-(rootD.wheelTime||0)>320)step21(Math.sign(e.deltaX))
+ rootD.wheelTime=Date.now()
+},{passive:false})
+function step21(dir){
+ let all=catalogD(),i=all.findIndex(t=>t.key===stateD.feature),hero=rootD.querySelector('.nhero')
+ if(!hero)return
+ stateD.feature=all[(i+dir+all.length)%all.length].key
+ hero.innerHTML=hero21(all)
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)hero.querySelector('img').animate?.([{transform:'translateX('+(dir*25)+'px)',opacity:.3},{transform:'none',opacity:1}],{duration:180})
+}
+let swipe21=null
+rootD.addEventListener('pointerdown',e=>{
+ if(e.isPrimary&&e.button===0&&e.target.closest('.plate')){
+ swipe21={x:e.clientX,y:e.clientY,id:e.pointerId}
+ e.target.closest('.plate').setPointerCapture(e.pointerId)
+ }
+})
+rootD.addEventListener('pointermove',e=>{
+ if(swipe21&&swipe21.id===e.pointerId&&e.target.closest('.plate')){
+ let diff=e.clientX-swipe21.x
+ if(Math.abs(diff)>6)e.target.closest('.plate').style.transform='translateX('+diff*.45+'px)'
+ }
+})
+rootD.addEventListener('pointercancel',()=>{swipe21=null;rootD.querySelector('.plate')?.style.removeProperty('transform')})
+rootD.addEventListener('pointerup',e=>{
+ let a=swipe21;if(!a||a.id!==e.pointerId)return
+ swipe21=null
+ let x=e.clientX-a.x,y=e.clientY-a.y;e.target.closest('.plate')?.style.removeProperty('transform')
+ if(Math.abs(x)>32&&Math.abs(x)>1.35*Math.abs(y)){
+ let block=ev=>{if(ev.target.closest('.nhero')){ev.stopImmediatePropagation();ev.preventDefault()}}
+ rootD.addEventListener('click',block,{capture:true,once:true})
+ setTimeout(()=>rootD.removeEventListener('click',block,true),100)
+ step21(x<0?1:-1)
+ }
+})
+
 function renderD(){
  if(trialD||staff100)return
  document.documentElement.lang=['zh-Hant','en','ja'][langD]
  document.body.classList.add('shop')
  id('nxmast').innerHTML=marksD()
  const {p,k,zone}=stateD, all=catalogD(),f=activeD()
- let body='',before='',current=1
- let lookup=searchBoxD()+tabsD()
+ rootD.dataset.page=p;let body='',before='',current=1
+ let lookup=p==='browse'?searchBoxD()+tabsD():''
  const allLabel=tx('全部鏡框','All frames','すべてのフレーム')
  if(p==='home'){
- current=0;before='<div class="inside">'+lookup+'<div class="nhero"><div class="nxrow"><h2>'+tx('鏡框試戴圖鑑','Frame catalogue','眼鏡試着図鑑')+'</h2><em>№ 01</em></div>'+action('detail:10',`<strong>999.9　／　Four Nines</strong>${photoD(itemD(10).img,'WM-01')}<span>WM–01　 ／　49 □ 22</span>`,'plate')+duo(action('try:10',svgD('glass')+'　'+boothD(),'solid'),action('browse',tx('品牌目錄','Brands','ブランド一覧')+'　→','outline'))+'</div></div>'
- body=sectionD(nextD(),'new')+cardsD(all.slice(0,4))+duo(action('all',allLabel+'　→','outline'))
+ current=0;before='<div class="inside">'+lookup+'<div class="nhero">'+hero21(all)+'</div></div>'
+ body=sectionD(nextD(),'new')+brands21(all,4)
+ }else if(p==='new'){
+ body=lookup+backD()+heading('NEW ARRIVALS',nextD())+brands21(all)+duo(action('all',allLabel,'outline'))
+ }else if(p==='brand'||p==='batch'){
+ let recent=p==='batch',group=(recent?fresh21(all):all).filter(t=>brand(t)===k)
+ body=lookup+backD()+heading(recent?nextD():'NANXI',escD(k))+range21(group)+(recent?duo(action('brand:'+k,allLabel+'　→','outline')):'')
  }else if(p==='browse'){
  let filtered=items.filter(t=>zone==null||zone===3||categoryD(t)===zone)
  body=lookup+heading('BRANDS',zone==null||zone===3?tx('品牌目錄','Brands','ブランド'):regionsD()[zone])
@@ -1514,7 +1672,7 @@ function renderD(){
  // Keep the search input mounted while results change.
  if(p!=='home'&&id('lookD')){let h=id('normalD');h.before(h.firstElementChild,h.children[1])}
  if(id('lookD')){id('lookD').oninput=()=>{stateD.q=id('lookD').value;findD()};findD()}
- footD.innerHTML=titlesD().map((n,j)=>action(['home','browse','try','saved','mine'][j],svgD(['home','search','glass','heart','user'][j])+n,current===j?'here':'')).join('')
+ footD.innerHTML=titlesD().map((n,j)=>action(['home','browse','try','saved','mine'][j],svgD(['home','compass','glass','heart','user'][j])+n,current===j?'here':'')).join('')
  if(p==='visit')wireBookingD()
 }
 function findD(){
@@ -1548,7 +1706,7 @@ function navigateD(p,k,zone){
 }
 function launchD(t){
  cur=t||cur;trialD=true;document.body.classList.remove('shop')
- id('trialtop').hidden=false;id('toShop').textContent=tx('‹ 返回選品','‹ Back','‹ 戻る')
+ id('trialtop').hidden=false;id('toShop').textContent=tx('‹ 返回','‹ Back','‹ 戻る')
  id('toDetail').textContent=tx('商品詳情','Details','商品詳細')
  select(cur);if(face&&points.length===2)id('expand13').click();else if(navigator.mediaDevices?.getUserMedia&&cur.w&&!face)id('start').click()
 }
@@ -1577,7 +1735,12 @@ rootD.addEventListener('click',e=>{
  case 'look':if(!id('lookD'))navigateD('browse');scrollTo(0,0);id('lookD').focus();break
  case 'zone':navigateD('browse','',+k);break
  case 'back':stateD=beforeD.pop()||{p:'home'};renderD();scrollTo(0,stateD.y||0);break
- case 'try':launchD(t);break
+ case 'step':step21(+k);break
+ case 'pick':{
+ let group=(stateD.p==='batch'?fresh21(catalogD()):catalogD()).filter(t=>brand(t)===stateD.k)
+ stateD.series=grouped21(group,series21).sort(([a],[b])=>a&&b?a.localeCompare(b):a?-1:1)[+k]?.[0]
+ renderD();break}
+ case 'try':launchD(t||(stateD.p==='home'?itemD(stateD.feature):stateD.p==='detail'?itemD(stateD.k):null));break
  case 'price':requestD(tx('您好，想詢問以下鏡框的價格及庫存。','Please confirm price and availability.','価格と在庫を教えてください。')+'\n'+textD(t?[t]:activeD()));break
  case 'contact':requestD(tx('您好，想詢問眼鏡相關資訊。','Hello, I have a question.','こんにちは。問い合わせです。'));break
  case 'send':case 'copy':
