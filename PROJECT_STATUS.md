@@ -2,13 +2,14 @@
 
 ## 目前版本
 
-開發分支 `dev/nanxi-2-9` 為 NANXI 2.9 dev（程式提交 `b1ae5be`），尚未合併或發布。正式前台 2.8.3 β，後台 LAB 08。
+開發分支 `dev/nanxi-2-9` 為 NANXI 2.9 dev（程式提交 `b1ae5be`），已部署至獨立私人測試站，尚未合併至正式站。正式前台 2.8.3 β，後台 LAB 08。
 
 ## 架構
 
 - `index.html` 為顧客端入口，處理型錄、收藏、相機與照片試戴。以瀏覽器 Canvas 合成試戴畫面。
 - `staff-lab.html` 負責商品建檔與去背，本機草稿存於 IndexedDB。後台透過 `postMessage` 與 `preview.html` 交換預覽資料。
 - Supabase 提供雲端型錄。前台從 `frames` 讀取商品資料，透過 `frame_previews` 載入縮圖，選用款式後再讀取完整圖片。
+- 私人測試站為前台獨立副本，沿用公開型錄。更新開發分支後須另行部署測試站。
 
 ## 已完成功能
 
