@@ -509,7 +509,7 @@ body,dialog:not(#big13){background-image:linear-gradient(#faf4e986,#faf4e986),va
 <small>將下載的 catalog.json 上傳至 GitHub，與 index.html 放在同一層。售價不會匯出。請確認檔名沒有附加數字。等部署完成後重新開啟網站核對。下架不會清除 GitHub 歷史版本。</small>
 </details>
 <details><summary id="pending15"></summary><small>依中山店 2026 年 12 月 15 日品牌清單整理，含已停進貨品牌。點品牌即可建檔，草稿先存於本機。</small><div id="queue15"></div></details></aside>
-<footer><small>靈魂之窗　中山南西店　／　NANXI　2.4 β</small></footer>
+<footer><small>靈魂之窗　中山南西店　／　NANXI　2.5 β</small></footer>
 </section>
 <main hidden><div class="back15"><button id="homeBtn15">‹ 品牌首頁</button><button id="group15"></button></div>
 <div id="top100"><h1 id="title100">鏡框試戴圖鑑</h1><small id="issue14">第 01 號</small></div>
@@ -550,7 +550,7 @@ body,dialog:not(#big13){background-image:linear-gradient(#faf4e986,#faf4e986),va
 </section></div>
 <section id="rack100"><h2>鏡框選集</h2><nav><input type="search" id="search" placeholder="搜尋品牌、型號或顏色"><button style="flex:none" id="filter">我的收藏</button></nav><div id="grid"></div>
 </section>
-<small id="memo100"></small><footer><small>NANXI　／　2.4 β<br>照片於本機處理。自動定位與相機需連網載入模型。<br>可使用單人正面照手動定位。分享人像前請取得本人同意。</small></footer></main>
+<small id="memo100"></small><footer><small>NANXI　／　2.5 β<br>照片於本機處理。自動定位與相機需連網載入模型。<br>可使用單人正面照手動定位。分享人像前請取得本人同意。</small></footer></main>
 <dialog><form><div class="row"><b>新增試戴鏡框</b><button type="button" id="close">關閉</button></div>
 <section id="studio">
 <small>NANXI　/　STUDIO 04</small>
@@ -581,6 +581,30 @@ body,dialog:not(#big13){background-image:linear-gradient(#faf4e986,#faf4e986),va
 <label>實測鏡框外總寬（mm）<input id="width" required type="number" min="60" max="220" step=".1"></label><label>店內售價（僅存於本機）<input id="cost" type="number" required min="0"></label>
 <button class="primary">儲存到本機並試看</button></form></dialog><dialog id="sheet9" aria-label="四款試戴比較圖"><div class="row"><a id="save9" download="Nanxi-compare.jpg">下載比較圖</a><button id="dismiss9">返回試戴</button></div><small>也可以長按圖片儲存。圖片含眼部特寫，分享前請先取得本人同意。</small><img id="proof9" alt="四款鏡框原始比例及試算比較"></dialog>
 <dialog id="share100"><b id="shareName100"></b><img id="code100" alt="款式試戴 QR Code"><small>掃碼試戴這款鏡框，連結不含人像及瞳距。</small><input readonly id="url100"><div class="row"><button class="primary" id="copy100">複製連結</button><button id="back100">關閉</button></div></dialog><dialog id="big13" aria-label="全螢幕試戴"><nav><button id="all13">完整畫面</button><button id="near13">看近一點</button><button id="back13">返回試戴</button></nav><div id="glass13"><canvas id="view13" width="1" height="1"></canvas></div><nav id="actionsD"><button id="miniD">隱藏介面</button><button id="colorD">配色</button><button id="highD">高度</button><button id="captureD">拍照</button></nav><nav id="list13"></nav><div id="drawerD" hidden><button id="doneD">完成</button></div></dialog>
+<style>
+#nx #lensD{width:min(100%,660px);background:#fbf7ee;color:#312d24;overscroll-behavior:contain}
+#nx #lensD p{margin:5px 0 12px}
+#nx #lensD .hint,#nx #lensD small{font:12px/1.6 system-ui;color:#6b6052}
+#nx #lensD details{border-block:1px solid #cabb9c;cursor:pointer}
+#nx #lensD .rotate25,#nx .cap25,#nx .bar25{display:flex;align-items:center;gap:12px;justify-content:space-between}
+#nx #lensD .rotate25{font:13px system-ui;white-space:nowrap;height:49px}
+#nx #lensD #angle25{flex:1;min-width:0;accent-color:#923f2b}
+#nx .compare25{color:#fff9e9;background:radial-gradient(ellipse at 60% 40%,#315257,#102e31);padding:12px 0;margin-bottom:12px;border-radius:5px}
+#nx .cap25{padding:0 12px 10px;border-bottom:1px solid #adbcab55;color:#e4cca0;font-size:15px}
+#nx .grid25{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-variant-numeric:tabular-nums}
+#nx .grid25>div+div{border-left:1px solid #aeccc533}
+#nx .grid25 canvas{display:block;position:static;width:100%;height:auto;max-width:96px;margin:auto;background:transparent}
+#nx .grid25 span{color:#d6eae4;font-size:15px}
+#nx .grid25 strong{display:block;color:#fff7de;font:bold clamp(20px,6vw,30px)/1.3 Georgia}
+#nx #lensD .grid25 small{display:block;font-size:clamp(10px,2.8vw,13px);color:#bdd7d4}
+#nx #pan25{height:55dvh;overflow:hidden;touch-action:none;display:flex;justify-content:center;align-items:center;background:#fff;cursor:grab}
+#nx #pan25.dark25{background:#273538}
+#nx #pan25 #fullD{flex:none;max-width:none;max-height:none;height:auto;pointer-events:none;user-select:none}
+#nx .bar25{gap:0;margin-top:8px}
+#nx .bar25 button{padding:0 5px;min-height:44px;flex:1;font:14px system-ui}
+#nx .bar25 button[aria-pressed=true]{background:#254341;color:white}
+@media(max-width:400px){#nx #lensD,#nx #large{padding-inline:10px}}
+</style>
 <div id="nx"><div id="nxmast"></div><div id="nxbody"></div><div class="dock"><div class="nfoot" id="nxfoot"></div></div><dialog id="lensD"></dialog><dialog id="large"><button data-do="close">✕</button><img id="fullD" alt="商品"></dialog></div><script>
 const $=s=>document.querySelector(s),id=s=>$('#'+s),ctx=$('canvas').getContext('2d'),v=$('video'),c=$('canvas'),hero=id('hero')
 function demo(i,color){
@@ -1899,7 +1923,7 @@ rootD.addEventListener('click',e=>{
  switch(key){
  case 'close':node.closest('dialog').close();break
  case 'lens':lensD(itemD(stateD.k));break
- case 'zoom':id('fullD').src=variantsD(itemD(stateD.k))[stateD.j||0];id('large').showModal();break
+ case 'zoom':zoom25(variantsD(itemD(stateD.k))[stateD.j||0]);break
  case 'pic':stateD.j=+k;renderD();break
  case 'forget':if(confirm(tx('確定清除收藏？','Clear favorites?','削除しますか？'))){likes=[];try{localStorage.removeItem('likes')}catch{}renderD()}break
  case 'like':likes=likes.includes(t.key)?likes.filter(n=>n!==t.key):[...likes,t.key];try{localStorage.setItem('likes',JSON.stringify(likes))}catch{alert(tx('此裝置無法儲存','Unable to save','保存できません'))}renderD();break
@@ -1929,29 +1953,86 @@ rootD.addEventListener('click',e=>{
  }
 })
 function lensD(t){
- const dlg=id('lensD'),dims=t.size.match(/[0-9.]+/g)?.map(Number)
+ const dlg=id('lensD'),dims=String(t.size||"").match(/[0-9.]+/g)?.map(Number)
  const input=(i,label,min,max,step,value='')=>`<label>${label}<input id="${i}D" type="number" min="${min}" max="${max}" step="${step}" value="${value}"></label>`
- dlg.innerHTML=`<div class="nxrow"><h2>${tx('鏡片厚度試算','Lens profile','レンズの厚み')}</h2>${action('close','✕')}</div><p>${nameD(t)}　${escD(t.size)} mm</p><div class="params"><label>${tx('類型','Type','種類')}<select id="signD"><option value="-1">${tx('近視','Minus','近視')}</option><option value="1">${tx('遠視','Plus','遠視')}</option></select></label>${input('num',tx('約幾度','Power ×100','度数 ×100'),0,2000,25,500)}${input('dist','PD (mm)',40,85,'any')}</div><p class="hint">${tx('瞳距空白時暫用 63 mm，快速試算不含散光。','Blank PD uses 63 mm. Quick mode omits cylinder.','PD未入力時は63 mm。簡易計算は乱視なし。')}</p><details id="rxD"><summary>${tx('進階處方・左右眼分開計算','Advanced · separate eyes','詳細・左右別')}</summary><small>${tx('展開後改用下列處方，度數單位 D','While open, use values below in diopters','以下の値を使用します（D）')}</small>${[0,1].map(j=>'<div class="params">'+input('s'+j,(j?'L':'R')+' SPH',-20,20,.25,-5)+input('c'+j,'CYL',-8,8,.25,0)+input('a'+j,'AXIS',0,180,1,0)+'</div>').join('')}</details><div id="estD"></div><small>${tx('以鏡片寬、鼻橋寬和瞳距估算水平剖面，假設置中、雙眼等分瞳距，鏡片最薄處暫設 1.5 mm。僅比較趨勢，非成品厚度或配鏡建議。','Illustrative horizontal section using lens width, bridge and equal monocular PD. Assumes 1.5 mm minimum thickness. Not finished thickness.','左右均等のPDと最小厚1.5 mmを仮定した水平断面のイメージ。実際の厚みとは異なります。')}</small>`
+ dlg.innerHTML=`<div class="nxrow"><h2>${tx('鏡片厚度試算','Lens profile','レンズの厚み')}</h2>${action('close','✕')}</div><p>${nameD(t)}　${escD(t.size)} mm</p><div class="params"><label>${tx('類型','Type','種類')}<select id="signD"><option value="-1">${tx('近視','Minus','近視')}</option><option value="1">${tx('遠視','Plus','遠視')}</option></select></label>${input('num',tx('約幾度','Power ×100','度数 ×100'),0,2000,25,500)}${input('dist','PD (mm)',40,85,'any')}</div><p class="hint">${tx('瞳距空白時暫用 63 mm，快速試算不含散光。','Blank PD uses 63 mm. Quick mode omits cylinder.','PD未入力時は63 mm。簡易計算は乱視なし。')}</p><details id="rxD"><summary>${tx('進階處方・左右眼分開計算','Advanced · separate eyes','詳細・左右別')}</summary><small>${tx('展開後改用下列處方，度數單位 D','While open, use values below in diopters','以下の値を使用します（D）')}</small>${[0,1].map(j=>'<div class="params">'+input('s'+j,(j?'L':'R')+' SPH',-20,20,.25,-5)+input('c'+j,'CYL',-8,8,.25,0)+input('a'+j,'AXIS',0,180,1,0)+'</div>').join('')}</details><label class="rotate25">${tx('側面','Side','側面')}<input type="range" min="0" max="70" value="18" id="angle25" aria-label="${tx('旋轉鏡片','Rotate lenses','レンズを回転')}">${tx('斜視圖','Oblique','斜め')}</label><div id="estD" aria-live="polite"></div><small>${tx('以鏡片寬為圓形直徑、左右瞳距均分、最薄處 1.5 mm 估算。圖形僅示意，實際厚度會因框形、瞳高、基彎與加工設計而異，高度數誤差較大。','Circular lens based on width, equal half PD and 1.5 mm minimum. Illustrative only. Shape, height, curve and design affect thickness, especially at high powers.','玉幅を直径とする円形、左右均等PD、最小厚1.5 mmを仮定。模式図です。形状や高さ、カーブ、加工により異なり、強度数ほど誤差が大きくなります。')}</small>`
  id('distD').placeholder='63'
- function estimate(){
- let full=id('rxD').open,number=x=>+id(x+'D').value
- const invalid=[...dlg.querySelectorAll('input')].some(x=>((x.id==='distD'&&x.value!=='')||(x.id!=='distD'&&!!x.closest('details')===full))&&(!x.validity.valid||!x.value))
- if(invalid||!dims?.[1]){id('estD').textContent=tx('請確認數值或鏡框尺寸','Check values and dimensions','値を確認してください');return}
- let radius=dims[0]/2,offset=(dims[0]+dims[1]-(number('dist')||63))/2
- id('estD').innerHTML=(full?[0,1]:[0]).map(j=>{
- let power=full?number('s'+j)+number('c'+j)*Math.sin(number('a'+j)*Math.PI/180)**2:number('sign')*number('num')/100
- let r=Math.max(radius+Math.abs(offset),1)
- let z=+Math.min(1.6,36/(2+Math.abs(power)*r*r/1000))
- return (full?(j?'L':'R')+'　'+power.toFixed(2)+' D':'')+'<div class="lenses">'+[1.5,1.6,1.67,1.74].map(n=>{
- let pts=[],back=[]
- for(let m=0;m<=48;m++){
- const u=m/24-1,x=radius*u+(j?-offset:offset),thick=1.5+Math.abs(power)*(power<0?x*x:r*r-x*x)/(2000*(n-1))
- let edge=7+5*(1-u*u),y=4+80*m/48;pts.push(edge+','+y);back.unshift((edge+thick*z)+','+y)}
- return `<div><svg viewBox="0 0 48 88"><path fill="#a9c9bc" stroke="#194c3d" d="M${pts.concat(back).join(' L')}Z"/></svg>${n.toFixed(2)}</div>`
- }).join('')+'</div>'
- }).join('')
+ const angle=id('angle25'),out=id('estD'),rx=id('rxD'),indices=[1.50,1.60,1.67,1.74]
+ let models=[]
+ function paint(){
+ out.querySelectorAll('canvas').forEach((cv,i)=>glass25(cv,models[i],+angle.value))
  }
- dlg.oninput=estimate;id('rxD').ontoggle=estimate;estimate();dlg.showModal()
+ function estimate(){
+ const full=rx.open,num=x=>id(x+'D').valueAsNumber
+ id('numD').disabled=id('signD').disabled=full
+ const invalid=[...dlg.querySelectorAll('input[type=number]')].some(x=>(x.id==='distD'||!!x.closest('details')===full)&&(!x.validity.valid||(!x.value&&x.id!=='distD')))
+ const r=dims?.[0]/2,off=(2*r+dims?.[1]-(num('dist')||63))/2
+ if(invalid||!(dims?.[1]>0&&r>Math.abs(off))){out.textContent=tx('請確認度數、瞳距與鏡框尺寸','Check power, PD and size','度数・PD・サイズをご確認ください');return}
+ models=[]
+ out.innerHTML=(full?[0,1]:[0]).map(j=>{
+ const s=full?num('s'+j):+id('signD').value*num('num')/100,c=full?num('c'+j):0,a=full?num('a'+j)*Math.PI/180:0
+ const q=(x,y)=>-s*(x*x+y*y)-c*(y*Math.cos(a)-x*Math.sin(a))**2
+ const rim=Array.from({length:720},(_,k)=>q(r*Math.cos(k*Math.PI/360)+(j?-off:off),r*Math.sin(k*Math.PI/360)))
+ const low=Math.min(0,...rim),high=Math.max(...rim)
+ const theta=rim.indexOf(high)*Math.PI/360,profile=Array.from({length:121},(_,i)=>{const u=i/60-1;return q(u*r*Math.cos(theta)+(j?-off:off),u*r*Math.sin(theta))})
+ const data=indices.map(n=>({n,r,rim,profile,low,edge:1.5+(high-low)/(2000*(n-1)),center:1.5-low/(2000*(n-1))}))
+ models.push(...data)
+ const eye=full?(j?tx('左眼','Left','左眼'):tx('右眼','Right','右眼')):s.toFixed(2)+' D'
+ return '<section class="compare25"><div class="cap25">'+eye+'<span>'+tx('預估最厚邊','Est. max edge','推定最大縁厚')+' · mm</span></div><div class="grid25">'+data.map(m=>'<div><canvas width="240" height="360" aria-hidden="true"></canvas><span>'+m.n.toFixed(2)+'</span><strong>'+(Math.round(m.edge*100+1e-8)/100).toFixed(2)+'</strong><small>'+tx('中心 ','Center ','中心 ')+(Math.round(m.center*100+1e-8)/100).toFixed(2)+'</small></div>').join('')+'</div></section>'
+ }).join('')
+ paint()
+ }
+ dlg.oninput=e=>e.target===angle?paint():estimate()
+ rx.ontoggle=estimate;estimate();dlg.showModal();dlg.scrollTop=0
+}
+function glass25(cv,m,angle){
+ const g=cv.getContext('2d'),a=angle*Math.PI/180,cos=Math.cos(a),sin=Math.sin(a)
+ g.clearRect(0,0,240,360)
+ const front=[],rear=[]
+ for(let i=0;i<720;i+=4){
+ const t=i*Math.PI/360,x=Math.cos(t),y=Math.sin(t),h=(1.5+(m.rim[i]-m.low)/(2000*(m.n-1)))/m.r
+ front.push([100+143*x*sin,177+143*y]);rear.push([100+143*(x*sin+h*cos),177+143*y])
+ }
+ function path(p,fill,col,width){
+ g.beginPath();p.forEach(([x,y])=>g.lineTo(x,y));if(fill){g.closePath();g.fillStyle=fill;g.fill()}
+ if(col){g.strokeStyle=col;g.lineWidth=width;g.stroke()}
+ }
+ function grad(colors){const f=g.createLinearGradient(0,32,28,320);colors.forEach((c,i)=>f.addColorStop(i/(colors.length-1),c));return f}
+ if(!angle){
+ const side=[],back=[]
+ m.profile.forEach((q,i)=>{
+ const u=i/60-1,y=177+143*u,x=100+16*u*u
+ side.push([x,y]);back.unshift([x+143*(1.5+(q-m.low)/(2000*(m.n-1)))/m.r,y])
+ })
+ path(side.concat(back),grad(['#e8ffff','#5c9499','#a2cbc7','#49858b','#d7fffa']),'#edffff',2)
+ return
+ }
+ path(rear,grad(['#bbdfdf77','#74aaad33','#f3fffa66']),'#a5cccc',1.6)
+ path(rear.slice(45,136).concat(front.slice(45,136).reverse()),grad(['#c3e7e9','#48858d','#74a9aa','#b5dcd8','#599397','#e5ffff']),'#c3e0db',1.5)
+ path(front,grad(['#faffffcc','#8abbbd66','#f0ffff99','#538b9366','#a9d7d566']),'#eefffd',2)
+ path(front.slice(95,130),null,'white',3)
+}
+function zoom25(src){
+ const d=id('large')
+ d.innerHTML='<div class="nxrow"><b>'+tx('原圖細節','Image detail','画像の詳細')+'</b><small id="px25"></small>'+action('close','✕')+'</div><div id="pan25"><img draggable="false" id="fullD" alt="'+tx('商品','Frame','フレーム')+'"></div><div class="bar25"><button>'+tx('全圖','Fit','全体')+'</button><button>100%</button><button>200%</button><button>'+tx('切換底色','Contrast','背景切替')+'</button></div>'
+ const img=id('fullD'),box=id('pan25'),btn=d.querySelectorAll('.bar25 button')
+ let level=0,x=0,y=0,start
+ function draw(){
+ if(!img.naturalWidth)return
+ const k=level?level/devicePixelRatio:Math.min(box.clientWidth/img.naturalWidth,box.clientHeight/img.naturalHeight)
+ const w=k*img.naturalWidth,h=k*img.naturalHeight
+ const bound=(u,max)=>max>0?Math.max(-max,Math.min(max,u)):0
+ x=bound(x,(w-box.clientWidth)/2);y=bound(y,(h-box.clientHeight)/2)
+ img.style.width=w+'px';img.style.transform='translate('+x+'px,'+y+'px)'
+ btn.forEach((b,i)=>{if(i<3)b.setAttribute('aria-pressed',level===i)})
+ }
+ btn.forEach((b,i)=>b.onclick=()=>{if(i===3)return box.classList.toggle('dark25');level=i;x=y=0;draw()})
+ box.onpointerdown=e=>{box.setPointerCapture(e.pointerId);start=[e.clientX-x,e.clientY-y]}
+ box.onpointermove=e=>{if(start&&box.hasPointerCapture(e.pointerId)){x=e.clientX-start[0];y=e.clientY-start[1];draw()}}
+ box.onlostpointercapture=()=>start=null
+ img.onload=()=>{id('px25').textContent=img.naturalWidth+' × '+img.naturalHeight+' px';draw()}
+ const ro=new ResizeObserver(draw);ro.observe(box);d.onclose=()=>ro.disconnect()
+ d.showModal();img.src=src
 }
 window.d2Update=renderD
 const d2key=new URLSearchParams(location.search).get('product')
