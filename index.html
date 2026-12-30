@@ -509,7 +509,7 @@ body,dialog:not(#big13){background-image:linear-gradient(#faf4e986,#faf4e986),va
 <small>將下載的 catalog.json 上傳至 GitHub，與 index.html 放在同一層。售價不會匯出。請確認檔名沒有附加數字。等部署完成後重新開啟網站核對。下架不會清除 GitHub 歷史版本。</small>
 </details>
 <details><summary id="pending15"></summary><small>依中山店 2026 年 12 月 15 日品牌清單整理，含已停進貨品牌。點品牌即可建檔，草稿先存於本機。</small><div id="queue15"></div></details></aside>
-<footer><small>靈魂之窗　中山南西店　／　NANXI　2.2 β</small></footer>
+<footer><small>靈魂之窗　中山南西店　／　NANXI　2.3 β</small></footer>
 </section>
 <main hidden><div class="back15"><button id="homeBtn15">‹ 品牌首頁</button><button id="group15"></button></div>
 <div id="top100"><h1 id="title100">鏡框試戴圖鑑</h1><small id="issue14">第 01 號</small></div>
@@ -550,7 +550,7 @@ body,dialog:not(#big13){background-image:linear-gradient(#faf4e986,#faf4e986),va
 </section></div>
 <section id="rack100"><h2>鏡框選集</h2><nav><input type="search" id="search" placeholder="搜尋品牌、型號或顏色"><button style="flex:none" id="filter">我的收藏</button></nav><div id="grid"></div>
 </section>
-<small id="memo100"></small><footer><small>NANXI　／　2.2 β<br>照片於本機處理。自動定位與相機需連網載入模型。<br>可使用單人正面照手動定位。分享人像前請取得本人同意。</small></footer></main>
+<small id="memo100"></small><footer><small>NANXI　／　2.3 β<br>照片於本機處理。自動定位與相機需連網載入模型。<br>可使用單人正面照手動定位。分享人像前請取得本人同意。</small></footer></main>
 <dialog><form><div class="row"><b>新增試戴鏡框</b><button type="button" id="close">關閉</button></div>
 <section id="studio">
 <small>NANXI　/　STUDIO 04</small>
@@ -686,12 +686,13 @@ function sync100(){update11();
 }
 id('save100').onclick=()=>{
  if(!face||points.length!==2||!hero.complete||!hero.naturalWidth)return
- let sheet=document.createElement('canvas');sheet.width=photo.width;sheet.height=photo.height
+ let sheet=document.createElement('canvas');const factor=Math.min(3,Math.max(1,2160/Math.max(photo.width,photo.height)))
+ sheet.width=Math.round(photo.width*factor);sheet.height=Math.round(photo.height*factor)
  let g=sheet.getContext('2d');g.drawImage(face,0,0,sheet.width,sheet.height)
- let [[x,y],[a,b]]=points
- ;(real100?actual100:drawFit)(g,(x+a)/2,(y+b)/2,Math.hypot(a-x,b-y),Math.atan2(b-y,a-x),false)
+ g.scale(sheet.width/photo.width,sheet.height/photo.height);let [[x,y],[a,b]]=points.slice().sort((x,y)=>x[0]-y[0])
+ ;(real100?actual100:drawFit)(g,(x+a)/2,(y+b)/2,Math.hypot(a-x,b-y),Math.atan2(b-y,a-x),false,0,factor)
  id('save9').textContent='下載試戴照';id('save9').download='Nanxi-photo.jpg'
- id('proof9').src=id('save9').href=sheet.toDataURL('image/jpeg',.94);compare9.showModal()
+ id('proof9').src=id('save9').href=sheet.toDataURL('image/jpeg',.97);compare9.showModal()
 }
 
 let prevKey,temple=new Image()
@@ -854,7 +855,7 @@ function autoFrame(p,w,h,limit,studio=false){
  return {L,T,W,H,holes}
 }
 const photo=id('portrait'),pens=photo.getContext('2d'),choose=id('choose'),points=[]
-let face=null,zoomPhoto=false
+let version07=0,face=null,zoomPhoto=false
 
 let imgModel8=null,epoch8=0,reading8=0,state8=''
 async function load8(){let base='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',m=await import(base+'/vision_bundle.mjs').catch(()=>import(base+'/+esm'));return await m.FaceLandmarker.createFromOptions(await m.FilesetResolver.forVisionTasks(base+'/wasm'),{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'},runningMode:'IMAGE',numFaces:2})}
@@ -1071,7 +1072,7 @@ id('make9').onclick=async()=>{
 id('dismiss9').onclick=()=>compare9.close()
 compare9.onclose=()=>{id('proof9').removeAttribute('src');id('save9').removeAttribute('href')}
 
-function redraw(){pdInfo111();display93();sync92();
+function redraw(){version07++;pdInfo111();display93();sync92();
  id("make9").hidden=!face||points.length!==2;
  if(!face)return
  let W=photo.width,H=photo.height
@@ -1084,15 +1085,15 @@ function redraw(){pdInfo111();display93();sync92();
  id('guide').textContent=!cur.w?'請先輸入此款外總寬。':state8||['點一下畫面左側的瞳孔中心。','再點畫面右側的瞳孔中心。','已定位。需要調整時請點「瞳孔微調」。'][points.length]
 sync100()
 }
-function drawFit(g,x,y,d,ang,mirror,turn=0){if(!cur.w)return;
+function drawFit(g,x,y,d,ang,mirror,turn=0,displayScale=1){if(!cur.w)return;
  let profile=trial7&&profiles7[cur.key],anchor7=profile?profile[1]:(cur.anchor??.39);let pd=ref12(d,mirror),w=d*cur.w/pd*(geo91?ratio91(cur):profile?profile[0]:1)*id('scale').value/100,h=w*hero.naturalHeight/hero.naturalWidth
  g.save();g.translate(x,y);g.rotate(ang);if(mirror)g.scale(-1,1)
  g.translate((+id('shift').value||0)*d/pd,0)
  if(mirror&&id('arms').checked&&cur.arm&&temple.naturalWidth&&Math.abs(turn)>.075&&Math.abs(turn)<.38){
  g.save();g.scale(-Math.sign(turn),1);g.globalAlpha=Math.min(1,(Math.abs(turn)-.075)*12,(.38-Math.abs(turn))*15)
  g.drawImage(temple,w*.484,h*(cur.joint-anchor7)-d*lift93(cur)/pd-w*.05,w*Math.min(.24,Math.abs(turn)*.67),w*.1);g.restore()}
- tint100(g,cur,-w/2,-h*anchor7-d*lift93(cur)/pd,w,h); if(id('shade').checked){g.shadowColor='rgba(39,19,9,.15)';g.shadowBlur=w*.012;g.shadowOffsetY=w*.006}
- g.drawImage(hero,-w/2,-h*anchor7-d*lift93(cur)/pd,w,h);g.restore()
+ tint100(g,cur,-w/2,-h*anchor7-d*lift93(cur)/pd,w,h); if(id('shade').checked){g.shadowColor='rgba(39,19,9,.15)';g.shadowBlur=w*.012*displayScale;g.shadowOffsetY=w*.006*displayScale}
+ g.imageSmoothingEnabled=true;g.imageSmoothingQuality=mirror?"medium":"high";g.drawImage(hero,-w/2,-h*anchor7-d*lift93(cur)/pd,w,h);g.restore()
 }
 function leavePhoto(){stillScale12=0;mixes11.length=0;resetReal100();stop92();eye93=0;heights93.clear();panel93('');id('tune93').hidden=true;marks92.forEach(m=>m.hidden=true);id("line92").hidden=true;reading8++;epoch8++;state8="";
  face=null;points.length=0;pdInfo111();update11();photo.width=1;photo.height=1;photo.hidden=id('tools').hidden=true;id('stage').classList.remove('still');choose.value=''
@@ -1172,7 +1173,7 @@ if(files.length){
 }
 if(!x.brand||!x.n.trim())return alert('請填寫品牌和型號');try{localStorage.setItem('frames',JSON.stringify([x,...custom]))}catch{return alert('本機空間不足，請縮小圖片或移除舊款')};custom.unshift(x);items.push(x);window.new16();cur=x;window.created15();only=false;id('filter').classList.remove('active');id('search').value='';render();$('dialog').close();e.target.reset();original=null;ready=false;work.hidden=true;id('advice').textContent='';id('result').textContent='';id('method').onchange()}
 const frameSource=document.createElement('canvas'),sourcePen=frameSource.getContext('2d')
-let capturePair=null
+let capturePair=null,turn07=0
 function eyes111(f,W,H){
  const pair=[f?.[468],f?.[473]]
  if(!pair.every(p=>p&&p.x>0&&p.x<1&&p.y>0&&p.y<1))return null
@@ -1202,7 +1203,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCam()})
 id('start').onclick=async()=>{if(!cur.w)return;
 if(id('start').textContent==='關閉鏡頭')return stopCam()
 leavePhoto();let token=++run;id('start').textContent='關閉鏡頭'
-try{msg('請允許使用相機');let stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});if(token!==run)return stream.getTracks().forEach(t=>t.stop());v.srcObject=stream;await v.play();if(token!==run)return
+try{msg('請允許使用相機');let stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}},audio:false});if(token!==run)return stream.getTracks().forEach(t=>t.stop());v.srcObject=stream;await v.play();if(token!==run)return
 if(token!==run)return;v.hidden=c.hidden=false;id('stage').classList.add('live');msg('正在載入臉部追蹤…')
 if(!model){let base='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',m=await import(base+'/vision_bundle.mjs').catch(()=>import(base+'/+esm'));model=await m.FaceLandmarker.createFromOptions(await m.FilesetResolver.forVisionTasks(base+'/wasm'),{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'},runningMode:'VIDEO',numFaces:1})}
 if(token!==run)return;liveUI111(true);if(!staff100&&!id('big13').open)id('expand13').click();function frame(){if(token!==run)return
@@ -1210,13 +1211,13 @@ try{if(v.readyState>=2&&v.currentTime!==last){last=v.currentTime;let W=v.videoWi
 if(W&&H){
  if(W!==frameSource.width||H!==frameSource.height){clearVideo12();c.width=frameSource.width=W;c.height=frameSource.height=H}
  sourcePen.drawImage(v,0,0,W,H)
- ctx.drawImage(frameSource,0,0)
+ ctx.drawImage(frameSource,0,0);version07++
  const f=model.detectForVideo(frameSource,performance.now()).faceLandmarks[0],pair=eyes111(f,W,H)
  capturePair=null
  if(pair&&hero.complete&&hero.naturalWidth){
  const [[a,b],[u,q]]=pair,x=(a+u)/2,y=(b+q)/2,d=Math.hypot(u-a,q-b),ang=Math.atan2(q-b,u-a)
  const turn=f[1]?((f[1].x*W-x)*Math.cos(ang)+(f[1].y*H-y)*Math.sin(ang))/d:0
- if(Math.abs(turn)<.38){capturePair=pair;track12(f,W,H,pair);drawFit(ctx,x,y,d,ang,true,turn);msg('請正對鏡頭，視線看向鏡頭中央。')}
+ if(Math.abs(turn)<.38){capturePair=pair;turn07=turn;track12(f,W,H,pair);drawFit(ctx,x,y,d,ang,true,turn);msg('請正對鏡頭，視線看向鏡頭中央。')}
  else msg('請轉回正面，讓雙眼都入鏡')
  }else msg('請將臉移入畫面中央')
  if(!capturePair)clearVideo12();pdInfo111();id('snap111').disabled=!capturePair
@@ -1336,7 +1337,7 @@ function export11(custom11){
 pdInfo111()
 ;(()=>{
  const dlg=id('big13'),cv=id('view13'),pen=cv.getContext('2d'),list=id('list13')
- let near=true,raf,drag,focus
+ let near=true,raf,drag,focus,last07
  function mode(on){
   near=on;focus=null;drag=null
   id('near13').setAttribute('aria-pressed',on)
@@ -1346,7 +1347,7 @@ pdInfo111()
   if(!dlg.open)return
   raf=requestAnimationFrame(paint)
   const live=!v.hidden,src=live?c:photo,pair=live?capturePair:points
-  const w=src.width,h=src.height,k=Math.min(2,devicePixelRatio),W=Math.round(cv.clientWidth*k),H=Math.round(cv.clientHeight*k)
+  const w=src.width,h=src.height,k=Math.min(3,devicePixelRatio||1,Math.sqrt(4500000/Math.max(1,cv.clientWidth*cv.clientHeight))),W=Math.round(cv.clientWidth*k),H=Math.round(cv.clientHeight*k)
   if(!w||!h||!W||!H)return
   if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;focus=null}
   let fit=Math.min(W/w,H/h)
@@ -1355,10 +1356,21 @@ pdInfo111()
    focus={x:(a+u)/2,y:(b+q)/2,s:Math.max(fit,Math.min(4*fit,Math.min(W,H*1.45)*.335/Math.max(1,Math.hypot(a-u,b-q))))}
   }
   const {x,y,s}=focus||{x:w/2,y:h/2,s:fit}
+  const key07=[version07,live,W,H,w,h,x,y,s,hero.complete].join("|");if(last07===key07)return;last07=key07
   const edge=(max,size,pos)=>size<=max?(max-size)/2:Math.min(0,Math.max(max-size,max/2-pos))
   pen.setTransform(1,0,0,1,0,0);pen.clearRect(0,0,W,H)
   if(live)pen.setTransform(-1,0,0,1,W,0)
-  pen.drawImage(src,edge(W,w*s,x*s),edge(H,h*s,y*s),w*s,h*s)
+  const ox=edge(W,w*s,x*s),oy=edge(H,h*s,y*s)
+  if(pair?.length!==2||!(live?frameSource.width:face)||!hero.complete||!hero.naturalWidth){
+   pen.drawImage(src,ox,oy,w*s,h*s);return
+  }
+  // Composite at display resolution, keeping calibration in source coordinates.
+  pen.save();pen.translate(ox,oy);pen.scale(s,s)
+  pen.beginPath();pen.rect(0,0,w,h);pen.clip()
+  pen.drawImage(live?frameSource:face,0,0,w,h)
+  const [[ax,ay],[bx,by]]=live?pair:pair.slice().sort((a,b)=>a[0]-b[0])
+  ;(!live&&real100?actual100:drawFit)(pen,(ax+bx)/2,(ay+by)/2,Math.hypot(bx-ax,by-ay),Math.atan2(by-ay,bx-ax),live,live?turn07:0,s)
+  pen.restore()
  }
  cv.onpointerdown=e=>{if(!focus||!e.isPrimary)return;cv.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,focus.x,focus.y]}
  cv.onpointermove=e=>{if(!drag||!focus||!e.isPrimary)return
@@ -1369,7 +1381,7 @@ pdInfo111()
  cv.onlostpointercapture=()=>drag=null
  id('near13').onclick=()=>mode(true);id('all13').onclick=()=>mode(false)
  id('back13').onclick=()=>dlg.close()
- dlg.onclose=()=>{cancelAnimationFrame(raf);cv.width=cv.height=1;focus=drag=null}
+ dlg.onclose=()=>{last07=null;cancelAnimationFrame(raf);cv.width=cv.height=1;focus=drag=null}
  id('expand13').onclick=()=>{
   if(v.hidden&&points.length!==2){msg('請先點選左右瞳孔，再放大試戴。');return}
   const opts=items.filter(t=>t.w);dlg.classList.remove('clean')
