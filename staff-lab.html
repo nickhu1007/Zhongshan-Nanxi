@@ -74,7 +74,7 @@ textarea{width:100%;display:block;background:#fffaf1;border:1px solid #bbaa95;pa
 <h2>鏡框尺寸 <small>mm</small></h2>
 <div class=grid id=sizes></div>
 </div><div>
-<h2>正面試戴圖 <small>LAB 07</small></h2>
+<h2>正面試戴圖 <small>LAB 08</small></h2>
 <label>去背方式<select id="rimMethod"><option value="dark">深色膠框／黑色金屬框</option><option value="amber">茶色／玳瑁膠框（保留淺色紋理）</option><option value="clear">透明膠框</option><option value="metal">金色金屬框</option><option value="legacy">原版自動去背</option></select></label>
 <label>內緣調整 <output id="meter">0</output> px<input type="range" min="-4" max="4" step="1" value="0" id="offset"></label>
 <small>往左保留更多框緣，往右清除更多鏡片。透明 PNG 直接匯入。</small>
@@ -123,7 +123,7 @@ textarea{width:100%;display:block;background:#fffaf1;border:1px solid #bbaa95;pa
 <div class=grid><button id=wipe class=file>清空</button><button id=review class=main>核對條碼</button></div>
 <p id=outcome role=status></p><div id=reviewList></div><button id=apply class=main hidden>確認異動</button>
 </section>
-<footer><small>中山南西　／　STUDIO LAB 07　·　門市雲端</small></footer>
+<footer><small>中山南西　／　STUDIO LAB 08　·　門市雲端</small></footer>
 <script>
 const $=k=>document.getElementById(k),fields=['bar','brand','model','series','color','price','arrival','a','bridge','arm','width']
 $('sizes').innerHTML=['鏡片寬','鼻橋寬','鏡腳長','正面總寬'].map((n,i)=>'<label>'+n+'<input type=number step=0.1 min='+(i===3?60:1)+' max=220 id='+fields[i+7]+'></label>').join('')
@@ -676,6 +676,14 @@ function allow23(){
  if(session?.grade!=='manager'){msg23('尚未同步，請登入店長帳號再操作。');note('請先登入門市雲端的店長帳號');return false}
  return true
 }
+async function small08(src){
+ const im=new Image();im.src=src;await im.decode()
+ const c=document.createElement('canvas'),k=Math.min(1,448/Math.max(im.naturalWidth,im.naturalHeight))
+ c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k))
+ const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,0,0,c.width,c.height)
+ return c.toDataURL('image/png')
+}
+
 async function push23(r,remove=false,draft=false){
  waiting23=true
  const user=session
@@ -695,7 +703,7 @@ async function push23(r,remove=false,draft=false){
  validate23({format:'nanxi-1',frames:[pub23(r)]})
  }
  if(JSON.stringify(doc).length>23000000)throw Error('圖片過大，請減少照片。')
- let {v}=await post(user,'/rest/v1/rpc/'+(draft?'nanxi_frames':'nanxi_publish'),{...(draft?{task:'put'}:{action:'publish'}),fid:r.key,expected,doc})
+ let {v}=await post(user,'/rest/v1/rpc/'+(draft?'nanxi_frames':'nanxi_publish08'),{...(draft?{task:'put'}:{small_png:await small08(doc.img)}),fid:r.key,expected,doc})
  saved=true
  await write5({key:r.key,r},{...doc,_private5:{url:user.url,v,hash:await fingerprint5(doc)}})
  if(draft){draw();return msg23('已存私人雲端，公開型錄未變更。')}
