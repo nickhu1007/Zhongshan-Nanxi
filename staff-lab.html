@@ -74,13 +74,15 @@ textarea{width:100%;display:block;background:#fffaf1;border:1px solid #bbaa95;pa
 <h2>鏡框尺寸 <small>mm</small></h2>
 <div class=grid id=sizes></div>
 </div><div>
-<h2>正面試戴圖 <small>LAB 06.4</small></h2>
+<h2>正面試戴圖 <small>LAB 07</small></h2>
 <label>去背方式<select id="rimMethod"><option value="dark">深色膠框／黑色金屬框</option><option value="amber">茶色／玳瑁膠框（保留淺色紋理）</option><option value="clear">透明膠框</option><option value="metal">金色金屬框</option><option value="legacy">原版自動去背</option></select></label>
 <label>內緣調整 <output id="meter">0</output> px<input type="range" min="-4" max="4" step="1" value="0" id="offset"></label>
 <small>往左保留更多框緣，往右清除更多鏡片。透明 PNG 直接匯入。</small>
-<label class=file>選擇正面原照或透明 PNG<input id=front type=file accept="image/*"></label>
+<label>試戴圖畫質<select id=quality07><option value="1536">標準 · 1536 px</option><option value="2560">高畫質 · 2560 px（檔案較大）</option></select></label>
+ <small>以原照長邊為上限，不放大小圖。原版自動去背維持 2000 px。</small>
+ <label class=file>選擇正面原照或透明 PNG<input id=front type=file accept="image/*"></label>
 <button type="button" class="main" hidden id="brush7">局部修邊 · 還原／擦除</button><img id=cut alt="去背預覽" hidden>
-<p id=hint role=status>使用淺色背景，完整拍入左右框角。選擇材質後上傳原照。</p>
+<small id=info07 role=status></small><p id=hint role=status>使用淺色背景，完整拍入左右框角。選擇材質後上傳原照。</p>
 <div class="grid" id="labActions" hidden><button type="button" id="bgLab">切換底色</button><button type="button" id="pngLab">下載 PNG</button></div>
 <h2>商品展示照 <small>最多 4 張</small></h2>
 <label class=file>選擇棚拍照<input type=file id=photos multiple accept="image/*"></label>
@@ -121,7 +123,7 @@ textarea{width:100%;display:block;background:#fffaf1;border:1px solid #bbaa95;pa
 <div class=grid><button id=wipe class=file>清空</button><button id=review class=main>核對條碼</button></div>
 <p id=outcome role=status></p><div id=reviewList></div><button id=apply class=main hidden>確認異動</button>
 </section>
-<footer><small>中山南西　／　STUDIO LAB 06.4　·　門市雲端</small></footer>
+<footer><small>中山南西　／　STUDIO LAB 07　·　門市雲端</small></footer>
 <script>
 const $=k=>document.getElementById(k),fields=['bar','brand','model','series','color','price','arrival','a','bridge','arm','width']
 $('sizes').innerHTML=['鏡片寬','鼻橋寬','鏡腳長','正面總寬'].map((n,i)=>'<label>'+n+'<input type=number step=0.1 min='+(i===3?60:1)+' max=220 id='+fields[i+7]+'></label>').join('')
@@ -171,7 +173,7 @@ function edit(key,prefill){
  img=r.img||'';imgs=r.photos||[];$('ready').checked=!!r.ready;$('remove').hidden=!current
  preview()
 }
-function preview(){$('brush7').hidden=!source7;$('labActions').hidden=!img;$('cut').hidden=!img;$('cut').src=img||'';$('gallery').innerHTML=imgs.map(s=>'<img src="'+s+'">').join('');$('clear').hidden=!imgs.length}
+function preview(){if(!img)$('info07').textContent='';$('brush7').hidden=!source7;$('labActions').hidden=!img;$('cut').hidden=!img;$('cut').src=img||'';$('gallery').innerHTML=imgs.map(s=>'<img src="'+s+'">').join('');$('clear').hidden=!imgs.length}
 $('clear').onclick=()=>{imgs=[];preview()}
 $('bar').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('brand').focus()}}
 $('remove').onclick=()=>{if(current&&confirm('刪除這筆本機商品？'))commit(data().filter(x=>x!==current),reset)}
@@ -528,12 +530,14 @@ function stroke7(ctx,original,stroke,a,b){
  }
 })()
 
-let lastSource=null,phaseLab=0
+$('cut').onload=()=>{if(img)$('info07').textContent='試戴圖　'+$('cut').naturalWidth+' × '+$('cut').naturalHeight+' px　·　約 '+Math.round(img.length*.75/1024)+' KB'}
+ $('quality07').onchange=recalcLab
+ let lastSource=null,phaseLab=0
 $('bgLab').onclick=()=>{$('cut').style.background=['#e8cdb9','#393b3f','#fff','#53e2d5'][++phaseLab%4]}
 $('pngLab').onclick=()=>{if(!img)return;let a=document.createElement('a');a.download='Nanxi-'+($('model').value||'frame')+'.png';a.href=img;document.body.append(a);a.click();a.remove()}
 $('offset').oninput=()=>{$('meter').value=$('offset').value}
 function recalcLab(){
- if(source7?.changed&&!confirm('重新去背會取代已套用的手動修邊，確定重算？')){ $('rimMethod').value=source7.method;$('meter').value=$('offset').value=source7.offset;return }
+ if(source7?.changed&&!confirm('重新去背會取代已套用的手動修邊，確定重算？')){ $('quality07').value=source7.quality;$('rimMethod').value=source7.method;$('meter').value=$('offset').value=source7.offset;return }
  if(lastSource&&!busy) runUpload('front',[lastSource])
 }
 $('offset').onchange=recalcLab
@@ -545,16 +549,29 @@ async function convert(f,front){
  if(!front){g.fillStyle='white';g.fillRect(0,0,w,h)}
  g.drawImage(im,0,0,w,h)
  if(!front)return canvas.toDataURL('image/jpeg',.93)
+ function detail07(mask){
+  const scale=Math.min(1,+$('quality07').value/Math.max(im.width,im.height))
+  if(scale<=ratio)return null
+  let orig=document.createElement('canvas')
+  orig.width=Math.round(im.width*scale);orig.height=Math.round(im.height*scale)
+  let pen=orig.getContext('2d');pen.imageSmoothingQuality='high';pen.drawImage(im,0,0,orig.width,orig.height)
+  if(!mask)return orig
+  let frame=copy7(orig),ctx=frame.getContext('2d')
+  ctx.globalCompositeOperation='destination-in';ctx.drawImage(mask,0,0,orig.width,orig.height);ctx.globalCompositeOperation='source-over'
+  return {orig,frame}
+ }
  let raw=g.getImageData(0,0,w,h),p=raw.data
  if(p[3]>10||p[4*w-1]>10){
  if($('rimMethod').value!=='legacy'){
  let frame=localRim(canvas,null,$('rimMethod').value,+$('offset').value)
- const bounds={};let png=trimFrame(frame,bounds);if(!png)throw Error('請重新選擇照片或去背方式。');return {png,mask:frame,orig:canvas,bounds}
+ let detail=detail07(frame)
+ if(detail){frame=detail.frame;canvas=detail.orig}
+ const bounds={};let png=trimFrame(frame,bounds);if(!png||png.length>20000000)throw Error('請重新選擇照片或去背方式。');return {png,mask:frame,orig:canvas,bounds}
  }
  let ok=false;for(let l of [115,155,190]){if(autoFrame(p,w,h,l)){ok=true;break}}
  if(!ok)ok=studioFrame(p,w,h);if(!ok)throw Error('無法辨識輪廓，請改用透明 PNG 或更清楚的白底照。原圖未替換。')
  g.putImageData(raw,0,0)
- }
+ }else if($('rimMethod').value!=='legacy')canvas=detail07(null)||canvas
  let u=trimFrame(canvas);if(!u||u.length>20000000)throw Error('尺寸不合，請重選照片')
  return u
 }
@@ -569,19 +586,19 @@ for(let k of ['front','photos'])$(k).onchange=async e=>{
 async function runUpload(k,files){
  if(busy)return
  let seq=++job;busy++;$('save').disabled=true
- for(const id of ['front','photos','offset','rimMethod'])$(id).disabled=true
+ for(const id of ['front','photos','offset','rimMethod','quality07'])$(id).disabled=true
  if(k==='front')$('hint').textContent='本機處理中…'
  try{
  let a=[];for(let file of files)a.push(await convert(file,k==='front'))
  if(seq!==job)return
  if(k==='front'){
  lastSource=files[0]
- source7=a[0]?.mask?{...a[0],method:$('rimMethod').value,offset:$('offset').value}:null
+ source7=a[0]?.mask?{...a[0],quality:$('quality07').value,method:$('rimMethod').value,offset:$('offset').value}:null
  img=source7?source7.png:a[0]
  $('hint').textContent=source7?'可用局部修邊找回誤刪紋理。離開編輯頁後，需重選原照才能還原。':'請核對框角與鼻墊。還原筆刷需使用原始照片及非原版去背模式。'
  }else imgs=a
  $('ready').checked=false;preview()
- }catch(err){if(seq===job){if(k==='front')$('hint').textContent='未替換圖片。'+err.message;note(err.message)}}finally{busy--;$('save').disabled=!!busy;for(const id of ['front','photos','offset','rimMethod'])$(id).disabled=false}
+ }catch(err){if(seq===job){if(k==='front')$('hint').textContent='未替換圖片。'+err.message;note(err.message)}}finally{busy--;$('save').disabled=!!busy;for(const id of ['front','photos','offset','rimMethod','quality07'])$(id).disabled=false}
 }
 function stopReader(){stream?.getTracks().forEach(t=>t.stop());stream=null;$('reader').hidden=true}
 $('stop').onclick=stop
