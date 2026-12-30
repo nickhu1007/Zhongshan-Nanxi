@@ -509,7 +509,7 @@ body,dialog:not(#big13){background-image:linear-gradient(#faf4e986,#faf4e986),va
 <small>將下載的 catalog.json 上傳至 GitHub，與 index.html 放在同一層。售價不會匯出。請確認檔名沒有附加數字。等部署完成後重新開啟網站核對。下架不會清除 GitHub 歷史版本。</small>
 </details>
 <details><summary id="pending15"></summary><small>依中山店 2026 年 12 月 15 日品牌清單整理，含已停進貨品牌。點品牌即可建檔，草稿先存於本機。</small><div id="queue15"></div></details></aside>
-<footer><small>靈魂之窗　中山南西店　／　NANXI　2.7 β</small></footer>
+<footer><small>靈魂之窗　中山南西店　／　NANXI　2.8 β</small></footer>
 </section>
 <main hidden><div class="back15"><button id="homeBtn15">‹ 品牌首頁</button><button id="group15"></button></div>
 <div id="top100"><h1 id="title100">鏡框試戴圖鑑</h1><small id="issue14">第 01 號</small></div>
@@ -550,7 +550,7 @@ body,dialog:not(#big13){background-image:linear-gradient(#faf4e986,#faf4e986),va
 </section></div>
 <section id="rack100"><h2>鏡框選集</h2><nav><input type="search" id="search" placeholder="搜尋品牌、型號或顏色"><button style="flex:none" id="filter">我的收藏</button></nav><div id="grid"></div>
 </section>
-<small id="memo100"></small><footer><small>NANXI　／　2.7 β<br>照片於本機處理。自動定位與相機需連網載入模型。<br>可使用單人正面照手動定位。分享人像前請取得本人同意。</small></footer></main>
+<small id="memo100"></small><footer><small>NANXI　／　2.8 β<br>照片於本機處理。自動定位與相機需連網載入模型。<br>可使用單人正面照手動定位。分享人像前請取得本人同意。</small></footer></main>
 <dialog><form><div class="row"><b>新增試戴鏡框</b><button type="button" id="close">關閉</button></div>
 <section id="studio">
 <small>NANXI　/　STUDIO 04</small>
@@ -580,7 +580,7 @@ body,dialog:not(#big13){background-image:linear-gradient(#faf4e986,#faf4e986),va
 <div class="row"><label>鏡片寬<input type="number" id="a" required min="1" step=".1"></label><label>鼻橋寬<input type="number" id="bridge" required min="1" step=".1"></label><label>鏡腳長<input type="number" id="temple" required min="1" step=".1"></label></div>
 <label>實測鏡框外總寬（mm）<input id="width" required type="number" min="60" max="220" step=".1"></label><label>店內售價（僅存於本機）<input id="cost" type="number" required min="0"></label>
 <button class="primary">儲存到本機並試看</button></form></dialog><dialog id="sheet9" aria-label="四款試戴比較圖"><div class="row"><a id="save9" download="Nanxi-compare.jpg">下載比較圖</a><button id="dismiss9">返回試戴</button></div><small>也可以長按圖片儲存。圖片含眼部特寫，分享前請先取得本人同意。</small><img id="proof9" alt="四款鏡框原始比例及試算比較"></dialog>
-<dialog id="share100"><b id="shareName100"></b><img id="code100" alt="款式試戴 QR Code"><small>掃碼試戴這款鏡框，連結不含人像及瞳距。</small><input readonly id="url100"><div class="row"><button class="primary" id="copy100">複製連結</button><button id="back100">關閉</button></div></dialog><dialog id="big13" aria-label="全螢幕試戴"><nav><button id="all13">完整畫面</button><button id="near13">看近一點</button><button id="back13">返回試戴</button></nav><div id="glass13"><canvas id="view13" width="1" height="1"></canvas></div><nav id="actionsD"><div hidden id="panel26"><div class="head27"><b id="title27">水平邊厚</b><span id="edgeLabel26"></span><button id="close27" aria-label="Close">✕</button></div><div class="inputs26"><select aria-label="±" id="sg26"><option value="-1">近視 −</option><option value="1">遠視 ＋</option></select><input id="pow26" type="number" min="0" max="2000" step="25" inputmode="numeric" value="500" aria-label="Power ×100"><span id="units26">度</span><label for="pd26">PD</label><input id="pd26" type="number" inputmode="decimal" min="40" max="85" step="any" placeholder="63"></div><div id="values26" role="slider" aria-valuemin="0" aria-valuemax="65" tabindex="0" aria-live="polite"></div><div id="tip26"></div></div><button id="toggle26">邊厚</button><button id="miniD">隱藏介面</button><button id="colorD">配色</button><button id="highD">高度</button><button id="captureD">拍照</button></nav><nav id="list13"></nav><div id="drawerD" hidden><button id="doneD">完成</button></div></dialog>
+<dialog id="share100"><b id="shareName100"></b><img id="code100" alt="款式試戴 QR Code"><small>掃碼試戴這款鏡框，連結不含人像及瞳距。</small><input readonly id="url100"><div class="row"><button class="primary" id="copy100">複製連結</button><button id="back100">關閉</button></div></dialog><dialog id="big13" aria-label="全螢幕試戴"><nav id="bar28"><button id="back13"></button><div id="viewMode28"><button id="all13"></button><button id="near13"></button></div><button id="fav28"></button></nav><div id="glass13"><canvas id="view13" width="1" height="1"></canvas></div><nav id="actionsD"><div hidden id="panel26"><div class="head27"><b id="title27">水平邊厚</b><span id="edgeLabel26"></span><button id="close27" aria-label="Close">✕</button></div><div class="inputs26"><select aria-label="±" id="sg26"><option value="-1">近視 −</option><option value="1">遠視 ＋</option></select><input id="pow26" type="number" min="0" max="2000" step="25" inputmode="numeric" value="500" aria-label="Power ×100"><span id="units26">度</span><label for="pd26">PD</label><input id="pd26" type="number" inputmode="decimal" min="40" max="85" step="any" placeholder="63"></div><div id="values26" role="slider" aria-valuemin="0" aria-valuemax="65" tabindex="0" aria-live="polite"></div><div id="tip26"></div></div><button id="toggle26"></button><button id="colorD"></button><button id="captureD"></button><button id="highD"></button><button id="miniD"></button></nav><div id="shelf28"><svg viewBox="0 0 1 1" preserveAspectRatio="none"><defs><clipPath id="wave28" clipPathUnits="objectBoundingBox"><path d="M0 .17 C.14 .04 .2 .22 .35 .10 Q.5 -.04 .65 .10 C.8 .22 .86 .04 1 .17 V1 H0 Z"/></clipPath></defs><path d="M0 .17 C.14 .04 .2 .22 .35 .10 Q.5 -.04 .65 .10 C.8 .22 .86 .04 1 .17" vector-effect="non-scaling-stroke"/></svg><div id="model28"></div></div><nav id="list13"></nav><div id="drawerD" hidden><button id="doneD">完成</button></div></dialog>
 <style>
 #nx #lensD{width:min(100%,660px);background:#fbf7ee;color:#312d24;overscroll-behavior:contain}
 #nx #lensD p{margin:5px 0 12px}
@@ -653,7 +653,48 @@ body,dialog:not(#big13){background-image:linear-gradient(#faf4e986,#faf4e986),va
 #big13.edge27 #panel26 .inputs26 label{margin-left:2px}
 #big13.edge27 #panel26 .head27 b{font-size:16px}
 }
-</style><div id="nx"><div id="nxmast"></div><div id="nxbody"></div><div class="dock"><div class="nfoot" id="nxfoot"></div></div><dialog id="lensD"></dialog><dialog id="large"><button data-do="close">✕</button><img id="fullD" alt="商品"></dialog></div><script>
+</style><style>#big13{--sea28:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1OCIgaGVpZ2h0PSIzMCIgdmlld0JveD0iMCAwIDU4IDMwIj48ZyBzdHJva2U9IiNmNmNlODQiIHN0cm9rZS13aWR0aD0iLjkiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0tMjMuNjY0MzE5MTMyMzk4NDY1IDE1IGEyNyAyNyAwIDAgMSA0Ny4zMjg2MzgyNjQ3OTY5MyAwIi8+PHBhdGggZD0iTS0xNy43NDgyMzkzNDkyOTg4NSAxNSBhMjIgMjIgMCAwIDEgMzUuNDk2NDc4Njk4NTk3NyAwIi8+PHBhdGggZD0iTS0xMC45NTQ0NTExNTAxMDMzMjIgMTUgYTE3IDE3IDAgMCAxIDIxLjkwODkwMjMwMDIwNjY0NSAwIi8+PHBhdGggZD0iTTAgMTUgYTEyIDEyIDAgMCAxIDAgMCIvPjxwYXRoIGQ9Ik0wIDE1IGE3IDcgMCAwIDEgMCAwIi8+PHBhdGggZD0iTTM0LjMzNTY4MDg2NzYwMTU0IDE1IGEyNyAyNyAwIDAgMSA0Ny4zMjg2MzgyNjQ3OTY5MyAwIi8+PHBhdGggZD0iTTQwLjI1MTc2MDY1MDcwMTE1IDE1IGEyMiAyMiAwIDAgMSAzNS40OTY0Nzg2OTg1OTc3IDAiLz48cGF0aCBkPSJNNDcuMDQ1NTQ4ODQ5ODk2Njc2IDE1IGExNyAxNyAwIDAgMSAyMS45MDg5MDIzMDAyMDY2NDUgMCIvPjxwYXRoIGQ9Ik01OCAxNSBhMTIgMTIgMCAwIDEgMCAwIi8+PHBhdGggZD0iTTU4IDE1IGE3IDcgMCAwIDEgMCAwIi8+PHBhdGggZD0iTTIgMzAgYTI3IDI3IDAgMCAxIDU0IDAiLz48cGF0aCBkPSJNNyAzMCBhMjIgMjIgMCAwIDEgNDQgMCIvPjxwYXRoIGQ9Ik0xMiAzMCBhMTcgMTcgMCAwIDEgMzQgMCIvPjxwYXRoIGQ9Ik0xNyAzMCBhMTIgMTIgMCAwIDEgMjQgMCIvPjxwYXRoIGQ9Ik0yMiAzMCBhNyA3IDAgMCAxIDE0IDAiLz48cGF0aCBkPSJNNjAgMzAgYTI3IDI3IDAgMCAxIDU0IDAiLz48cGF0aCBkPSJNNjUgMzAgYTIyIDIyIDAgMCAxIDQ0IDAiLz48cGF0aCBkPSJNNzAgMzAgYTE3IDE3IDAgMCAxIDM0IDAiLz48cGF0aCBkPSJNNzUgMzAgYTEyIDEyIDAgMCAxIDI0IDAiLz48cGF0aCBkPSJNODAgMzAgYTcgNyAwIDAgMSAxNCAwIi8+PC9nPjwvc3ZnPg==)}
+#big13{--gold:#f3d08c;--silk:#fff7df;--arc:clamp(100px,15dvh,153px);--safe:env(safe-area-inset-bottom,0px);font-family:var(--type);border:0}
+#big13 button:focus-visible{outline:2px solid ivory;outline-offset:-3px}
+#big13 svg{display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;margin:auto;pointer-events:none}
+#big13 #bar28{padding:calc(env(safe-area-inset-top) + 18px) 4.5% 12px;background:linear-gradient(#27190966,transparent);display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap}
+#bar28:before,#shelf28:after{content:"";position:absolute;pointer-events:none;background:var(--sea28);background-size:58px 30px}
+#bar28:before{right:0;top:0;width:35%;height:80px;opacity:.75;mask-image:radial-gradient(ellipse at right top,black 0%,transparent 71%)}
+#big13 #bar28>button,#big13 #viewMode28,#big13:not(.edge27) #actionsD{
+ background:linear-gradient(145deg,#fff2c936,#5d351740),#49290f55;
+ color:var(--silk);border-radius:99px;border:1px solid #ffedbdab;box-shadow:inset 0 1px 3px #fff9dd42,0 3px 16px #1f110d29;
+ -webkit-backdrop-filter:blur(17px) saturate(125%);backdrop-filter:blur(17px) saturate(125%)}
+#big13 #bar28>button{width:46px;height:46px;margin:0;position:relative}
+#big13 #fav28[aria-pressed=true] svg{fill:#ad2717;stroke:#ffe1b6}
+#big13 #viewMode28{display:flex;border-color:var(--gold);padding:1px}
+#big13 #viewMode28 button{color:var(--silk);font:600 16px var(--type);width:clamp(70px,18vw,102px);border-radius:50px;border:0;background:none;text-shadow:0 1px 4px #381800ab}
+#big13 #viewMode28 button[aria-pressed=true]{background:linear-gradient(140deg,#fbe4bbcf,#f9e6c752);box-shadow:inset 0 0 0 1px #fff2ca8c}
+#big13:not(.edge27) #actionsD{width:min(96%,590px);margin:auto;bottom:calc(var(--arc) + var(--safe) + 11px);padding:9px 6px;display:flex;align-items:center;flex-wrap:nowrap;gap:0;border-color:#f2c478;background:linear-gradient(115deg,#b47431a6,#603113ad 55%,#a06629a3),#2811044a;box-shadow:inset 0 0 0 1px #ffe7ad57,inset 0 2px 8px #ffdfa329,0 5px 17px #34150247}
+#big13:not(.edge27) #actionsD>button{background:none;flex:1;display:grid;padding:0;gap:3px;min-height:48px;place-content:center;color:var(--silk);font:15px/1.2 var(--type);border:0;text-shadow:0 1px 4px #391b0f}
+#big13:not(.edge27) #actionsD #captureD{flex:0 0 auto;width:clamp(54px,7.8dvh,76px);aspect-ratio:1;border-radius:50%;font-size:0;background:radial-gradient(circle at 34% 20%,#c33318,#900e08 65%,#720c09);border:2px solid #f9cc7f;box-shadow:inset 0 0 0 2px #722511,inset 0 0 0 4px #f9d590,0 3px 7px #35170180}
+#big13 #actionsD>button:active{transform:scale(.94)}
+#big13 #shelf28{position:absolute;inset:auto 0 0;height:calc(var(--arc) + var(--safe));z-index:1;pointer-events:none;overflow:hidden}
+#shelf28:before{content:"";position:absolute;inset:0;background:linear-gradient(#ffeacecc,#b38052b3),#97603650;clip-path:url(#wave28);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+#big13 #shelf28>svg{position:absolute;inset:0;width:100%;height:100%;stroke:#ffedc9;stroke-width:1px}
+#shelf28:after{inset:0;opacity:.44;mask-image:radial-gradient(ellipse 45% 65% at left bottom,black,transparent),radial-gradient(ellipse 45% 65% at right bottom,black,transparent)}
+#model28{position:absolute;left:0;right:0;bottom:calc(10px + var(--safe));text-align:center;font:600 clamp(16px,2.2dvh,21px) Georgia,var(--type);letter-spacing:.04em;text-shadow:0 1px 4px #513017;color:#fff9e9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#model28:before,#model28:after{content:"◇";display:inline-block;margin:0 12px;color:#ffe29d}
+#big13.clean #shelf28,#big13.edge27 #shelf28{display:none}
+#big13:not(.edge27) #list13{position:absolute;top:auto;bottom:calc(35px + var(--safe));height:calc(var(--arc) - 53px);padding:0;gap:0;background:none;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;align-items:center;justify-content:flex-start}
+#list13::-webkit-scrollbar{display:none}
+#big13:not(.edge27) #list13:before,#big13:not(.edge27) #list13:after{content:"";flex:none;width:40%}
+#big13:not(.edge27) #list13>button{flex:0 0 20%;min-width:0;font-size:0;height:100%;display:flex;align-items:center;justify-content:center;padding:0;border:none;outline:none;background:none;scroll-snap-align:center}
+#big13:not(.edge27) #list13 button:focus-visible{outline:1px solid #fff4dc;border-radius:60%}
+#big13:not(.edge27) #list13 img{max-width:none;width:86%;height:86%;transform:scale(.89);transition:transform .23s ease;filter:drop-shadow(0 2px 2px #53270b38)}
+#big13:not(.edge27) #list13 button[aria-pressed=true] img{transform:scale(1.34)}
+#big13:not(.edge27) #list13 button:has(+[aria-pressed=true]) img{transform:translateX(-13%) perspective(140px) rotateY(20deg)}
+#big13:not(.edge27) #list13 button[aria-pressed=true]+button img{transform:translateX(13%) perspective(140px) rotateY(-20deg)}
+#big13 #drawerD{border-radius:22px 22px 0 0}
+@media(max-height:570px){#big13{--arc:88px}#big13 #bar28{padding:4px 12px}#big13:not(.edge27) #actionsD{padding:3px;bottom:calc(88px + var(--safe));max-width:400px}#big13:not(.edge27) #list13{height:48px;bottom:calc(24px + var(--safe))}#model28{bottom:calc(3px + var(--safe))}}
+@media(prefers-reduced-motion:reduce){#big13 #list13 img{transition:none!important}}
+#big13:not(.edge27) #actionsD>button:disabled{opacity:.48;cursor:default}
+</style>
+<div id="nx"><div id="nxmast"></div><div id="nxbody"></div><div class="dock"><div class="nfoot" id="nxfoot"></div></div><dialog id="lensD"></dialog><dialog id="large"><button data-do="close">✕</button><img id="fullD" alt="商品"></dialog></div><script>
 const $=s=>document.querySelector(s),id=s=>$('#'+s),ctx=$('canvas').getContext('2d'),v=$('video'),c=$('canvas'),hero=id('hero')
 function demo(i,color){
 let path=['M24 37 Q28 16 108 17 T202 44 L192 100 Q184 139 112 139 T36 104Z','M28 62 C28 -6 198 -6 198 62 C198 173 28 173 28 62Z','M24 29 Q98 6 198 31 L191 96 Q182 127 111 127 T35 99Z'][i]
@@ -1424,6 +1465,41 @@ function export11(custom11){
 pdInfo111()
 ;(()=>{
  const dlg=id('big13'),cv=id('view13'),pen=cv.getContext('2d'),list=id('list13')
+ const text28=(...words)=>window.words28?.(...words)||words[0]
+ const icon28=(key,path,label,caption=false)=>{
+ const btn=id(key)
+ btn.innerHTML='<svg viewBox="0 0 28 28" aria-hidden="true">'+path+'</svg>'
+ btn.setAttribute('aria-label',label)
+ if(caption)btn.append(document.createTextNode(label))
+ }
+ function buttons28(){
+ id('all13').textContent=text28('完整','Full','全体')
+ id('near13').textContent=text28('近看','Closer','拡大')
+ icon28('back13','<path d="M18 4 8 14l10 10"/>',text28('返回試戴','Back','戻る'))
+ icon28('fav28','<path d="M14 24 4 14C-3 5 8 0 14 8 20 0 31 5 24 14Z"/>',text28('收藏','Favorite','お気に入り'))
+ id('fav28').onclick=()=>{id('heart').click();id('fav28').setAttribute('aria-pressed',likes.includes(cur.key))}
+ icon28('toggle26','<ellipse cx="14" cy="14" rx="12" ry="4.6"/>',text28('邊厚','Edge','厚み'),true)
+ icon28('colorD','<ellipse cx="8" cy="14" rx="6" ry="8"/><ellipse cx="14" cy="14" rx="6" ry="8"/><ellipse cx="20" cy="14" rx="6" ry="8"/>',text28('配色','Tint','色'),true)
+ icon28('highD','<path d="M14 3v22M8 9l6-6 6 6M8 19l6 6 6-6"/>',text28('高度','Height','高さ'),true)
+ icon28('miniD','<path d="M2 14Q14 -2 26 14Q14 30 2 14ZM4 25 24 3"/><circle cx="14" cy="14" r="4"/>',text28('隱藏','Hide','隠す'),true)
+ id('captureD').setAttribute('aria-label',v.hidden?text28('儲存照片','Save','保存'):text28('拍照','Shutter','撮影'))
+ }
+ let timer28
+ function center28(){
+ clearTimeout(timer28)
+ const btn=list.querySelector('[aria-pressed=true]')
+ if(btn&&dlg.open&&!dlg.classList.contains('edge27'))list.scrollLeft=btn.offsetLeft+(btn.offsetWidth-list.clientWidth)/2
+ }
+ new ResizeObserver(center28).observe(list)
+ list.onscroll=()=>{
+ clearTimeout(timer28)
+ timer28=setTimeout(()=>{
+ if(!dlg.open||dlg.classList.contains('edge27')||dlg.classList.contains('clean'))return
+ const x=list.scrollLeft+list.clientWidth/2
+ const btn=Array.from(list.children).find(b=>Math.abs(b.offsetLeft+b.offsetWidth/2-x)<b.offsetWidth*.5)
+ if(btn&&btn.getAttribute('aria-pressed')!=='true')btn.click()
+ },160)
+ }
  let near=true,raf,drag,focus,last07
  function mode(on){
   near=on;focus=null;drag=null
@@ -1473,15 +1549,15 @@ pdInfo111()
   if(v.hidden&&points.length!==2){msg('請先點選左右瞳孔，再放大試戴。');return}
   const pool08=items.filter(t=>t.w);let opts;dlg.classList.remove('clean')
   const sync=()=>{
-  window.refreshEdge26?.();opts=subset08(pool08);list.replaceChildren()
+  id('fav28').setAttribute('aria-pressed',likes.includes(cur.key));id('model28').textContent=cur.n.split(' ·')[0];window.refreshEdge26?.();opts=subset08(pool08);list.replaceChildren()
   for(const t of opts){
    let btn=document.createElement('button');btn.setAttribute('aria-pressed',t===cur);btn.textContent=t.n.split(' ·')[0];let im=new Image();mini08(im,t);im.alt='';btn.prepend(im)
-   btn.onclick=()=>{untray();cur=t;render();redraw();sync();id('colorD').hidden=!masks100[t.key];focus=null};list.append(btn)
+   btn.onclick=()=>{untray();cur=t;render();redraw();sync();id('colorD').disabled=!masks100[t.key];focus=null};list.append(btn)
   }
-  list.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})
+  if(dlg.classList.contains('edge27'))list.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center'});else center28()
   }
   mode(true);if(known12())id('pd26').value=known12();dlg.showModal();sync();paint()
-  id('captureD').textContent=v.hidden?'儲存照片':'拍照'
+  buttons28()
   id('miniD').onclick=()=>dlg.classList.add('clean')
   id('captureD').onclick=()=>{if(!v.hidden&&!capturePair){alert('請面向鏡頭，待雙眼定位完成');return}dlg.close();if(!v.hidden)snap111();else id('save100').click()}
   id('colorD').onclick=()=>tray('tints100')
@@ -1496,7 +1572,7 @@ pdInfo111()
   }
   id('doneD').onclick=untray
   dlg.addEventListener('close',untray,{once:true})
-  id('colorD').hidden=!masks100[cur.key]
+  id('colorD').disabled=!masks100[cur.key]
   let touch
   cv.addEventListener('pointerdown',downD)
   function downD(e){touch=[e.clientX,e.clientY]}
@@ -2000,6 +2076,7 @@ rootD.addEventListener('click',e=>{
  default:navigateD(key,k)
  }
 })
+window.words28=tx
 function horizontal26(r,off,p){
  const q=x=>-p*(x+off)**2
  const low=Math.min(0,q(-r),q(r)),high=Math.max(q(-r),q(r))
@@ -2074,7 +2151,7 @@ glass27.onkeydown=e=>{
 id('close27').onclick=()=>{id('toggle26').click();id('toggle26').focus()}
 function refresh26(){
  const panel=id('panel26'),btn=id('toggle26')
- btn.textContent=tx('邊厚','Edge','縁厚')
+
  btn.setAttribute('aria-pressed',!panel.hidden)
  id('big13').classList.toggle('edge27',!panel.hidden);if(panel.hidden)return
  const fields=panel.querySelectorAll('input'),pd=+id('pd26').value||63
