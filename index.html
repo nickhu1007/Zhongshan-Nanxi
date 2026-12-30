@@ -630,7 +630,7 @@ body,dialog:not(#big13){background-image:linear-gradient(#faf4e986,#faf4e986),va
 <small>將下載的 catalog.json 上傳至 GitHub，與 index.html 放在同一層。售價不會匯出。請確認檔名沒有附加數字。等部署完成後重新開啟網站核對。下架不會清除 GitHub 歷史版本。</small>
 </details>
 <details><summary id="pending15"></summary><small>依中山店 2026 年 12 月 15 日品牌清單整理，含已停進貨品牌。點品牌即可建檔，草稿先存於本機。</small><div id="queue15"></div></details></aside>
-<footer><small>靈魂之窗　中山南西店　／　NANXI　2.8.2 β</small></footer>
+<footer><small>靈魂之窗　中山南西店　／　NANXI　2.8.3 β</small></footer>
 </section>
 <main hidden><div class="back15"><button id="homeBtn15">‹ 品牌首頁</button><button id="group15"></button></div>
 <div id="top100"><h1 id="title100">鏡框試戴圖鑑</h1><small id="issue14">第 01 號</small></div>
@@ -671,7 +671,7 @@ body,dialog:not(#big13){background-image:linear-gradient(#faf4e986,#faf4e986),va
 </section></div>
 <section id="rack100"><h2>鏡框選集</h2><nav><input type="search" id="search" placeholder="搜尋品牌、型號或顏色"><button style="flex:none" id="filter">我的收藏</button></nav><div id="grid"></div>
 </section>
-<small id="memo100"></small><footer><small>NANXI　／　2.8.2 β<br>照片於本機處理。自動定位與相機需連網載入模型。<br>可使用單人正面照手動定位。分享人像前請取得本人同意。</small></footer></main>
+<small id="memo100"></small><footer><small>NANXI　／　2.8.3 β<br>照片於本機處理。自動定位與相機需連網載入模型。<br>可使用單人正面照手動定位。分享人像前請取得本人同意。</small></footer></main>
 <dialog><form><div class="row"><b>新增試戴鏡框</b><button type="button" id="close">關閉</button></div>
 <section id="studio">
 <small>NANXI　/　STUDIO 04</small>
@@ -809,6 +809,19 @@ body,dialog:not(#big13){background-image:linear-gradient(#faf4e986,#faf4e986),va
 #big13:not(.edge27) #list13 img{width:100%;max-width:none;height:57%;object-fit:contain;flex:none;transform-origin:center;transform:scale(.9);-webkit-user-drag:none}
 #big13:not(.edge27) #list13{touch-action:pan-x;user-select:none;-webkit-user-select:none;overflow-y:hidden;overflow-x:auto;overflow-anchor:none}
 #big13.edge27 #list13 img{transform:none!important}
+/* Six slots plus one item crossing the viewport. The stationary button
+   supplies the timeline, so scaling the photo never changes its progress. */
+#big13:not(.edge27) #list13.native30>button{view-timeline:--frame30 x}
+#big13:not(.edge27) #list13.native30>button img{
+ animation:pass30 auto cubic-bezier(.333333,0,.666667,1) both;
+ animation-timeline:--frame30;
+ animation-range:cover 35.714286% cover 64.285714%;
+}
+@keyframes pass30{
+ from{transform:translateX(41%) scale(.9)}
+ 50%{transform:translateX(0%) scale(1.71)}
+ to{transform:translateX(-41%) scale(.9)}
+}
 #big13 #drawerD{border-radius:22px 22px 0 0}
 @media(max-height:570px){#big13{--arc:88px}#big13 #bar28{padding:4px 12px}#big13:not(.edge27) #actionsD{padding:3px;bottom:calc(88px + var(--safe));max-width:400px}#big13:not(.edge27) #list13{height:48px;bottom:calc(24px + var(--safe))}#model28{bottom:calc(3px + var(--safe))}}
 @media(prefers-reduced-motion:reduce){#big13 #list13 img{transition:none!important}}
@@ -945,8 +958,6 @@ if(!source08){
 }
 let layer=cur.old&&!id('material').checked?cur.old:source08?.img
 id('matlabel').hidden=!cur.old;id('armlabel').hidden=!cur.arm
-let quick=id('quick');quick.replaceChildren()
-quick.classList.toggle('plus16',items.length>4);for(let t of subset08(items)){let b=document.createElement('button');let thumb=new Image();thumb.alt='';mini08(thumb,t);b.append(thumb,t.n.split(' ·')[0]);b.className=t===cur?'active':'';b.onclick=()=>{cur=t;render();redraw()};quick.append(b)};if(quick.children.length>4){const a=quick.querySelector('.active');if(a)quick.scrollLeft=a.offsetLeft-quick.firstChild.offsetLeft}
 if(prevKey!==cur.key){temple=new Image();if(cur.arm)temple.src=cur.arm;id('shift').value=0;id('offset').textContent='0 mm'}
 id('gallery').hidden=!source08?.photos?.length
 if(source08?.photos?.length)showView(0)
@@ -955,6 +966,14 @@ id('status5').textContent=cur.note|| '本機建檔'
 id('start').disabled=!cur.w
 
 if(layer&&hero.src!==layer)hero.src=layer;preview100();id('shareBtn100').hidden=!links100[cur.key];if(!masks100[cur.key]&&real100)resetReal100();if(prevKey!==cur.key){prevKey=cur.key;if(id('scale')){id('scale').value=100;id('factor').textContent='100%'}};id('name').textContent=cur.n;id('spec').textContent=(cur.size?cur.size+' mm　｜　':'')+(cur.w?'總寬 '+cur.w+' mm':'總寬待確認 · 暫停比例試戴');id('price').textContent='';id('issue14').textContent='第 '+String(items.indexOf(cur)+1).padStart(2,'0')+' 號';id('tag').textContent=cur.n.split(' ·')[0]+(cur.size?'　／　'+cur.size.split('–')[0].trim():'');id('heart').textContent=likes.includes(cur.key)?'♥ 已收藏':'♡ 收藏';id('remove').hidden=!custom.includes(cur);id('shareBtn100').textContent=typeof cur.key==='number'?'分享款式 / QR':'分享款式'
+if(id('big13').open){deferred30=true;return}
+refreshLists30()}
+let deferred30=false
+id('big13').addEventListener('close',()=>{if(deferred30&&!id('big13').open)refreshLists30()})
+function refreshLists30(){
+deferred30=false
+let quick=id('quick');quick.replaceChildren()
+quick.classList.toggle('plus16',items.length>4);for(let t of subset08(items)){let b=document.createElement('button');let thumb=new Image();thumb.alt='';mini08(thumb,t);b.append(thumb,t.n.split(' ·')[0]);b.className=t===cur?'active':'';b.onclick=()=>{cur=t;render();redraw()};quick.append(b)};if(quick.children.length>4){const a=quick.querySelector('.active');if(a)quick.scrollLeft=a.offsetLeft-quick.firstChild.offsetLeft}
 let grid=id('grid');grid.replaceChildren()
 const matches08=items.filter(x=>(!only||likes.includes(x.key))&&((window.brandName15?.(x)||'')+' '+x.n).toLowerCase().includes(id('search').value.trim().toLowerCase()))
 let page08=0;function append08(){for(let x of matches08.slice(page08,page08+48)){
@@ -1604,10 +1623,11 @@ pdInfo111()
  icon28('miniD','<path d="M2 14Q14 -2 26 14Q14 30 2 14ZM4 25 24 3"/><circle cx="14" cy="14" r="4"/>',text28('隱藏','Hide','隠す'),true)
  id('captureD').setAttribute('aria-label',v.hidden?text28('儲存照片','Save','保存'):text28('拍照','Shutter','撮影'))
  }
- let timer29,raf29,rail29,held29=false
+ const native30=CSS.supports('view-timeline:--frame30 x')&&CSS.supports('animation-timeline:--frame30')&&CSS.supports('animation-range:cover 35% cover 65%')&&CSS.supports('animation-duration:auto')
+ list.classList.toggle('native30',native30)
+ let timer29,rail29,held29=false
  const normal29=()=>dlg.open&&!dlg.classList.contains('edge27')
  function paintRail29(){
-  raf29=0
   if(!normal29()||!rail29)return
   const step=list.clientWidth/6
   if(!step)return
@@ -1615,13 +1635,15 @@ pdInfo111()
   const closest=Math.round(at)
   const title=rail29.items[closest]?.n.split(' ·')[0]
   if(title&&id('model28').textContent!==title)id('model28').textContent=title
+  if(native30)return closest
   for(let i=Math.max(0,Math.floor(at)-5);i<=Math.min(list.children.length-1,Math.ceil(at)+5);i++){
    const b=list.children[i],d=i-at,u=Math.min(1,Math.abs(d))
    // Constant aspect ratio. Move adjacent thumbnails out by half the added width.
    const k=u*u*(3-2*u)
    const shift=41*k*Math.sign(d),scale=1.71-.81*k
    const img=b.firstElementChild
-   img.style.transform='translateX('+shift.toFixed(2)+'%) scale('+scale.toFixed(4)+')'
+   const transform='translateX('+shift.toFixed(2)+'%) scale('+scale.toFixed(4)+')'
+   if(img.last30!==transform){img.last30=transform;img.style.transform=transform}
   }
   return closest
  }
@@ -1642,7 +1664,7 @@ pdInfo111()
  window.centerRail29=center29;new ResizeObserver(center29).observe(list)
  list.addEventListener('scroll',()=>{
   if(!normal29())return
-  if(!raf29)raf29=requestAnimationFrame(paintRail29)
+  paintRail29()
   clearTimeout(timer29);timer29=setTimeout(settle29,105)
  },{passive:true})
  list.addEventListener('scrollend',settle29)
@@ -1651,7 +1673,7 @@ pdInfo111()
   held29=e.touches.length>0
   clearTimeout(timer29);timer29=setTimeout(settle29,105)
  },{passive:true})
- dlg.addEventListener('close',()=>{rail29=null;held29=false;clearTimeout(timer29);cancelAnimationFrame(raf29);raf29=0})
+ dlg.addEventListener('close',()=>{rail29=null;held29=false;clearTimeout(timer29);})
  let near=true,raf,drag,focus,last07
  function mode(on){
   near=on;focus=null;drag=null
