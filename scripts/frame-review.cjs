@@ -114,7 +114,7 @@ async function review(item,root,output,index){
   const mode=!item.output?'素材':sample.length===61?'完整序列':'抽樣'
   if(valid.length){
     const layers=[]
-    const rows=picks.length?picks:valid.slice(0,3).map(n=>({pair:[n]}))
+    const rows=picks.length?picks:[...new Set([valid[0],valid[Math.floor(valid.length/2)],valid.at(-1)])].map(n=>({pair:[n]}))
     for(const [row,{pair,x,y}] of rows.entries())for(const [col,n] of pair.entries()){
       const pic=sharp(render(n))
       if(pair.length===2)pic.extract({left:Math.max(0,Math.min(1440,x-120)),top:Math.max(0,Math.min(480,y-60)),width:360,height:240})
@@ -153,4 +153,4 @@ async function main([source,out,type]){
   if(reports.some(r=>r.errors.length))process.exitCode=1
 }
 if(require.main===module)main(process.argv.slice(2)).catch(e=>{console.error(e.message);process.exitCode=1})
-module.exports={template,compare}
+module.exports={template,compare,review}
