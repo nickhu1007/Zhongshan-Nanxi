@@ -27,6 +27,8 @@
 
 [離線產生器](scripts/frame-preview.cjs) 與下方檢查工具共用 Node 和 sharp。僅作預覽，維持原離線版與正式站。
 
+可選的[暖金全框擷取試驗](scripts/metal-prep.cjs)使用相同相依套件。執行 `node scripts/metal-prep.cjs ../private/front.jpg ../private/side.jpg ../private/cut01`，輸出 front.png、side.png 至新目錄。限中性底、近圓全框、深色腳套、側照鉸鏈朝左且近側鏡腳在下。請先核對鏡圈、透明鼻墊及鉸鏈，失敗時捨棄該次輸出。斜拍另留比對，不參與擷取。
+
 1. 在專案根目錄執行 `node scripts/frame-preview.cjs --init 款色識別 opaque`。沿用既有批次的 id、type、mm，另填 cutouts.front（正面框，不含鏡腳）和 cutouts.side（單支完整鏡腳，鉸鏈在左），皆須已去背，路徑相對於 JSON。每次可放多款。不得直接以未處理的產品照替代。
 2. `node scripts/frame-preview.cjs ../private/frames.json ../private/draft01` 產生每款 0、15、30、45、60 度 WebP，三張代表角度的對照 PNG 與 report.json。新目錄不得已存在。非零退出檢查各款 errors，修正後以新目錄重跑未通過項目。出錯的部分成品不可發布。
 3. 用總寬、鏡腳長和圖像長寬比投影兩側及正面。其餘三項尺寸只作資料檢查。由外緣中位數估計接點，必要時將 report 的 hinges 三個比例放回該款 JSON 調整。依序為左端、右端、鏡腳起點距裁切頂部的高度比例。鏡腳起點預設內縮 2 mm，採平面、對稱和直角假設，未處理外張、側壁及真實鉸鏈深度。
